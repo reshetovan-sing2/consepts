@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Елена Орлова — психиатр и психотерапевт, к.м.н.</title>
+<meta name="description" content="Лечение тревожных и депрессивных расстройств: психотерапия с доказанной эффективностью и, при показаниях, медикаментозное сопровождение. Кандидат медицинских наук, 14 лет клинической практики.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ТОКЕНЫ
+   ============================================================ */
+:root{
+  --paper:#F3F6F9;
+  --white:#FFFFFF;
+  --ink:#172538;
+  --ink-2:#3B4B5F;
+  --slate:#65727F;
+  --blue:#2D5B88;
+  --blue-deep:#1D4166;
+  --mist:#DCE5EE;
+  --mist-2:#EAF0F6;
+  --rule:#CFD8E1;
+  --err:#9E3A2B;
+
+  --serif:"Literata", "PT Serif", Georgia, "Times New Roman", serif;
+  --sans:"Golos Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  --wrap:1180px;
+  --gutter:clamp(20px, 4vw, 48px);
+  --r-sm:4px;
+  --r-md:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:var(--blue);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--blue-deep)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:8px}
+
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;margin:0;color:var(--ink)}
+p{margin:0 0 1em}
+.serif{font-family:var(--serif)}
+
+/* ============================================================
+   ШАПКА
+   ============================================================ */
+.top{
+  position:sticky;top:0;z-index:40;
+  background:rgba(243,246,249,.92);
+  backdrop-filter:saturate(1.2) blur(10px);
+  -webkit-backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s;
+}
+.top.is-scrolled{border-bottom-color:var(--rule)}
+.top__in{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.2}
+.brand b{font-family:var(--serif);font-weight:500;font-size:18px}
+.brand span{font-size:13px;color:var(--slate)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{
+  text-decoration:none;color:var(--ink-2);font-size:15px;
+  padding:8px 12px;border-radius:var(--r-sm);
+}
+.nav a:hover{background:var(--mist-2);color:var(--ink)}
+.nav a[aria-current="true"]{color:var(--blue-deep);box-shadow:inset 0 -2px 0 var(--blue)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:500;font-size:15px;text-decoration:none;
+  padding:12px 20px;border-radius:var(--r-sm);border:1px solid transparent;
+  transition:background .15s,border-color .15s,color .15s;
+  white-space:nowrap;
+}
+.btn--solid{background:var(--blue-deep);color:#fff}
+.btn--solid:hover{background:var(--ink);color:#fff}
+.btn--line{border-color:var(--rule);color:var(--ink);background:var(--white)}
+.btn--line:hover{border-color:var(--blue);color:var(--blue-deep)}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--rule);border-radius:var(--r-sm);padding:8px 12px;font-size:15px}
+@media (max-width:980px){
+  .nav{display:none;position:absolute;left:0;right:0;top:68px;background:var(--paper);flex-direction:column;padding:8px var(--gutter) 20px;border-bottom:1px solid var(--rule)}
+  .nav.is-open{display:flex}
+  .nav a{padding:12px 0;border-radius:0;border-bottom:1px solid var(--rule)}
+  .nav a[aria-current="true"]{box-shadow:none;font-weight:500}
+  .menu-btn{display:block}
+  .top .btn--solid{display:none}
+}
+
+/* ============================================================
+   ГЕРОЙ: шкала PHQ-9 как главный образ
+   ============================================================ */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero__grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(34px,4.3vw,54px);line-height:1.08;margin-bottom:24px;max-width:16ch}
+.hero__lead{font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ink-2);max-width:40ch}
+.hero__who{display:flex;gap:16px;align-items:center;margin:32px 0 28px;padding-top:24px;border-top:1px solid var(--rule)}
+.mono{
+  flex:none;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--mist);color:var(--blue-deep);
+  font-family:var(--serif);font-size:20px;
+}
+.hero__who p{margin:0;font-size:15px;color:var(--slate);line-height:1.45}
+.hero__who strong{display:block;color:var(--ink);font-weight:500;font-size:16px}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.figure{
+  margin:0;background:var(--white);border:1px solid var(--rule);border-radius:var(--r-md);
+  padding:clamp(18px,2.4vw,28px);
+}
+.figure__head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 20px;align-items:baseline;margin-bottom:14px}
+.figure__title{font-family:var(--serif);font-size:18px;margin:0}
+.figure__title small{display:block;font-family:var(--sans);font-size:13px;color:var(--slate);margin-top:2px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--r-sm);padding:3px;background:var(--paper)}
+.seg button{border:0;background:none;padding:6px 12px;font-size:14px;border-radius:3px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--white);color:var(--blue-deep);box-shadow:0 0 0 1px var(--rule)}
+.chart{position:relative}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart .band-label{font:14px var(--sans);fill:var(--slate)}
+.chart .axis{font:13px var(--sans);fill:var(--slate)}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.chart .marker{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 4}
+.chart .marker-t{font:13px var(--sans);fill:var(--ink-2)}
+.series{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s,stroke-width .35s}
+.series--a{stroke:var(--slate)}
+.series--b{stroke:var(--blue-deep)}
+.series.is-muted{opacity:.35;stroke-width:1.5;stroke-dasharray:4 5}
+.series.is-active{opacity:1;stroke-width:2.75}
+.pt{fill:var(--white);stroke-width:2;transition:opacity .3s;cursor:pointer}
+.pt--a{stroke:var(--slate)}
+.pt--b{stroke:var(--blue-deep)}
+.pt.is-hidden{opacity:0;pointer-events:none}
+.pt:focus{outline:none}
+.pt:focus-visible,.pt:hover{fill:var(--blue-deep);stroke:var(--blue-deep)}
+.pt--a:focus-visible,.pt--a:hover{fill:var(--slate);stroke:var(--slate)}
+.tip{
+  position:absolute;pointer-events:none;background:var(--ink);color:#fff;
+  font-size:13px;line-height:1.4;padding:8px 10px;border-radius:var(--r-sm);
+  transform:translate(-50%,calc(-100% - 12px));white-space:nowrap;opacity:0;transition:opacity .12s;
+}
+.tip.is-on{opacity:1}
+.figure__cap{font-size:14px;color:var(--slate);line-height:1.5;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--mist)}
+.figure__cap b{color:var(--ink-2);font-weight:500}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
+
+@media (max-width:980px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .hero h1{max-width:18ch}
+}
+
+/* ============================================================
+   СЕКЦИИ: левая колонка-«поле карты», правая — содержание
+   ============================================================ */
+.sec{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.sec--white{background:var(--white)}
+.sec__grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,64px)}
+.sec__side h2{font-size:clamp(26px,2.6vw,34px);line-height:1.15;margin-bottom:14px}
+.sec__side p{color:var(--slate);font-size:15px;margin:0}
+.sec__side .sticky{position:sticky;top:100px}
+@media (max-width:860px){.sec__grid{grid-template-columns:minmax(0,1fr)}.sec__side .sticky{position:static}}
+
+/* ---------- Подход ---------- */
+.letter{
+  font-family:var(--serif);font-size:20px;line-height:1.65;color:var(--ink-2);
+  max-width:62ch;margin-bottom:48px;
+}
+.letter p:last-of-type{margin-bottom:.6em}
+.letter .sign{font-style:italic;color:var(--slate);font-size:17px}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.principle{padding:24px 24px 8px 0}
+.principle + .principle{padding-left:24px;border-left:1px solid var(--rule)}
+.principle h3{font-size:19px;margin-bottom:10px;line-height:1.3}
+.principle p{font-size:15px;color:var(--ink-2)}
+sup.ref a{font-size:.72em;text-decoration:none;padding:0 1px;font-family:var(--sans);font-weight:500}
+sup.ref a:hover{text-decoration:underline}
+@media (max-width:860px){
+  .principles{grid-template-columns:minmax(0,1fr)}
+  .principle,.principle + .principle{padding:20px 0 4px;border-left:0;border-bottom:1px solid var(--rule)}
+}
+
+.steps{list-style:none;margin:56px 0 0;padding:0;counter-reset:s}
+.steps-title{font-family:var(--serif);font-size:22px;margin:56px 0 8px}
+.steps-title + .steps{margin-top:16px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 20px;padding:20px 0;border-top:1px solid var(--rule);counter-increment:s;align-items:baseline}
+.step::before{content:counter(s);font-family:var(--serif);font-size:28px;color:var(--blue);line-height:1}
+.step h4{margin:0;font-size:17px;font-weight:500}
+.step p{grid-column:2;margin:0;color:var(--ink-2);font-size:15px;max-width:60ch}
+.step time{grid-column:3;grid-row:1;font-size:14px;color:var(--slate);white-space:nowrap}
+@media (max-width:600px){.step{grid-template-columns:40px 1fr}.step time{grid-column:2;grid-row:auto}}
+
+/* ---------- Форматы ---------- */
+.formats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;background:var(--white)}
+.fmt{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column}
+.fmt + .fmt{border-left:1px solid var(--rule);background:linear-gradient(var(--mist-2),var(--mist-2)) top/100% 4px no-repeat,var(--white)}
+.fmt h3{font-size:24px;margin-bottom:8px}
+.fmt__for{color:var(--slate);font-size:15px;margin-bottom:22px;min-height:3em}
+.fmt dl{margin:0 0 24px;display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px}
+.fmt dt{color:var(--slate)}
+.fmt dd{margin:0;color:var(--ink)}
+.fmt ul{margin:0 0 24px;padding:0;list-style:none;font-size:15px;color:var(--ink-2)}
+.fmt li{padding:8px 0 8px 22px;border-top:1px solid var(--mist);position:relative}
+.fmt li::before{content:"";position:absolute;left:2px;top:17px;width:9px;height:5px;border-left:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(-45deg)}
+.fmt .btn{margin-top:auto;align-self:flex-start}
+.fmt-note{margin-top:20px;font-size:14px;color:var(--slate);max-width:72ch}
+@media (max-width:760px){.formats{grid-template-columns:minmax(0,1fr)}.fmt + .fmt{border-left:0;border-top:1px solid var(--rule)}.fmt__for{min-height:0}}
+
+/* ---------- Квалификация: вкладки ---------- */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;margin-bottom:32px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:none;border:0;padding:12px 18px 14px;font-size:16px;color:var(--slate);
+  border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;
+}
+.tab .n{font-size:13px;color:var(--slate);margin-left:6px;background:var(--mist-2);padding:1px 7px;border-radius:10px}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue-deep)}
+.tab[aria-selected="true"] .n{background:var(--mist);color:var(--blue-deep)}
+.panel[hidden]{display:none}
+
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--mist)}
+.tl .yr{font-size:15px;color:var(--blue-deep);font-weight:500;padding-top:2px}
+.tl h4{margin:0 0 4px;font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.35}
+.tl .org{color:var(--ink-2);font-size:15px;margin:0}
+.tl .det{color:var(--slate);font-size:14px;margin:6px 0 0}
+.tl .kind{display:inline-block;font-size:13px;color:var(--blue-deep);background:var(--mist-2);border-radius:3px;padding:1px 8px;margin-bottom:6px}
+@media (max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+
+.pubtools{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  border:1px solid var(--rule);background:var(--white);border-radius:20px;
+  padding:6px 13px;font-size:14px;color:var(--ink-2);
+}
+.chip[aria-pressed="true"]{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.search{position:relative;margin-left:auto;flex:1 1 220px;max-width:300px}
+.search input{width:100%;padding:8px 12px 8px 34px;border:1px solid var(--rule);border-radius:var(--r-sm);font:inherit;font-size:14px;background:var(--white)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;color:var(--slate)}
+.pubmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;font-size:14px;color:var(--slate);padding:14px 0;border-bottom:1px solid var(--rule)}
+.pubmeta label{display:inline-flex;gap:8px;align-items:center}
+.pubmeta select{font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:var(--r-sm);padding:4px 8px;background:var(--white);color:var(--ink)}
+.cite-style{display:inline-flex;gap:8px;align-items:center}
+
+.pubs{list-style:none;margin:0;padding:0}
+.pub{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 20px;padding:20px 0;border-bottom:1px solid var(--mist)}
+.pub__yr{font-family:var(--serif);font-size:20px;color:var(--blue-deep);line-height:1.3}
+.pub__type{font-size:13px;color:var(--slate);margin-bottom:4px}
+.pub h4{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.4}
+.pub__src{font-size:15px;color:var(--ink-2);margin:0}
+.pub__src i{font-style:italic}
+.pub__auth{font-size:14px;color:var(--slate);margin:4px 0 0}
+.pub__auth b{font-weight:500;color:var(--ink)}
+.pub__act{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.linkbtn{background:none;border:0;padding:2px 0;color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.linkbtn:hover{color:var(--blue-deep)}
+.pub__abs{margin-top:12px;padding:14px 16px;background:var(--paper);border-left:2px solid var(--blue);font-size:15px;color:var(--ink-2);border-radius:0 var(--r-sm) var(--r-sm) 0}
+.pub__abs[hidden]{display:none}
+.empty{padding:32px 0;color:var(--slate)}
+@media (max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}}
+
+.certs{width:100%;border-collapse:collapse;font-size:15px}
+.certs-wrap{overflow-x:auto}
+.certs th{text-align:left;font-weight:500;color:var(--slate);font-size:14px;padding:0 16px 10px 0;border-bottom:1px solid var(--rule)}
+.certs td{padding:16px 16px 16px 0;border-bottom:1px solid var(--mist);vertical-align:top}
+.certs td:first-child{font-family:var(--serif);font-size:17px;min-width:260px}
+.certs .sub{display:block;font-family:var(--sans);font-size:14px;color:var(--slate);margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.status.is-perm::before{background:var(--slate)}
+
+.assoc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin-top:8px}
+.assoc div{padding:16px 0;border-top:1px solid var(--mist)}
+.assoc b{display:block;font-family:var(--serif);font-weight:500;font-size:17px}
+.assoc span{font-size:14px;color:var(--slate)}
+.assoc-title{font-family:var(--serif);font-size:20px;margin:48px 0 8px}
+@media (max-width:600px){.assoc{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Источники ---------- */
+.refs{list-style:none;margin:0;padding:0;counter-reset:r}
+.refs li{
+  display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:16px 12px 16px 0;
+  border-bottom:1px solid var(--mist);font-size:15px;color:var(--ink-2);
+  transition:background .6s;counter-increment:r;
+}
+.refs li::before{content:"[" counter(r) "]";color:var(--blue-deep);font-weight:500}
+.refs li:target{background:var(--mist-2)}
+.refs i{font-style:italic}
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-md);overflow:hidden;margin-top:12px}
+.org{background:var(--white);padding:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:132px}
+.org:hover{background:var(--mist-2);color:var(--ink)}
+.org b{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.3}
+.org span{font-size:14px;color:var(--slate)}
+.org em{font-style:normal;font-size:13px;color:var(--blue);margin-top:auto}
+.src-h{font-family:var(--serif);font-size:22px;margin:0 0 8px}
+.src-h + p{color:var(--slate);font-size:15px;max-width:62ch}
+.src-block + .src-block{margin-top:56px}
+@media (max-width:860px){.orgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.orgs{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Вопросы ---------- */
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:20px 40px 20px 0;position:relative;
+  font-family:var(--serif);font-size:19px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:28px;width:10px;height:10px;border-right:1.5px solid var(--blue);border-bottom:1.5px solid var(--blue);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:32px}
+.faq .ans{padding:0 0 20px;color:var(--ink-2);max-width:66ch;font-size:16px}
+
+/* ---------- Форма записи ---------- */
+.book{background:var(--ink);color:#E7EDF3;border-top:0}
+.book .sec__side h2{color:#fff}
+.book .sec__side p{color:#A9B6C4}
+.crisis{margin-top:28px;padding:16px 18px;border:1px solid #3A4E67;border-radius:var(--r-sm);font-size:14px;color:#C9D3DE;line-height:1.5}
+.crisis b{color:#fff;font-weight:500}
+.crisis a{color:#fff}
+.form{background:var(--white);color:var(--ink);border-radius:var(--r-md);padding:clamp(22px,3.4vw,40px)}
+.form fieldset{border:0;margin:0 0 28px;padding:0;min-width:0}
+.form legend{font-family:var(--serif);font-size:19px;margin-bottom:12px;padding:0}
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt__box{
+  display:block;height:100%;border:1px solid var(--rule);border-radius:var(--r-sm);padding:16px 16px 16px 46px;position:relative;
+  transition:border-color .15s,background .15s;
+}
+.opt__box::before{content:"";position:absolute;left:16px;top:19px;width:16px;height:16px;border:1.5px solid var(--slate);border-radius:50%;background:var(--white)}
+.opt input:checked + .opt__box{border-color:var(--blue-deep);background:var(--mist-2);box-shadow:inset 0 0 0 1px var(--blue-deep)}
+.opt input:checked + .opt__box::before{border-color:var(--blue-deep);box-shadow:inset 0 0 0 4px var(--white);background:var(--blue-deep)}
+.opt input:focus-visible + .opt__box{outline:2px solid var(--blue);outline-offset:2px}
+.opt__box b{display:block;font-weight:500;font-size:16px}
+.opt__box span{display:block;font-size:14px;color:var(--slate);margin-top:3px}
+.opt--compact .opt__box{padding:12px 14px 12px 42px}
+.opt--compact .opt__box::before{top:15px;left:14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.slot span{display:block;border:1px solid var(--rule);border-radius:20px;padding:7px 14px;font-size:14px;color:var(--ink-2);transition:all .15s}
+.slot input:checked + span{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff}
+.slot input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field--full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:500;color:var(--ink-2)}
+.field label small{font-weight:400;color:var(--slate)}
+.field input,.field select,.field textarea{
+  font:inherit;font-size:16px;color:var(--ink);background:var(--white);
+  border:1px solid var(--rule);border-radius:var(--r-sm);padding:11px 12px;width:100%;
+}
+.field textarea{min-height:96px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(45,91,136,.18)}
+.field .hint{font-size:13px;color:var(--slate)}
+.field .err{display:none;font-size:13px;color:var(--err)}
+.field input:user-invalid{border-color:var(--err);background:#FBF3F1}
+.field input:user-invalid ~ .err{display:flex;gap:6px}
+.notice{
+  display:flex;gap:12px;padding:14px 16px;background:var(--mist-2);border-radius:var(--r-sm);
+  font-size:14px;color:var(--ink-2);margin-top:14px;line-height:1.5
+}
+.notice svg{flex:none;width:18px;height:18px;color:var(--blue-deep);margin-top:1px}
+.notice[hidden]{display:none}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2);margin:4px 0 24px}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue-deep);flex:none}
+.consent-err{display:none;color:var(--err);font-size:13px;margin:-16px 0 20px 30px}
+.consent-err.is-on{display:block}
+.form__foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--rule)}
+.form__sum{font-size:14px;color:var(--slate);margin:0}
+.form__sum b{color:var(--ink);font-weight:500}
+.form .btn--solid{padding:14px 26px;font-size:16px}
+.done{padding:8px 0}
+.done h3{font-size:26px;margin-bottom:10px}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:24px 0;font-size:15px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.done dt{color:var(--slate)}
+.done dd{margin:0}
+@media (max-width:640px){.opt-grid,.fields{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Подвал ---------- */
+.foot{background:var(--ink);color:#A9B6C4;font-size:14px;padding:0 0 40px}
+.foot__in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:32px;border-top:1px solid #2C3E55}
+.foot b{color:#fff;font-weight:500;display:block;margin-bottom:6px}
+.foot p{margin:0 0 4px}
+.foot a{color:#DCE5EE}
+.foot small{display:block;margin-top:32px;color:#7F8FA1;max-width:90ch;line-height:1.5}
+@media (max-width:760px){.foot__in{grid-template-columns:minmax(0,1fr)}}
+
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:var(--r-sm);font-size:14px;opacity:0;pointer-events:none;transition:all .2s;z-index:60
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<!-- ========================= ШАПКА ========================= -->
+<header class="top" id="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#main">
+      <b>Елена Орлова</b>
+      <span>психиатр, психотерапевт, к.м.н.</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#approach">Подход</a>
+      <a href="#formats">Форматы</a>
+      <a href="#credentials">Квалификация</a>
+      <a href="#sources">Источники</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Меню</button>
+    <a class="btn btn--solid" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========================= ГЕРОЙ ========================= -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <h1>Психотерапия и лекарства по одному плану, с измеримым результатом</h1>
+      <p class="hero__lead">Помогаю при депрессии, тревожных расстройствах и нарушениях сна. Решения о лечении принимаем вместе, опираясь на клинические рекомендации, данные исследований и ваши цели.</p>
+      <div class="hero__who">
+        <div class="mono" aria-hidden="true">ЕО</div>
+        <p><strong>Елена Викторовна Орлова</strong>Кандидат медицинских наук, врач-психиатр и психотерапевт. Клиническая практика с 2012 года, 11 научных публикаций.</p>
+      </div>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#book">Записаться на приём</a>
+        <a class="btn btn--line" href="#credentials">Образование и публикации</a>
+      </div>
+    </div>
+
+    <figure class="figure" aria-labelledby="figTitle">
+      <div class="figure__head">
+        <h2 class="figure__title" id="figTitle">Как мы видим, что лечение работает
+          <small>Выраженность депрессии по шкале PHQ-9, баллы</small></h2>
+        <div class="seg" role="group" aria-label="Показать траекторию">
+          <button type="button" data-series="a" aria-pressed="false">Психотерапия</button>
+          <button type="button" data-series="b" aria-pressed="true">Психотерапия и препараты</button>
+        </div>
+      </div>
+      <div class="chart" id="chart">
+        <div class="tip" id="tip" role="status" aria-live="polite"></div>
+      </div>
+      <figcaption class="figure__cap" id="figCap">
+        <b>Схема, а не прогноз.</b> На каждом визите вы заполняете короткую валидированную шкалу<sup class="ref"><a href="#ref-1">1</a></sup>, и мы сверяем динамику с планом. Если к 6–8 неделе улучшения недостаточно, план меняется, а не продолжается «по инерции». По данным метаанализов, сочетание психотерапии и фармакотерапии при умеренной и тяжёлой депрессии в среднем эффективнее каждого метода по отдельности<sup class="ref"><a href="#ref-3">3</a></sup>.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ========================= ПОДХОД ========================= -->
+<section class="sec sec--white" id="approach">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Подход</h2>
+      <p>Медицина, основанная на доказательствах, и внимательный разговор не исключают друг друга.</p>
+    </div></div>
+    <div>
+      <div class="letter">
+        <p>Первая встреча — это разговор, а не экзамен. Я задаю много вопросов, потому что точный диагноз определяет всё остальное: какая психотерапия подойдёт, нужны ли препараты и чего ждать от лечения.</p>
+        <p>Лекарства назначаю не всем. Если они уместны, объясняю, зачем именно этот препарат, какие побочные эффекты возможны и как мы поймём, что он помогает. Вы можете задать любой вопрос и отказаться от любой части плана.</p>
+        <p class="sign">Елена Орлова</p>
+      </div>
+
+      <div class="principles">
+        <div class="principle">
+          <h3>Диагностика по стандартам</h3>
+          <p>Структурированное клиническое интервью, критерии МКБ-11 и валидированные шкалы: PHQ-9, GAD-7<sup class="ref"><a href="#ref-1">1</a></sup><sup class="ref"><a href="#ref-2">2</a></sup>. При необходимости направляю на обследование, чтобы исключить соматические причины симптомов.</p>
+        </div>
+        <div class="principle">
+          <h3>Методы с доказанной эффективностью</h3>
+          <p>Когнитивно-поведенческая терапия и её современные модификации. Выбор метода определяется диагнозом и клиническими рекомендациями<sup class="ref"><a href="#ref-5">5</a></sup>, а не предпочтениями терапевта.</p>
+        </div>
+        <div class="principle">
+          <h3>Препараты по показаниям</h3>
+          <p>Минимальная эффективная доза, плановый контроль переносимости, заранее оговорённый срок оценки. Отмену планируем постепенно и вместе<sup class="ref"><a href="#ref-4">4</a></sup>.</p>
+        </div>
+      </div>
+
+      <h3 class="steps-title">Как устроено лечение</h3>
+      <ol class="steps">
+        <li class="step"><h4>Первичная консультация</h4><time>60–90 минут</time><p>Подробный анамнез, текущие симптомы, шкалы. В конце — предварительное заключение и варианты лечения.</p></li>
+        <li class="step"><h4>План лечения</h4><time>на первом приёме</time><p>Цели, выбранный метод, частота встреч и контрольные точки. Если показаны препараты — схема и что отслеживать.</p></li>
+        <li class="step"><h4>Регулярные встречи и измерения</h4><time>каждые 1–4 недели</time><p>Психотерапевтические сессии и короткие контрольные визиты, повторное заполнение шкал.</p></li>
+        <li class="step"><h4>Пересмотр и поддерживающая фаза</h4><time>через 6–12 недель</time><p>Сверяем результат с целями. После ремиссии — план профилактики рецидивов и, при необходимости, постепенной отмены препаратов.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ФОРМАТЫ ========================= -->
+<section class="sec" id="formats">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Форматы работы</h2>
+      <p>Формат можно поменять по ходу лечения, если изменятся показания или ваши предпочтения.</p>
+    </div></div>
+    <div>
+      <div class="formats">
+        <article class="fmt">
+          <h3>Консультация и психотерапия</h3>
+          <p class="fmt__for">Если нужна диагностика, второе мнение или психотерапия без назначения препаратов.</p>
+          <dl>
+            <dt>Длительность</dt><dd>60 минут</dd>
+            <dt>Стоимость</dt><dd>6 000 ₽</dd>
+            <dt>Формат</dt><dd>очно или онлайн</dd>
+          </dl>
+          <ul>
+            <li>Диагностическое интервью и шкалы</li>
+            <li>Письменное заключение с рекомендациями</li>
+            <li>Курс КПТ: обычно 12–20 сессий</li>
+          </ul>
+          <button class="btn btn--line" type="button" data-pick="consult">Выбрать этот формат</button>
+        </article>
+        <article class="fmt">
+          <h3>С медикаментозным сопровождением</h3>
+          <p class="fmt__for">Если выраженность симптомов или предыдущий опыт лечения говорят в пользу фармакотерапии.</p>
+          <dl>
+            <dt>Первичный приём</dt><dd>90 минут, 9 000 ₽</dd>
+            <dt>Контрольный визит</dt><dd>30 минут, 4 000 ₽</dd>
+            <dt>Формат</dt><dd>первый приём очно, далее по выбору</dd>
+          </dl>
+          <ul>
+            <li>Назначение и коррекция терапии</li>
+            <li>Контроль переносимости и лабораторных показателей</li>
+            <li>Психотерапия параллельно или по этапам</li>
+          </ul>
+          <button class="btn btn--solid" type="button" data-pick="med">Выбрать этот формат</button>
+        </article>
+      </div>
+      <p class="fmt-note">Цены указаны как пример и не являются публичной офертой. Первичное назначение лечения по закону требует очного приёма; онлайн возможны последующие консультации и коррекция ранее назначенной терапии (ст. 36.2 ФЗ № 323).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= КВАЛИФИКАЦИЯ ========================= -->
+<section class="sec sec--white" id="credentials">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Квалификация</h2>
+      <p>Полный перечень образования, мест работы, публикаций и действующих документов. Каждую позицию можно проверить по указанным источникам.</p>
+    </div></div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Квалификация">
+        <button class="tab" role="tab" id="t-edu" aria-controls="p-edu" aria-selected="true">Образование<span class="n" id="n-edu"></span></button>
+        <button class="tab" role="tab" id="t-exp" aria-controls="p-exp" aria-selected="false" tabindex="-1">Практика<span class="n" id="n-exp"></span></button>
+        <button class="tab" role="tab" id="t-pub" aria-controls="p-pub" aria-selected="false" tabindex="-1">Публикации<span class="n" id="n-pub"></span></button>
+        <button class="tab" role="tab" id="t-cert" aria-controls="p-cert" aria-selected="false" tabindex="-1">Сертификаты<span class="n" id="n-cert"></span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-edu" aria-labelledby="t-edu" tabindex="0">
+        <ul class="tl" id="eduList"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-exp" aria-labelledby="t-exp" tabindex="0" hidden>
+        <ul class="tl" id="expList"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-pub" aria-labelledby="t-pub" tabindex="0" hidden>
+        <div class="pubtools">
+          <div class="chips" id="pubFilter" role="group" aria-label="Тип публикации"></div>
+          <div class="search">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+            <label class="sr-only" for="pubSearch">Поиск по публикациям</label>
+            <input id="pubSearch" type="search" placeholder="Поиск по названию или журналу">
+          </div>
+        </div>
+        <div class="pubmeta">
+          <span id="pubCount" aria-live="polite"></span>
+          <span style="display:flex;gap:18px;flex-wrap:wrap">
+            <label>Сортировка
+              <select id="pubSort"><option value="desc">сначала новые</option><option value="asc">сначала старые</option></select>
+            </label>
+            <label class="cite-style">Формат цитаты
+              <select id="citeStyle"><option value="gost">ГОСТ Р 7.0.100</option><option value="apa">APA 7</option></select>
+            </label>
+          </span>
+        </div>
+        <ul class="pubs" id="pubList"></ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p-cert" aria-labelledby="t-cert" tabindex="0" hidden>
+        <div class="certs-wrap">
+          <table class="certs">
+            <thead><tr><th scope="col">Документ</th><th scope="col">Объём</th><th scope="col">Год</th><th scope="col">Статус</th></tr></thead>
+            <tbody id="certList"></tbody>
+          </table>
+        </div>
+        <h3 class="assoc-title">Профессиональные сообщества</h3>
+        <div class="assoc" id="assocList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ИСТОЧНИКИ ========================= -->
+<section class="sec" id="sources">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Источники</h2>
+      <p>На что опирается лечение. Ссылки ведут на первоисточники, а не на пересказы.</p>
+    </div></div>
+    <div>
+      <div class="src-block">
+        <h3 class="src-h">Цитируемые работы</h3>
+        <p>Номера в квадратных скобках соответствуют ссылкам в тексте страницы.</p>
+        <ol class="refs">
+          <li id="ref-1"><span>Kroenke K., Spitzer R. L., Williams J. B. The PHQ-9: validity of a brief depression severity measure. <i>Journal of General Internal Medicine</i>. 2001;16(9):606–613.</span></li>
+          <li id="ref-2"><span>Spitzer R. L., Kroenke K., Williams J. B., Löwe B. A brief measure for assessing generalized anxiety disorder: the GAD-7. <i>Archives of Internal Medicine</i>. 2006;166(10):1092–1097.</span></li>
+          <li id="ref-3"><span>Cuijpers P., Sijbrandij M., Koole S. L. et al. Adding psychotherapy to antidepressant medication in depression and anxiety disorders: a meta-analysis. <i>World Psychiatry</i>. 2014;13(1):56–67.</span></li>
+          <li id="ref-4"><span>Fournier J. C., DeRubeis R. J., Hollon S. D. et al. Antidepressant drug effects and depression severity: a patient-level meta-analysis. <i>JAMA</i>. 2010;303(1):47–53.</span></li>
+          <li id="ref-5"><span>Клинические рекомендации Министерства здравоохранения РФ: «Депрессивный эпизод, рекуррентное депрессивное расстройство», «Генерализованное тревожное расстройство». Рубрикатор клинических рекомендаций, <a href="https://cr.minzdrav.gov.ru" target="_blank" rel="noopener">cr.minzdrav.gov.ru</a>.</span></li>
+        </ol>
+      </div>
+
+      <div class="src-block">
+        <h3 class="src-h">Рекомендации и профессиональные организации</h3>
+        <p>Где публикуются стандарты лечения и где можно самостоятельно проверить информацию о методах.</p>
+        <div class="orgs">
+          <a class="org" href="https://cr.minzdrav.gov.ru" target="_blank" rel="noopener"><b>Рубрикатор клинических рекомендаций</b><span>Минздрав России, действующие протоколы</span><em>cr.minzdrav.gov.ru</em></a>
+          <a class="org" href="https://psychiatr.ru" target="_blank" rel="noopener"><b>Российское общество психиатров</b><span>Профессиональное сообщество, разработчик рекомендаций</span><em>psychiatr.ru</em></a>
+          <a class="org" href="https://www.europsy.net" target="_blank" rel="noopener"><b>European Psychiatric Association</b><span>Европейская психиатрическая ассоциация</span><em>europsy.net</em></a>
+          <a class="org" href="https://www.nice.org.uk/guidance" target="_blank" rel="noopener"><b>NICE Guidance</b><span>Руководства по депрессии и тревожным расстройствам</span><em>nice.org.uk</em></a>
+          <a class="org" href="https://www.cochranelibrary.com" target="_blank" rel="noopener"><b>Cochrane Library</b><span>Систематические обзоры клинических вмешательств</span><em>cochranelibrary.com</em></a>
+          <a class="org" href="https://www.who.int/health-topics/mental-health" target="_blank" rel="noopener"><b>ВОЗ: психическое здоровье</b><span>Классификация МКБ-11 и глобальные данные</span><em>who.int</em></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ВОПРОСЫ ========================= -->
+<section class="sec sec--white" id="faq">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Частые вопросы</h2>
+      <p>Если вашего вопроса здесь нет, его можно задать в заявке.</p>
+    </div></div>
+    <div class="faq">
+      <details>
+        <summary>Вызывают ли антидепрессанты зависимость?</summary>
+        <div class="ans">Современные антидепрессанты не вызывают зависимости в клиническом смысле: нет влечения и необходимости повышать дозу. При резком прекращении приёма возможен синдром отмены, поэтому отмену всегда планируем постепенно. Препараты с риском зависимости, например бензодиазепины, назначаю только короткими курсами и по строгим показаниям.</div>
+      </details>
+      <details>
+        <summary>Можно ли обойтись только психотерапией?</summary>
+        <div class="ans">Во многих случаях да. При лёгкой и умеренной депрессии и большинстве тревожных расстройств психотерапия — полноценный метод первой линии. При тяжёлых состояниях обсудим, какую пользу могут добавить препараты; окончательное решение остаётся за вами.</div>
+      </details>
+      <details>
+        <summary>Меня поставят на учёт?</summary>
+        <div class="ans">Добровольная консультация в частной практике не означает установления диспансерного наблюдения. Сведения о факте обращения и состоянии здоровья составляют врачебную тайну (ст. 13 ФЗ № 323) и без вашего согласия не передаются, за исключением случаев, прямо указанных в законе.</div>
+      </details>
+      <details>
+        <summary>Что взять на первый приём?</summary>
+        <div class="ans">Выписки и заключения предыдущих специалистов, если они есть, список принимаемых препаратов с дозировками и результаты недавних анализов. Если документов нет — ничего страшного, начнём с беседы.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= ЗАПИСЬ ========================= -->
+<section class="sec book" id="book">
+  <div class="wrap sec__grid">
+    <div class="sec__side"><div class="sticky">
+      <h2>Запись на приём</h2>
+      <p>Администратор свяжется с вами в течение рабочего дня, чтобы подобрать время. Заявка ни к чему не обязывает.</p>
+      <div class="crisis" role="note">
+        <b>Если есть угроза жизни или мысли о самоповреждении</b>, не ждите записи: звоните <a href="tel:112">112</a> или в скорую помощь <a href="tel:103">103</a>.
+      </div>
+    </div></div>
+
+    <div>
+      <form class="form" id="bookForm" novalidate>
+        <fieldset>
+          <legend>Формат</legend>
+          <div class="opt-grid">
+            <label class="opt">
+              <input type="radio" name="format" value="consult" checked>
+              <span class="opt__box"><b>Только консультация</b><span>Диагностика, заключение, психотерапия. 60 минут.</span></span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="format" value="med">
+              <span class="opt__box"><b>С медикаментозной поддержкой</b><span>Первичный приём 90 минут, затем контрольные визиты.</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Где удобнее</legend>
+          <div class="opt-grid">
+            <label class="opt opt--compact">
+              <input type="radio" name="mode" value="offline" checked>
+              <span class="opt__box"><b>Очно</b><span>Москва, ул. Примерная, 12</span></span>
+            </label>
+            <label class="opt opt--compact">
+              <input type="radio" name="mode" value="online">
+              <span class="opt__box"><b>Онлайн</b><span>Защищённая видеосвязь</span></span>
+            </label>
+          </div>
+          <div class="notice" id="legalNotice" hidden>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1"/></svg>
+            <span>Первичное назначение препаратов возможно только на очном приёме. Онлайн можно записаться, если лечение уже было назначено мной ранее, — для контроля и коррекции терапии.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Удобное время <small style="font-family:var(--sans);font-size:14px;color:var(--slate)">можно выбрать несколько</small></legend>
+          <div class="slots">
+            <label class="slot"><input type="checkbox" name="slot" value="Утро, 9–12"><span>Утро, 9–12</span></label>
+            <label class="slot"><input type="checkbox" name="slot" value="День, 12–16"><span>День, 12–16</span></label>
+            <label class="slot"><input type="checkbox" name="slot" value="Вечер, 16–20"><span>Вечер, 16–20</span></label>
+            <label class="slot"><input type="checkbox" name="slot" value="Суббота"><span>Суббота</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Контакты</legend>
+          <div class="fields">
+            <div class="field">
+              <label for="fName">Как к вам обращаться</label>
+              <input id="fName" name="name" autocomplete="name" required aria-describedby="fNameErr">
+              <span class="err" id="fNameErr">Укажите имя, чтобы администратор знал, как к вам обратиться.</span>
+            </div>
+            <div class="field">
+              <label for="fPhone">Телефон</label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9\s\(\)\+\-]{10,}" placeholder="+7 900 000-00-00" aria-describedby="fPhoneErr">
+              <span class="err" id="fPhoneErr">Введите номер целиком, минимум 10 цифр.</span>
+            </div>
+            <div class="field">
+              <label for="fChannel">Как с вами связаться</label>
+              <select id="fChannel" name="channel">
+                <option>Звонок</option><option>Telegram</option><option>WhatsApp</option><option>SMS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fEmail">Эл. почта <small>необязательно</small></label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" aria-describedby="fEmailErr">
+              <span class="err" id="fEmailErr">Проверьте адрес: в нём должен быть символ @ и домен.</span>
+            </div>
+            <div class="field field--full">
+              <label for="fReason">Что вас беспокоит <small>необязательно</small></label>
+              <textarea id="fReason" name="reason" maxlength="600" aria-describedby="fReasonHint"></textarea>
+              <span class="hint" id="fReasonHint">Достаточно пары слов, например «тревога, плохо сплю». Подробно поговорим на приёме.</span>
+            </div>
+            <div class="field field--full" id="medsField" hidden>
+              <label for="fMeds">Принимаете ли сейчас препараты <small>необязательно</small></label>
+              <textarea id="fMeds" name="meds" maxlength="400" aria-describedby="fMedsHint"></textarea>
+              <span class="hint" id="fMedsHint">Названия и дозировки, если помните. Это поможет заранее учесть возможные взаимодействия.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" id="fConsent" name="consent" required>
+          <span>Согласен(на) на обработку персональных данных в соответствии с ФЗ № 152 «О персональных данных» и <a href="#" onclick="return false">политикой конфиденциальности</a>.</span>
+        </label>
+        <p class="consent-err" id="consentErr">Чтобы отправить заявку, отметьте согласие на обработку данных.</p>
+
+        <div class="form__foot">
+          <p class="form__sum" id="formSum" aria-live="polite"></p>
+          <button class="btn btn--solid" type="submit">Отправить заявку</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <div>
+        <b>Елена Викторовна Орлова</b>
+        <p>Врач-психиатр, психотерапевт, к.м.н.</p>
+        <p>Лицензия на медицинскую деятельность № Л041-00000-00/00000000</p>
+      </div>
+      <div>
+        <b>Кабинет</b>
+        <p>Москва, ул. Примерная, 12, офис 4</p>
+        <p>Пн–Пт 9:00–20:00, Сб 10:00–15:00</p>
+      </div>
+      <div>
+        <b>Связь</b>
+        <p><a href="tel:+79000000000">+7 900 000-00-00</a></p>
+        <p><a href="mailto:clinic@example.ru">clinic@example.ru</a></p>
+      </div>
+    </div>
+    <small>Информация на сайте носит ознакомительный характер и не заменяет консультацию врача. Имеются противопоказания, необходима консультация специалиста. Экстренная помощь: 112, скорая помощь: 103.</small>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ. Замените примерные значения на реальные.
+   ============================================================ */
+const EDUCATION = [
+  {years:"2019", kind:"Учёная степень", title:"Кандидат медицинских наук, специальность 3.1.17 «Психиатрия и наркология»", org:"Диссертационный совет при медицинском университете", det:"Диссертация: «Клинико-терапевтические закономерности тревожной депрессии при комбинированном лечении»"},
+  {years:"2014–2016", kind:"Профессиональная переподготовка", title:"Психотерапия", org:"Кафедра психотерапии и медицинской психологии, 576 ч.", det:"Итоговая работа по когнитивно-поведенческой терапии тревожных расстройств"},
+  {years:"2012–2014", kind:"Ординатура", title:"Психиатрия", org:"Первый Московский государственный медицинский университет им. И. М. Сеченова", det:"Клиническая база: отделение пограничных состояний"},
+  {years:"2006–2012", kind:"Высшее образование", title:"Лечебное дело, диплом с отличием", org:"Первый Московский государственный медицинский университет им. И. М. Сеченова", det:""}
+];
+
+const EXPERIENCE = [
+  {years:"2020 — наст. время", title:"Частная практика", org:"Амбулаторный приём, психотерапия и фармакотерапия", det:"Депрессивные и тревожные расстройства, ОКР, нарушения сна, расстройства адаптации"},
+  {years:"2016 — 2022", title:"Научный сотрудник", org:"Отдел пограничной психиатрии научного центра", det:"Клинические исследования комбинированной терапии; параллельно — ведение пациентов"},
+  {years:"2014 — 2020", title:"Врач-психиатр, психотерапевт", org:"Психоневрологический диспансер, амбулаторное отделение", det:"Около 3 500 первичных консультаций, групповая КПТ для пациентов с паническим расстройством"}
+];
+
+// type: article | review | chapter | abstract
+// doi — оставьте пустым, если нет; тогда ссылка не выводится
+const PUBLICATIONS = [
+  {year:2024, type:"review", authors:["Орлова Е. В.","Иванов П. С."], title:"Комбинированная терапия тревожной депрессии: обзор рандомизированных исследований", journal:"Журнал неврологии и психиатрии им. С. С. Корсакова", vol:"124", issue:"5", pages:"18–26", doi:"", abstract:"Систематизированы данные рандомизированных исследований, сравнивающих фармакотерапию, психотерапию и их сочетание при депрессии с выраженной тревогой. Показано преимущество комбинированного подхода по частоте ответа при умеренной и тяжёлой выраженности симптомов."},
+  {year:2023, type:"article", authors:["Орлова Е. В.","Смирнова А. Д.","Кузнецов М. Л."], title:"Измерение результатов в амбулаторной психиатрической практике: опыт внедрения PHQ-9 и GAD-7", journal:"Социальная и клиническая психиатрия", vol:"33", issue:"2", pages:"41–48", doi:"", abstract:"Описан опыт регулярного использования шкал самооценки на каждом визите у 412 амбулаторных пациентов. Регулярное измерение сопровождалось более ранним пересмотром терапии при недостаточном ответе."},
+  {year:2022, type:"chapter", authors:["Орлова Е. В."], title:"Когнитивно-поведенческая терапия в сочетании с фармакотерапией", journal:"Психотерапия: национальное руководство (коллектив авторов)", vol:"", issue:"", pages:"312–329", doi:"", abstract:"Глава посвящена практическим аспектам совместного применения КПТ и антидепрессантов: последовательность вмешательств, работа с приверженностью, профилактика рецидивов."},
+  {year:2021, type:"article", authors:["Орлова Е. В.","Петрова Н. Г."], title:"Приверженность терапии антидепрессантами и роль информированного согласия", journal:"Обозрение психиатрии и медицинской психологии им. В. М. Бехтерева", vol:"55", issue:"3", pages:"64–71", doi:"", abstract:"Проспективное наблюдение показало, что структурированное обсуждение ожидаемых эффектов и побочных действий на первом приёме связано с меньшей частотой самостоятельного прекращения лечения в первые 8 недель."},
+  {year:2020, type:"article", authors:["Иванов П. С.","Орлова Е. В."], title:"Инсомния при тревожных расстройствах: клиническая структура и подходы к терапии", journal:"Психиатрия", vol:"18", issue:"4", pages:"22–30", doi:"", abstract:"Анализ клинической структуры нарушений сна у пациентов с ГТР и паническим расстройством; обсуждается место когнитивно-поведенческой терапии инсомнии как метода первой линии."},
+  {year:2019, type:"article", authors:["Орлова Е. В."], title:"Клинико-терапевтические закономерности тревожной депрессии", journal:"Журнал неврологии и психиатрии им. С. С. Корсакова", vol:"119", issue:"8", pages:"33–40", doi:"", abstract:"Основные результаты диссертационного исследования: предикторы ответа на терапию у пациентов с тревожной депрессией."},
+  {year:2018, type:"abstract", authors:["Орлова Е. В.","Смирнова А. Д."], title:"Групповая КПТ панического расстройства в условиях диспансера", journal:"Материалы XVII съезда психиатров России", vol:"", issue:"", pages:"205", doi:"", abstract:"Результаты пилотной программы групповой КПТ: снижение частоты панических атак и уровня избегания к концу 10-недельного курса."},
+  {year:2017, type:"abstract", authors:["Орлова Е. В."], title:"Шкалы самооценки в рутинной практике: барьеры и решения", journal:"Материалы конференции «Доказательная психиатрия»", vol:"", issue:"", pages:"48–49", doi:"", abstract:"Обсуждаются организационные барьеры внедрения шкал самооценки и способы сократить нагрузку на врача."},
+  {year:2016, type:"article", authors:["Кузнецов М. Л.","Орлова Е. В.","Иванов П. С."], title:"Расстройства адаптации: дифференциальная диагностика с депрессивным эпизодом", journal:"Социальная и клиническая психиатрия", vol:"26", issue:"1", pages:"12–19", doi:"", abstract:"Предложен алгоритм дифференциальной диагностики расстройства адаптации и депрессивного эпизода на амбулаторном этапе."},
+  {year:2023, type:"abstract", authors:["Орлова Е. В."], title:"Measurement-based care in outpatient treatment of anxious depression", journal:"European Psychiatry (Congress abstracts)", vol:"66", issue:"S1", pages:"S512", doi:"", abstract:"Congress poster: routine outcome monitoring with PHQ-9 and GAD-7 in combined treatment of anxious depression."},
+  {year:2021, type:"review", authors:["Петрова Н. Г.","Орлова Е. В."], title:"Синдром отмены антидепрессантов: современные представления", journal:"Психиатрия и психофармакотерапия", vol:"23", issue:"2", pages:"4–11", doi:"", abstract:"Обзор данных о частоте, факторах риска и стратегиях постепенной отмены антидепрессантов."}
+];
+const PUB_TYPES = {article:"Статьи", review:"Обзоры", chapter:"Главы в книгах", abstract:"Тезисы"};
+const PUB_TYPE_ONE = {article:"Оригинальная статья", review:"Обзор", chapter:"Глава в руководстве", abstract:"Тезисы доклада"};
+
+const CERTS = [
+  {title:"Периодическая аккредитация: «Психиатрия»", org:"Федеральная аккредитационная комиссия", vol:"144 ч. НМО", year:2024, valid:"2029-03"},
+  {title:"Периодическая аккредитация: «Психотерапия»", org:"Федеральная аккредитационная комиссия", vol:"144 ч. НМО", year:2023, valid:"2028-11"},
+  {title:"Когнитивно-поведенческая терапия депрессии и тревожных расстройств", org:"Ассоциация когнитивно-поведенческой психотерапии", vol:"144 ч.", year:2017, valid:""},
+  {title:"Когнитивно-поведенческая терапия инсомнии (CBT-I)", org:"Повышение квалификации", vol:"72 ч.", year:2021, valid:""},
+  {title:"Клиническая психофармакология", org:"Повышение квалификации, кафедра психиатрии", vol:"72 ч.", year:2022, valid:""},
+  {title:"Надлежащая клиническая практика (GCP)", org:"Сертификат исследователя", vol:"36 ч.", year:2018, valid:""}
+];
+const ASSOC = [
+  {name:"Российское общество психиатров", role:"действительный член с 2015 года"},
+  {name:"European Psychiatric Association", role:"член с 2019 года"},
+  {name:"Ассоциация когнитивно-поведенческой психотерапии", role:"член с 2017 года"},
+  {name:"Российское общество сомнологов", role:"член с 2021 года"}
+];
+
+/* ============================================================
+   УТИЛИТЫ
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('is-on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('is-on'),2200)}
+
+/* ============================================================
+   ШАПКА И НАВИГАЦИЯ
+   ============================================================ */
+const topBar = $('#top');
+addEventListener('scroll', () => topBar.classList.toggle('is-scrolled', scrollY > 8), {passive:true});
+const menuBtn = $('#menuBtn'), nav = $('#nav');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('is-open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+$$('#nav a').forEach(a => a.addEventListener('click', () => {nav.classList.remove('is-open');menuBtn.setAttribute('aria-expanded', false)}));
+const navLinks = $$('#nav a');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(l => l.getAttribute('href') === '#' + e.target.id ? l.setAttribute('aria-current','true') : l.removeAttribute('aria-current'));
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+['approach','formats','credentials','sources','faq'].forEach(id => io.observe(document.getElementById(id)));
+
+/* ============================================================
+   ГРАФИК PHQ-9
+   ============================================================ */
+(function chart(){
+  const W=600, H=360, L=40, R=150, T=12, B=40;
+  const pw=W-L-R, ph=H-T-B, maxW=24, maxS=27;
+  const x = w => L + w/maxW*pw;
+  const y = s => T + (maxS - s)/maxS*ph;
+  const bands = [
+    {from:20,to:27,label:"тяжёлые",op:.30},
+    {from:15,to:20,label:"умеренно тяжёлые",op:.22},
+    {from:10,to:15,label:"умеренные",op:.15},
+    {from:5,to:10,label:"лёгкие",op:.09},
+    {from:0,to:5,label:"минимальные",op:.04}
+  ];
+  const weeks = [0,2,4,6,8,10,12,16,20,24];
+  const series = {
+    a:{name:"Психотерапия", v:[21,20,19,17,15,13.5,12,10,9,8.5]},
+    b:{name:"Психотерапия и препараты", v:[21,19.5,17,14,11.5,9.5,8,6.5,5.5,5]}
+  };
+  const notes = {0:"исходная оценка",6:"первая оценка ответа",12:"пересмотр плана",24:"поддерживающая фаза"};
+  const bandOf = s => s>=20?"тяжёлые":s>=15?"умеренно тяжёлые":s>=10?"умеренные":s>=5?"лёгкие":"минимальные";
+
+  // сглаживание Catmull-Rom -> кривые Безье
+  function path(vals){
+    const p = weeks.map((w,i)=>[x(w),y(vals[i])]);
+    let d = `M${p[0][0]},${p[0][1]}`;
+    for (let i=0;i<p.length-1;i++){
+      const p0=p[i-1]||p[i], p1=p[i], p2=p[i+1], p3=p[i+2]||p2;
+      const c1=[p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6];
+      const c2=[p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6];
+      d += ` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chartDesc"><desc id="chartDesc">Схематичный график снижения баллов PHQ-9 за 24 недели лечения. При сочетании психотерапии и препаратов показатель снижается с 21 до 5 баллов, при одной психотерапии — с 21 до 8,5 баллов.</desc>`;
+  bands.forEach(b=>{
+    svg += `<rect x="${L}" y="${y(b.to)}" width="${pw}" height="${y(b.from)-y(b.to)}" fill="#2D5B88" fill-opacity="${b.op}"/>`;
+    svg += `<text class="band-label" x="${L+pw+10}" y="${(y(b.to)+y(b.from))/2+4}">${b.label}</text>`;
+  });
+  [0,5,10,15,20,27].forEach(s=> svg += `<text class="axis" x="${L-8}" y="${y(s)+4}" text-anchor="end">${s}</text>`);
+  [0,4,8,12,16,20,24].forEach(w=> svg += `<text class="axis" x="${x(w)}" y="${H-B+20}" text-anchor="middle">${w}</text>`);
+  svg += `<text class="axis" x="${L+pw/2}" y="${H-4}" text-anchor="middle">недели лечения</text>`;
+  [[6,"оценка ответа",T+16],[12,"пересмотр плана",T+36]].forEach(([w,t,ty])=>{
+    svg += `<line class="marker" x1="${x(w)}" x2="${x(w)}" y1="${T}" y2="${T+ph}"/>`;
+    svg += `<text class="marker-t" x="${x(w)+6}" y="${ty}">${t}</text>`;
+  });
+  svg += `<path class="series series--a is-muted" id="sA" d="${path(series.a.v)}"/>`;
+  svg += `<path class="series series--b is-active" id="sB" d="${path(series.b.v)}"/>`;
+  ['a','b'].forEach(k=>{
+    weeks.forEach((w,i)=>{
+      const s = series[k].v[i];
+      const label = `${series[k].name}, неделя ${w}: ${String(s).replace('.',',')} балла, ${bandOf(s)} симптомы${notes[w]?', '+notes[w]:''}`;
+      svg += `<circle class="pt pt--${k} ${k==='a'?'is-hidden':''}" data-k="${k}" data-i="${i}" cx="${x(w)}" cy="${y(s)}" r="4.5" tabindex="${k==='a'?-1:0}" aria-label="${label}"/>`;
+    });
+  });
+  svg += `</svg>`;
+  const box = $('#chart');
+  box.insertAdjacentHTML('beforeend', svg);
+
+  // анимация прорисовки при загрузке — единственный «самостоятельный» эффект на странице
+  if (!reduceMotion){
+    const p = $('#sB', box), len = p.getTotalLength();
+    p.style.setProperty('--len', len); p.classList.add('draw');
+    p.addEventListener('animationend', ()=>{p.classList.remove('draw');p.style.removeProperty('--len')}, {once:true});
+  }
+
+  const tip = $('#tip');
+  function showTip(c){
+    const k=c.dataset.k, i=+c.dataset.i, w=weeks[i], s=series[k].v[i];
+    tip.innerHTML = `Неделя ${w}: <b>${String(s).replace('.',',')}</b> балла<br>${bandOf(s)} симптомы${notes[w]?'<br>'+notes[w]:''}`;
+    const r = box.getBoundingClientRect(), cr = c.getBoundingClientRect();
+    let left = cr.left - r.left + cr.width/2;
+    left = Math.max(80, Math.min(r.width-80, left));
+    tip.style.left = left+'px'; tip.style.top = (cr.top - r.top)+'px';
+    tip.classList.add('is-on');
+  }
+  const hideTip = () => tip.classList.remove('is-on');
+  $$('.pt', box).forEach(c=>{
+    c.addEventListener('mouseenter',()=>showTip(c));
+    c.addEventListener('mouseleave',hideTip);
+    c.addEventListener('focus',()=>showTip(c));
+    c.addEventListener('blur',hideTip);
+  });
+
+  $$('.seg button').forEach(btn=>btn.addEventListener('click',()=>{
+    const k = btn.dataset.series;
+    $$('.seg button').forEach(b=>b.setAttribute('aria-pressed', b===btn));
+    $('#sA').classList.toggle('is-active', k==='a'); $('#sA').classList.toggle('is-muted', k!=='a');
+    $('#sB').classList.toggle('is-active', k==='b'); $('#sB').classList.toggle('is-muted', k!=='b');
+    $$('.pt', box).forEach(c=>{
+      const on = c.dataset.k===k;
+      c.classList.toggle('is-hidden', !on);
+      c.setAttribute('tabindex', on?0:-1);
+    });
+    // активная линия поверх
+    const svgEl = $('svg', box), active = k==='a'?$('#sA'):$('#sB');
+    svgEl.insertBefore(active, $('.pt', svgEl));
+    hideTip();
+  }));
+})();
+
+/* ============================================================
+   КВАЛИФИКАЦИЯ: вкладки
+   ============================================================ */
+const tabs = $$('.tab');
+function selectTab(t){
+  tabs.forEach(x=>{
+    const on = x===t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on?0:-1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>selectTab(t));
+  t.addEventListener('keydown',e=>{
+    let n=null;
+    if(e.key==='ArrowRight') n=tabs[(i+1)%tabs.length];
+    if(e.key==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+    if(e.key==='Home') n=tabs[0];
+    if(e.key==='End') n=tabs[tabs.length-1];
+    if(n){e.preventDefault();selectTab(n);n.focus()}
+  });
+});
+
+$('#n-edu').textContent = EDUCATION.length;
+$('#n-exp').textContent = EXPERIENCE.length;
+$('#n-pub').textContent = PUBLICATIONS.length;
+$('#n-cert').textContent = CERTS.length;
+
+$('#eduList').innerHTML = EDUCATION.map(e=>`
+  <li><span class="yr">${esc(e.years)}</span><div>
+    <span class="kind">${esc(e.kind)}</span>
+    <h4>${esc(e.title)}</h4>
+    <p class="org">${esc(e.org)}</p>
+    ${e.det?`<p class="det">${esc(e.det)}</p>`:''}
+  </div></li>`).join('');
+
+$('#expList').innerHTML = EXPERIENCE.map(e=>`
+  <li><span class="yr">${esc(e.years)}</span><div>
+    <h4>${esc(e.title)}</h4>
+    <p class="org">${esc(e.org)}</p>
+    ${e.det?`<p class="det">${esc(e.det)}</p>`:''}
+  </div></li>`).join('');
+
+const MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+$('#certList').innerHTML = CERTS.map(c=>{
+  let st;
+  if (c.valid){
+    const [yy,mm] = c.valid.split('-').map(Number);
+    st = `<span class="status">действует до ${MONTHS[mm-1]} ${yy}</span>`;
+  } else st = `<span class="status is-perm">бессрочно</span>`;
+  return `<tr><td>${esc(c.title)}<span class="sub">${esc(c.org)}</span></td><td>${esc(c.vol)}</td><td>${c.year}</td><td>${st}</td></tr>`;
+}).join('');
+$('#assocList').innerHTML = ASSOC.map(a=>`<div><b>${esc(a.name)}</b><span>${esc(a.role)}</span></div>`).join('');
+
+/* ============================================================
+   ПУБЛИКАЦИИ: фильтр, поиск, сортировка, цитирование
+   ============================================================ */
+const pubState = {type:'all', q:'', sort:'desc', style:'gost', open:new Set()};
+const counts = PUBLICATIONS.reduce((m,p)=>(m[p.type]=(m[p.type]||0)+1,m),{});
+$('#pubFilter').innerHTML =
+  `<button class="chip" type="button" data-type="all" aria-pressed="true">Все</button>` +
+  Object.entries(PUB_TYPES).filter(([k])=>counts[k]).map(([k,v])=>`<button class="chip" type="button" data-type="${k}" aria-pressed="false">${v} (${counts[k]})</button>`).join('');
+
+function citeGost(p){
+  const a = p.authors.join(', ');
+  let s = `${a} ${p.title} // ${p.journal}. — ${p.year}.`;
+  if (p.vol) s += ` — Т. ${p.vol}`;
+  if (p.issue) s += `${p.vol?',':' —'} № ${p.issue}`;
+  if (p.vol || p.issue) s += '.';
+  if (p.pages) s += ` — С. ${p.pages}.`;
+  if (p.doi) s += ` — DOI: ${p.doi}.`;
+  return s;
+}
+function citeApa(p){
+  const fmt = n => { const [last,...ini]=n.split(' '); return `${last.replace(/,$/,'')}, ${ini.join(' ')}`; };
+  const au = p.authors.map(fmt);
+  const a = au.length>1 ? au.slice(0,-1).join(', ') + ', & ' + au[au.length-1] : au[0];
+  let s = `${a} (${p.year}). ${p.title}. ${p.journal}`;
+  if (p.vol) s += `, ${p.vol}`;
+  if (p.issue) s += `(${p.issue})`;
+  if (p.pages) s += `, ${p.pages}`;
+  s += '.';
+  if (p.doi) s += ` https://doi.org/${p.doi}`;
+  return s;
+}
+const OWNER = 'Орлова Е. В.';
+
+function renderPubs(){
+  const q = pubState.q.trim().toLowerCase();
+  let list = PUBLICATIONS.map((p,idx)=>({...p,idx}))
+    .filter(p => pubState.type==='all' || p.type===pubState.type)
+    .filter(p => !q || (p.title+' '+p.journal+' '+p.authors.join(' ')).toLowerCase().includes(q))
+    .sort((a,b)=> pubState.sort==='desc' ? b.year-a.year : a.year-b.year);
+
+  $('#pubCount').textContent = `Показано ${list.length} из ${PUBLICATIONS.length}`;
+  if (!list.length){
+    $('#pubList').innerHTML = `<li class="empty">По запросу «${esc(pubState.q)}» ничего не найдено. Попробуйте другое слово или сбросьте фильтр типа.</li>`;
+    return;
+  }
+  $('#pubList').innerHTML = list.map(p=>{
+    const src = [p.vol?`Т. ${p.vol}`:'', p.issue?`№ ${p.issue}`:'', p.pages?`С. ${p.pages}`:''].filter(Boolean).join(', ');
+    const auth = p.authors.map(a => a===OWNER ? `<b>${esc(a)}</b>` : esc(a)).join(', ');
+    const open = pubState.open.has(p.idx);
+    return `<li class="pub">
+      <div class="pub__yr">${p.year}</div>
+      <div>
+        <div class="pub__type">${PUB_TYPE_ONE[p.type]}</div>
+        <h4>${esc(p.title)}</h4>
+        <p class="pub__src"><i>${esc(p.journal)}</i>${src?'. '+src:''}</p>
+        <p class="pub__auth">${auth}</p>
+        <div class="pub__act">
+          <button class="linkbtn" type="button" data-abs="${p.idx}" aria-expanded="${open}" aria-controls="abs-${p.idx}">${open?'Скрыть аннотацию':'Аннотация'}</button>
+          <button class="linkbtn" type="button" data-cite="${p.idx}">Скопировать цитату</button>
+          ${p.doi?`<a class="linkbtn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI: ${esc(p.doi)}</a>`:''}
+        </div>
+        <div class="pub__abs" id="abs-${p.idx}" ${open?'':'hidden'}>${esc(p.abstract)}</div>
+      </div>
+    </li>`;
+  }).join('');
+}
+$('#pubFilter').addEventListener('click',e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  pubState.type = b.dataset.type;
+  $$('#pubFilter .chip').forEach(c=>c.setAttribute('aria-pressed', c===b));
+  renderPubs();
+});
+$('#pubSearch').addEventListener('input',e=>{pubState.q=e.target.value;renderPubs()});
+$('#pubSort').addEventListener('change',e=>{pubState.sort=e.target.value;renderPubs()});
+$('#citeStyle').addEventListener('change',e=>{pubState.style=e.target.value});
+$('#pubList').addEventListener('click',async e=>{
+  const a = e.target.closest('[data-abs]');
+  if (a){
+    const i=+a.dataset.abs;
+    pubState.open.has(i)?pubState.open.delete(i):pubState.open.add(i);
+    const abs = document.getElementById('abs-'+i), open = pubState.open.has(i);
+    abs.hidden = !open; a.setAttribute('aria-expanded',open); a.textContent = open?'Скрыть аннотацию':'Аннотация';
+    return;
+  }
+  const c = e.target.closest('[data-cite]');
+  if (c){
+    const p = PUBLICATIONS[+c.dataset.cite];
+    const text = pubState.style==='apa' ? citeApa(p) : citeGost(p);
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    toast(`Цитата скопирована в формате ${pubState.style==='apa'?'APA 7':'ГОСТ'}`);
+  }
+});
+renderPubs();
+
+/* ============================================================
+   ЗАПИСЬ
+   ============================================================ */
+const form = $('#bookForm');
+const fmtName = {consult:'только консультация', med:'с медикаментозной поддержкой'};
+const modeName = {offline:'очно', online:'онлайн'};
+
+function syncForm(){
+  const f = form.format.value, m = form.mode.value;
+  $('#medsField').hidden = f!=='med';
+  $('#legalNotice').hidden = !(f==='med' && m==='online');
+  const price = f==='consult' ? '60 минут, 6 000 ₽'
+    : m==='online' ? 'контрольный визит 30 минут, 4 000 ₽' : 'первичный приём 90 минут, 9 000 ₽';
+  $('#formSum').innerHTML = `Вы выбрали: <b>${fmtName[f]}, ${modeName[m]}</b><br>${price}`;
+}
+form.addEventListener('change', syncForm);
+syncForm();
+
+// выбор формата из блока «Форматы»
+$$('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
+  form.querySelector(`input[name=format][value=${b.dataset.pick}]`).checked = true;
+  syncForm();
+  document.getElementById('book').scrollIntoView({behavior: reduceMotion?'auto':'smooth'});
+  setTimeout(()=>form.querySelector('input[name=format]:checked').focus({preventScroll:true}), reduceMotion?0:500);
+}));
+
+// синхронизация aria-invalid с визуальным :user-invalid
+const syncAria = el => el.checkValidity() ? el.removeAttribute('aria-invalid') : el.setAttribute('aria-invalid','true');
+form.addEventListener('blur', e=>{ if (e.target.matches('input[required], input[type=email]')) syncAria(e.target); }, true);
+form.addEventListener('input', e=>{ if (e.target.matches('input') && e.target.checkValidity()) e.target.removeAttribute('aria-invalid'); });
+$('#fConsent').addEventListener('change', e=>{ if (e.target.checked) $('#consentErr').classList.remove('is-on'); });
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const inputs = $$('input[required], input[type=email]', form).filter(i=>i.type!=='checkbox');
+  inputs.forEach(syncAria);
+  const consent = $('#fConsent');
+  $('#consentErr').classList.toggle('is-on', !consent.checked);
+  const firstBad = inputs.find(i=>!i.checkValidity()) || (!consent.checked ? consent : null);
+  if (firstBad){ firstBad.focus(); return; }
+
+  const data = Object.fromEntries(new FormData(form));
+  data.slots = $$('input[name=slot]:checked', form).map(i=>i.value);
+
+  /* Здесь подключите отправку на сервер или в CRM, например:
+     await fetch('/api/booking', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)});
+     Не храните медицинские сведения в незащищённых таблицах или мессенджерах. */
+
+  const id = 'З-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random()*9000));
+  const rows = [
+    ['Номер заявки', id],
+    ['Формат', fmtName[data.format]],
+    ['Где', modeName[data.mode]],
+    ['Удобное время', data.slots.length ? data.slots.join(', ') : 'подберём вместе'],
+    ['Связь', `${data.channel}, ${data.phone}`]
+  ];
+  form.innerHTML = `<div class="done" tabindex="-1">
+    <h3>Заявка отправлена</h3>
+    <p>${esc(data.name)}, спасибо. Администратор свяжется с вами в течение рабочего дня и предложит время приёма.</p>
+    <dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+    <p style="color:var(--slate);font-size:15px;margin:0">До приёма соберите имеющиеся выписки и список принимаемых препаратов с дозировками.</p>
+  </div>`;
+  $('.done', form).focus();
+});
+</script>
+</body>
+</html>

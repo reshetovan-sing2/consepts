@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Марина Ясная — психолог, психотерапевт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="psy.css">
+</head>
+
+<body>
+
+  <!-- ===== SVG-дефы: акварельные фильтры ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="wc" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="4" seed="9" result="t"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="70" xChannelSelector="R" yChannelSelector="G">
+        </feDisplacementMap>
+        <feGaussianBlur stdDeviation="1.6"></feGaussianBlur>
+      </filter>
+      <filter id="wc2" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.020" numOctaves="3" seed="3" result="t"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="52" xChannelSelector="R" yChannelSelector="G">
+        </feDisplacementMap>
+        <feGaussianBlur stdDeviation="2.2"></feGaussianBlur>
+      </filter>
+      <radialGradient id="gA" cx="42%" cy="38%" r="68%">
+        <stop offset="0%" stop-color="#6f9dd0" stop-opacity=".9"></stop>
+        <stop offset="48%" stop-color="#a3c2e6" stop-opacity=".62"></stop>
+        <stop offset="100%" stop-color="#dcebf9" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="gB" cx="55%" cy="50%" r="66%">
+        <stop offset="0%" stop-color="#9dbde3" stop-opacity=".8"></stop>
+        <stop offset="55%" stop-color="#c3d9f0" stop-opacity=".45"></stop>
+        <stop offset="100%" stop-color="#eaf3fb" stop-opacity="0"></stop>
+      </radialGradient>
+      <radialGradient id="gC" cx="50%" cy="45%" r="62%">
+        <stop offset="0%" stop-color="#b9d1ec" stop-opacity=".85"></stop>
+        <stop offset="60%" stop-color="#d8e8f7" stop-opacity=".4"></stop>
+        <stop offset="100%" stop-color="#f4f9fd" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="header" id="header">
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-hidden="true">
+    <div class="wrap header__inner">
+      <a href="#" class="logo">Марина <span>Ясная</span></a>
+      <nav class="nav">
+        <a href="#about">Обо мне</a>
+        <a href="#check">С чем работаю</a>
+        <a href="#process">Как это работает</a>
+        <a href="#services">Стоимость</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+      <a href="#booking" class="btn btn--solid btn--sm">Записаться</a>
+      <label for="navToggle" class="burger" aria-label="Открыть меню"><span></span></label>
+    </div>
+  </header>
+
+  <!-- ===== blob ===== -->
+  <div class="blobs">
+    <svg class="blob blob--float hero__blob-1" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="230" ry="205" fill="url(#gA)" filter="url(#wc)" />
+    </svg>
+    <svg class="blob blob--float-slow hero__blob-2" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="215" ry="195" fill="url(#gB)" filter="url(#wc2)" />
+    </svg>
+    <svg class="blob blob--float hero__blob-3" viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="200" rx="150" ry="135" fill="url(#gC)" filter="url(#wc2)" />
+    </svg>
+
+    <svg class="blob blob--float-slow quiz__blob" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="220" ry="195" fill="url(#gB)" filter="url(#wc2)" />
+    </svg>
+    <svg class="blob blob--float check__blob" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="230" ry="200" fill="url(#gB)" filter="url(#wc)" />
+    </svg>
+    <svg class="blob blob--float process__blob" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="220" ry="195" fill="url(#gC)" filter="url(#wc)" />
+    </svg>
+    <svg class="blob svc__blob" viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="200" rx="160" ry="140" fill="url(#gC)" filter="url(#wc2)" />
+    </svg>
+    <svg class="blob blob--float-slow reviews__blob" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="225" ry="195" fill="url(#gB)" filter="url(#wc2)" />
+    </svg>
+    <svg class="blob blob--float booking__blob-1" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="235" ry="200" fill="url(#gA)" filter="url(#wc)" />
+    </svg>
+    <svg class="blob blob--float-slow booking__blob-2" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="210" ry="190" fill="url(#gB)" filter="url(#wc2)" />
+    </svg>
+    <svg class="blob blob--float gift__blob" viewBox="0 0 600 600" aria-hidden="true">
+      <ellipse cx="300" cy="300" rx="225" ry="195" fill="url(#gC)" filter="url(#wc)" />
+    </svg>
+  </div>
+
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+
+    <div class="wrap hero__grid">
+      <div class="hero__label" data-reveal>Психолог · психотерапевт · Москва / онлайн</div>
+
+      <h1 class="hero__title">
+        <span class="w" style="animation-delay:.15s">Здесь</span>
+        <span class="w" style="animation-delay:.27s">можно</span><br>
+        <em><span class="w" style="animation-delay:.4s">выдохнуть</span></em>
+      </h1>
+
+      <p class="hero__lead" data-reveal style="--d:.55s">
+        Бережная психотерапия для взрослых. Помогаю справляться с тревогой,
+        усталостью и сложностями в отношениях — без осуждения и советов «просто успокоиться».
+      </p>
+
+      <div class="hero__cta" data-reveal style="--d:.7s">
+        <a href="#booking" class="btn btn--solid">Записаться</a>
+        <span class="hero__cta-note">Пробная консультация-знакомство бесплатно, 20 минут</span>
+      </div>
+
+      <div class="hero__meta" data-reveal style="--d:.85s">
+        <div><b>10</b>лет практики</div>
+        <div><b>1200+</b>часов терапии</div>
+        <div><b>КПТ</b>схема-терапия</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== МИНИ-ТЕСТ ===== -->
+  <section class="section quiz" id="quiz">
+
+    <div class="wrap">
+      <div class="quiz__inner">
+
+        <div class="quiz__box" data-reveal style="--d:.14s">
+          <div class="quiz__intro">
+            <div class="quiz__top">
+              <span class="quiz__top-tag">Мини-тест · 6 вопросов</span>
+              <span class="quiz__top-instant">Ответ сразу</span>
+            </div>
+            <h2 class="h2" data-reveal>
+              Нужно ли вам <br><em>идти в терапию?</em>
+            </h2>
+            <p data-reveal style="--d:.08s">
+              Несколько вопросов о том, как вы чувствуете себя в последнее время.
+              Отвечайте честно — правильных ответов здесь нет.
+            </p>
+          </div>
+
+
+
+          <div class="quiz__progress"><i id="quizProgress"></i></div>
+
+          <div id="quizBody">
+            <span class="quiz__counter" id="quizCounter">Вопрос 1 из 6</span>
+            <h3 class="quiz__q" id="quizQuestion"></h3>
+            <div class="quiz__opts" id="quizOpts"></div>
+            <div class="quiz__nav is-hidden" id="quizNav">
+              <button type="button" class="quiz__back" id="quizBack">← Вернуться к предыдущему</button>
+            </div>
+          </div>
+
+          <div class="quiz__result" id="quizResult">
+            <span class="quiz__result-tag" id="quizResultTag"></span>
+            <h3 id="quizResultTitle"></h3>
+            <p id="quizResultText"></p>
+            <div class="quiz__result-actions">
+              <a href="#booking" class="btn btn--solid">Записаться на знакомство</a>
+              <button type="button" class="quiz__restart" id="quizRestart">
+                Пройти ещё раз ↺
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="quiz__disclaimer" data-reveal style="--d:.2s">
+          Это не диагностика, тест не заменяет консультацию специалиста и нужен только для самонаблюдения.
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ОБО МНЕ ===== -->
+  <section class="section" id="about">
+    <div class="wrap about__grid">
+      <div class="about__photo" data-reveal>
+        <div class="ph">
+          <svg viewBox="0 0 300 340" aria-hidden="true">
+            <circle cx="150" cy="120" r="58" fill="#16305c" opacity=".4" />
+            <path d="M150 192c-56 0-94 36-101 88-2 18-3 40-3 60h208c0-20-1-42-3-60-7-52-45-88-101-88z" fill="#16305c"
+              opacity=".28" />
+          </svg>
+        </div>
+        <div class="about__quote">«Терапия — это про то, чтобы стать собой».</div>
+      </div>
+
+      <div class="about__text">
+        <div class="eyebrow" data-reveal>Обо мне</div>
+        <h2 class="h2" data-reveal style="--d:.08s">Марина Ясная</h2>
+        <p class="about__subtitle" data-reveal style="--d:.14s">Психолог, гештальт-подход</p>
+
+        <p data-reveal style="--d:.2s">
+          Больше десяти лет я работаю со взрослыми, которые привыкли справляться сами.
+          С теми, кто много достиг — и всё равно не чувствует опоры. Мой подход — <strong>не менять вас,
+            а помочь услышать</strong>: мы двигаемся в вашем темпе, без давления и оценки.
+        </p>
+        <p data-reveal style="--d:.26s">
+          Я работаю в методах с доказанной эффективностью и регулярно прохожу
+          собственную терапию и супервизию. Это не формальность — это то, что делает помощь безопасной.
+        </p>
+
+        <div class="quals" data-reveal style="--d:.32s">
+          <div class="qual"><b>МГУ им. Ломоносова</b><span>клиническая психология</span></div>
+          <div class="qual"><b>Московский Гештальт Институт</b><span>программа подготовки терапевтов</span></div>
+          <div class="qual"><b>Схема-терапия</b><span>2 ступени, ISST</span></div>
+          <div class="qual"><b>Супервизия</b><span>ежемесячно</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== С ЧЕМ РАБОТАЮ ===== -->
+  <section class="section check" id="check">
+
+    <div class="wrap">
+      <div class="check__grid">
+        <div class="check__left">
+          <div class="eyebrow" data-reveal>С чем я работаю</div>
+          <h2 class="h2" data-reveal style="--d:.08s">
+            Знакомо ли вам <em>что-то из этого</em> списка?
+          </h2>
+        </div>
+
+        <div class="check__info" id="checkInfo" data-reveal style="--d:.14s">
+          <div class="check__info-empty" id="checkInfoDefault">
+            Нажмите на то, что откликается — я коротко расскажу, как это проявляется
+            и с чем можно работать.
+          </div>
+        </div>
+      </div>
+
+      <div class="check__cloud" id="checkCloud" data-reveal style="--d:.2s">
+        <button class="chip chip--lg" data-state="anxiety">тревога</button>
+        <button class="chip" data-state="panic">панические атаки</button>
+        <button class="chip chip--accent" data-state="burnout">выгорание</button>
+        <button class="chip" data-state="insomnia">бессонница</button>
+        <button class="chip" data-state="loneliness">одиночество</button>
+        <button class="chip" data-state="anger">гнев</button>
+        <button class="chip" data-state="jealousy">ревность</button>
+        <button class="chip chip--lg chip--accent" data-state="emptiness">чувство пустоты</button>
+        <button class="chip" data-state="boundaries">границы</button>
+        <button class="chip chip--accent" data-state="procrastination">прокрастинация</button>
+        <button class="chip" data-state="grief">утрата и горе</button>
+        <button class="chip chip--lg" data-state="crisis">кризис</button>
+        <button class="chip" data-state="fatigue">постоянная усталость</button>
+        <button class="chip chip--accent" data-state="fear">страх ошибки</button>
+        <button class="chip" data-state="relations">сложности в отношениях</button>
+        <button class="chip" data-state="parents">отношения с родителями</button>
+        <button class="chip" data-state="selfesteem">низкая самооценка</button>
+        <button class="chip chip--accent" data-state="depression">депрессивное состояние</button>
+        <button class="chip" data-state="meaning">потеря смысла</button>
+        <button class="chip chip--lg chip--accent" data-state="trauma">травма</button>
+        <button class="chip chip--accent" data-state="divorce">развод</button>
+        <button class="chip" data-state="psychosomatic">психосоматика</button>
+        <button class="chip chip--accent" data-state="addiction">зависимое поведение</button>
+        <button class="chip chip--lg" data-state="adaptation">переезд и адаптация</button>
+        <button type="button" class="chip chip--more" id="checkMore" aria-expanded="false">показать ещё</button>
+
+      </div>
+        <span class="chip chip--note">Если вашей проблемы нет в списке, напишите, и мы разберёмся вместе.</span>
+    </div>
+  </section>
+
+
+  <!-- ===== КАК ПРОХОДИТ РАБОТА ===== -->
+  <section class="section process" id="process">
+
+    <div class="wrap">
+      <div class="process__head">
+        <div class="eyebrow" data-reveal>Как это устроено</div>
+        <h2 class="h2" data-reveal style="--d:.08s">Как проходит <em>работа</em></h2>
+      </div>
+
+      <div class="process__cols">
+
+        <!-- ЛЕВАЯ КОЛОНКА: форматы -->
+        <aside class="process__formats">
+          <p class="process__sub" data-reveal style="--d:.14s">
+            Выбираем формат, который подходит именно вам.
+            Можно менять его в процессе.
+          </p>
+
+          <div class="format-cards">
+            <div class="format-card" data-reveal style="--d:.2s">
+              <h4>Очные встречи</h4>
+              <p>Кабинет в центре города, тёплая и спокойная обстановка.
+                50 минут один на один, без спешки.</p>
+            </div>
+
+            <div class="format-card" data-reveal style="--d:.26s">
+              <h4>Онлайн-сессии</h4>
+              <p>Видеозвонок в удобном мессенджере. По содержанию и глубине
+                не отличается от очной встречи.</p>
+            </div>
+
+            <div class="format-card" data-reveal style="--d:.32s">
+              <h4>Разовая консультация</h4>
+              <p>Если нужна опора здесь и сейчас — можно прийти один раз,
+                без обязательств продолжать.</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ПРАВАЯ КОЛОНКА: вертикальный таймлайн -->
+        <div class="process__steps-col">
+          <p class="process__sub" data-reveal style="--d:.14s">
+            Пять шагов от первого сообщения до решения проблемы.
+          </p>
+
+          <div class="steps" id="stepsTimeline">
+            <span class="steps__line" aria-hidden="true"></span>
+            <span class="steps__fill" aria-hidden="true"></span>
+
+            <ol class="steps__list">
+              <li class="step" data-reveal>
+                <span class="step__dot" aria-hidden="true"></span>
+                <div class="step__body">
+                  <div class="step__head">
+                    <span class="step__num">01</span>
+                    <h3 class="step__name">Знакомство</h3>
+                  </div>
+                  <p class="step__desc">
+                    Созваниваемся на 20 минут: вы рассказываете в общих чертах,
+                    что привело вас сюда, я — как работаю. Решаем, подходим ли мы друг другу.
+                  </p>
+                  <span class="step__meta">Бесплатно · 20 минут</span>
+                </div>
+              </li>
+
+              <li class="step" data-reveal style="--d:.06s">
+                <span class="step__dot" aria-hidden="true"></span>
+                <div class="step__body">
+                  <div class="step__head">
+                    <span class="step__num">02</span>
+                    <h3 class="step__name">Первая встреча</h3>
+                  </div>
+                  <p class="step__desc">
+                    Полноценная сессия, на которой мы подробнее разбираем запрос
+                    и намечаем, в какую сторону двигаться дальше.
+                  </p>
+                  <span class="step__meta">50 минут</span>
+                </div>
+              </li>
+
+              <li class="step" data-reveal style="--d:.12s">
+                <span class="step__dot" aria-hidden="true"></span>
+                <div class="step__body">
+                  <div class="step__head">
+                    <span class="step__num">03</span>
+                    <h3 class="step__name">Регулярные сессии</h3>
+                  </div>
+                  <p class="step__desc">
+                    Встречаемся так часто, как того требует ситуация.
+                    Темп и частоту можно менять по ходу работы.
+                  </p>
+                  <span class="step__meta">Очно или онлайн</span>
+                </div>
+              </li>
+
+              <li class="step" data-reveal style="--d:.18s">
+                <span class="step__dot" aria-hidden="true"></span>
+                <div class="step__body">
+                  <div class="step__head">
+                    <span class="step__num">04</span>
+                    <h3 class="step__name">Сверка</h3>
+                  </div>
+                  <p class="step__desc">
+                    Останавливаемся и смотрим: что меняется, что работает,
+                    куда двигаемся дальше.
+                  </p>
+                  <span class="step__meta">каждые 5–8 сессий</span>
+                </div>
+              </li>
+
+              <li class="step" data-reveal style="--d:.24s">
+                <span class="step__dot" aria-hidden="true"></span>
+                <div class="step__body">
+                  <div class="step__head">
+                    <span class="step__num">05</span>
+                    <h3 class="step__name">Завершение</h3>
+                  </div>
+                  <p class="step__desc">
+                    Когда запрос решён и вы чувствуете опору — завершаем.
+                    Постепенно, без резких обрывов.
+                  </p>
+                  <span class="step__meta">по готовности</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== УСЛУГИ ===== -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow" data-reveal>Стоимость</div>
+          <h2 class="h2" data-reveal style="--d:.08s">Форматы <em>и цены</em></h2>
+        </div>
+        <p data-reveal style="--d:.14s;max-width:34ch;color:var(--ink-soft);font-size:.95rem;line-height:1.75">
+          Длительность сессии — 50 минут. Очно в центре Москвы или онлайн из любой точки мира.
+        </p>
+      </div>
+
+      <div class="services__grid">
+        <article class="svc svc--third svc--accent" data-reveal>
+          <div class="svc__tag">Первый шаг</div>
+          <h3 class="svc__name">Знакомство</h3>
+          <p class="svc__desc">
+            Короткая встреча, чтобы понять, комфортно ли нам работать вместе
+            и подходит ли вам мой способ. Без обязательств.
+          </p>
+          <div class="svc__price">бесплатно <small>· 30 минут</small></div>
+          <a href="#booking" class="svc__go">Записаться →</a>
+        </article>
+
+        <article class="svc svc--third" data-reveal style="--d:.08s">
+          <div class="svc__tag">Основной формат</div>
+          <h3 class="svc__name">Сессия</h3>
+          <p class="svc__desc">
+            Очная встреча в кабинете или онлайн-видеозвонок в защищённом кабинете.
+            Работаем с запросом, который вы принесёте.
+          </p>
+          <div class="svc__price">5 000 ₽ <small>· 50 минут</small></div>
+          <a href="#booking" class="svc__go">Записаться →</a>
+        </article>
+
+        <article class="svc svc--third" data-reveal style="--d:.14s">
+          <div class="svc__tag">Выгоднее</div>
+          <h3 class="svc__name">Программа 4 встречи</h3>
+          <p class="svc__desc">
+            Четыре сессии с фиксированной ценой — для тех, кто готов идти вглубь,
+            а не разово «поговорить».
+          </p>
+          <div class="svc__price">22 000 ₽ <small>· экономия 3 000 ₽</small></div>
+          <a href="#booking" class="svc__go">Записаться →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ОТЗЫВЫ (СЛАЙДЕР) ===== -->
+  <section class="section reviews" id="reviews">
+
+    <div class="wrap">
+      <div class="reviews__head">
+        <div class="eyebrow" data-reveal>Отзывы</div>
+        <div class="reviews__head-row">
+          <h2 class="h2" data-reveal style="--d:.08s">Что говорят <em>клиенты</em></h2>
+          <div class="reviews__nav" data-reveal style="--d:.14s">
+            <button class="reviews__btn" id="reviewsPrev" aria-label="Предыдущий отзыв">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button class="reviews__btn" id="reviewsNext" aria-label="Следующий отзыв">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews__slider" data-reveal style="--d:.1s">
+        <div class="reviews__track" id="reviewsTrack">
+
+          <article class="review review--featured">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Я пришла с тревогой, которая занимала всё. Через полгода работы
+              я впервые за долгое время смогла просто сесть и выдохнуть.
+              Не потому, что стало всё равно — а потому, что появилась опора.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar">А</div>
+              <div>
+                <div class="review__name">Анна К.</div>
+                <div class="review__meta">6 месяцев работы · тревога</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Марина не даёт советов и не учит жизни. Но после каждой сессии
+              я выхожу с ясностью, которой мне не хватало годами.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#4a6fa5">Д</div>
+              <div>
+                <div class="review__name">Дмитрий Р.</div>
+                <div class="review__meta">4 месяца · выгорание</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Онлайн-формат оказался не хуже очного. Перестала бояться говорить о том, что болит.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#8fb2d9">О</div>
+              <div>
+                <div class="review__name">Ольга М.</div>
+                <div class="review__meta">3 месяца · отношения</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Скептически относился к психологии. Через два месяца понял,
+              что изменилось что-то базовое: как я разговариваю с собой.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#5e85b8">М</div>
+              <div>
+                <div class="review__name">Михаил В.</div>
+                <div class="review__meta">2 месяца · самооценка</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              После развода я думала, что справлюсь сама. Потом поняла, что «сама» —
+              это стратегия, которая меня и загнала в эту точку. Марина помогла
+              разобрать завалы без осуждения.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#6b96c8">Е</div>
+              <div>
+                <div class="review__name">Екатерина С.</div>
+                <div class="review__meta">5 месяцев · развод</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Программа из 4 встреч помогла не бросить после первой сессии, как раньше.
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#4a6fa5">С</div>
+              <div>
+                <div class="review__name">Сергей П.</div>
+                <div class="review__meta">программа 4 встречи · кризис</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ОТЗЫВ ПРО ПОДАРОЧНЫЙ СЕРТИФИКАТ -->
+          <article class="review">
+            <svg class="review__quote" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M0 30V16C0 7 5 1 14 0l2 5C10 6 7 10 7 15h7v15H0zm22 0V16c0-9 5-15 14-16l2 5c-6 1-9 5-9 10h7v15H22z"
+                fill="currentColor" />
+            </svg>
+            <p class="review__text">
+              Мне подарили сертификат на консультацию — и это оказался лучший
+              подарок за последние годы. Сама бы я никогда не решилась прийти.
+              А тут как будто кто-то разрешил: «позаботься о себе, это нормально».
+            </p>
+            <div class="review__author">
+              <div class="review__avatar" style="background:#7a9fc9">Л</div>
+              <div>
+                <div class="review__name">Лидия Н.</div>
+                <div class="review__meta">подарочный сертификат · тревога</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <p class="reviews__note" data-reveal style="--d:.16s">
+        Отзывы публикуются с разрешения клиентов. Имена и детали изменены.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="wrap faq__grid">
+      <div class="faq__aside">
+        <div class="eyebrow" data-reveal>Вопросы</div>
+        <h2 class="h2" data-reveal style="--d:.08s">Что важно<br><em>знать</em></h2>
+        <p data-reveal style="--d:.16s">
+          Собрала то, о чём чаще всего спрашивают перед первой встречей.
+          Если остались сомнения — просто напишите.
+        </p>
+      </div>
+
+      <div class="faq__list" data-reveal style="--d:.12s">
+        <div class="faq__item">
+          <button class="faq__q">Сколько нужно сессий? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Зависит от запроса. Иногда достаточно 5–8 встреч, чтобы разобраться с конкретной ситуацией. Глубинные
+              темы — про отношения, самооценку, повторяющиеся сценарии — обычно требуют от полугода. Мы будем сверяться
+              каждые несколько сессий.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q">Всё, что я скажу, останется между нами? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Да. Конфиденциальность — основа терапии. Я не обсуждаю клиентов, не передаю информацию третьим лицам и не
+              публикую истории без письменного согласия. Исключения — только те, что прописаны в законе и в
+              информированном согласии.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q">Чем психолог отличается от психиатра? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Психиатр — врач, он может назначать лекарства. Психолог работает с помощью разговора и
+              психотерапевтических методов, лекарства не выписывает. Если в процессе я увижу, что нужна помощь врача, я
+              скажу об этом и помогу найти специалиста.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q">Как проходит онлайн-сессия? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Мы встречаемся в видеозвонке. Вам понадобится тихое место, наушники и стабильный интернет. Длительность и
+              стоимость те же, что и на очной встрече. Многие клиенты отмечают, что из дома говорить бывает даже проще.
+            </p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q">А если мне не подойдёт? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Это нормально — специалист подбирается не по диплому, а по ощущению «своего». Если после знакомства или
+              нескольких сессий вы поймёте, что не ваше, — мы спокойно завершим работу. Я могу порекомендовать коллег,
+              которым доверяю.</p>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__q">Какой у вас подход и методы? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Мой основной подход — гештальт-терапия. Это значит, что мы смотрим на то, что происходит с вами здесь и
+              сейчас, а не только разбираем прошлое. Я не даю советов и не ставлю диагнозов: мы вместе исследуем, как вы
+              устроены, что вас останавливает и что поддерживает. Дополнительно использую инструменты КПТ и
+              схема-терапии — когда нужны конкретные техники для работы с мыслями и повторяющимися сценариями.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q">Я никогда не был(а) у психолога. Что будет на первой встрече? <span
+              class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Первая встреча — это знакомство, а не экзамен. Я не жду от вас «правильной» формулировки запроса. Мы
+              просто разговариваем: что вас привело, что беспокоит, чего хочется. Я расскажу, как я работаю, и мы вместе
+              решим, подходим ли друг другу. Никаких тестов и оценок — только разговор в комфортном для вас темпе. Если
+              не понравится — это тоже нормально, и вы никому ничего не должны.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q">Что взять с собой и как подготовиться? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Ничего специального. Возьмите себя — уставшего, тревожного, растерянного или любопытствующего. Если
+              боитесь забыть важное, можно заранее выписать 2–3 темы, которые хочется обсудить. На очную встречу
+              возьмите воду и, по желанию, блокнот. Специально готовиться, «приводить себя в порядок» или придумывать
+              красивую формулировку запроса — не нужно.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q">Можно ли подарить сертификат? <span class="faq__icon"></span></button>
+          <div class="faq__a">
+            <p>Да, у меня есть подарочные сертификаты — на одну сессию, на программу из четырёх встреч или на бесплатное
+              знакомство. Это способ поддержать близкого человека без давления и «тебе надо». Оформить и узнать детали
+              можно <a href="#gift">в блоке о сертификатах</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ЗАПИСЬ ===== -->
+  <section class="section booking" id="booking">
+
+    <div class="wrap booking__inner">
+      <div class="booking__left">
+        <div class="eyebrow" data-reveal>Запись</div>
+        <h2 class="h2" data-reveal style="--d:.08s">
+          Сделайте <em>первый шаг</em>
+        </h2>
+        <p data-reveal style="--d:.16s">
+          Оставьте заявку — я отвечу в течение 24 часов, предложу
+          удобное время и расскажу, как всё будет проходить.
+        </p>
+
+        <div class="booking__contacts" data-reveal style="--d:.24s">
+          <div class="contact-line">
+            <span>Телефон</span>
+            <a href="tel:+79990000000">+7 999 000-00-00</a>
+          </div>
+          <div class="contact-line">
+            <span>Почта</span>
+            <a href="mailto:hello@yasnaya.psy">hello@yasnaya.psy</a>
+          </div>
+          <div class="contact-line">
+            <span>Кабинет</span>
+            <b>Москва, Хамовники</b>
+          </div>
+        </div>
+
+        <div class="booking__gift" data-reveal style="--d:.3s">
+          <span class="booking__gift-tag">Подарок</span>
+          <p>
+            Хотите поддержать близкого человека? Оформите
+            <a href="#gift">подарочный сертификат</a> — на одну сессию
+            или программу встреч.
+          </p>
+        </div>
+      </div>
+
+      <form class="form" id="form" data-reveal style="--d:.2s" novalidate>
+        <div class="form__body">
+          <div class="field">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">Как вас зовут</label>
+          </div>
+          <div class="field">
+            <input type="text" id="contact" placeholder=" " required>
+            <label for="contact">Телефон или email</label>
+          </div>
+          <div class="field">
+            <select id="format" required>
+              <option value="" disabled selected hidden></option>
+              <option>Знакомство (бесплатно)</option>
+              <option>Сессия — очно, Москва</option>
+              <option>Сессия — онлайн</option>
+              <option>Программа 4 встречи</option>
+            </select>
+            <label for="format">Что вам интересно</label>
+          </div>
+          <div class="field">
+            <textarea id="msg" placeholder=" "></textarea>
+            <label for="msg">Что вас беспокоит (необязательно)</label>
+          </div>
+          <button type="submit" class="btn btn--solid">Отправить заявку</button>
+          <p class="form__note">
+            Отвечу в течение 24 часов. Всё, что вы напишете, останется между нами.
+          </p>
+        </div>
+
+        <div class="form__ok" id="ok">
+          <h3>Заявка отправлена</h3>
+          <p>Спасибо за доверие. Я напишу вам в ближайшие 24 часа.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ПОДАРОЧНЫЙ СЕРТИФИКАТ ===== -->
+  <section class="section gift" id="gift">
+
+    <div class="wrap gift__inner">
+
+      <div class="gift__cert" data-reveal>
+        <div class="gift__cert-logo">Марина <span>Ясная</span></div>
+        <div class="gift__cert-mid">
+          <div class="gift__cert-tag">Подарочный сертификат</div>
+          <div class="gift__cert-title">На заботу <em>о себе</em></div>
+        </div>
+        <div class="gift__cert-price">
+          <b>от 5 000 ₽</b>
+          <span>действует 6 месяцев<br>очно или онлайн</span>
+        </div>
+      </div>
+
+      <div class="gift__text">
+        <div class="eyebrow" data-reveal>Подарок</div>
+        <h2 class="h2" data-reveal style="--d:.08s">
+          Подарите <em>заботу</em>,<br>а не вещь
+        </h2>
+        <p data-reveal style="--d:.16s">
+          Сертификат на консультацию — это возможность для близкого
+          человека сделать паузу и заняться собой. Без давления,
+          без «тебе надо», просто поддержка.
+        </p>
+
+        <div class="gift__options" data-reveal style="--d:.24s">
+          <div class="gift__opt"><span>Одна сессия · 50 минут</span><b>5 000 ₽</b></div>
+          <div class="gift__opt"><span>Программа 4 встречи</span><b>22 000 ₽</b></div>
+          <div class="gift__opt"><span>Знакомство · 20 минут</span><b>бесплатно</b></div>
+        </div>
+
+        <div style="margin-top:32px" data-reveal style="--d:.3s">
+          <a href="#booking" class="btn btn--solid">Оформить сертификат</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div>© 2025 Марина Ясная · психолог, гештальт-подход</div>
+      <div class="footer__socials">
+        <a href="#" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M21.9 4.3 18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.5-.9.5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.2 13.1 2.7 11.7c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.4.8z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-1.4-.5-2.7-1.7-1.6-1.4-2.1-2.5-2.3-3-.2-.4-.3-1 0-1.5.2-.4.6-.9.8-1 .2-.2.4-.1.5 0l.7 1.2c.1.2.1.3 0 .5l-.4.5c-.1.2-.2.3 0 .5.5.8 1 1.3 1.7 1.7.2.1.4.1.5 0l.6-.7c.2-.2.3-.2.5-.1l1.2.6c.2.1.3.2.3.4 0 .2 0 .9-.3 1.4z" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script src="psy.js" defer></script>
+</body>
+
+</html>

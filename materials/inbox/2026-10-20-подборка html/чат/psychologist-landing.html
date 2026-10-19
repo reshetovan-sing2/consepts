@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Соколова — психолог. Запись на консультацию</title>
+<meta name="description" content="Психолог Анна Соколова. Бережная работа в безопасном пространстве, онлайн и очно. Первая встреча ни к чему не обязывает.">
+<style>
+:root{
+  --plum:#2b2140;--dusk:#43345f;--milk:#fbf7f1;--sand:#f1e8dc;--clay:#b86a4e;--clay-d:#8f4b33;
+  --sage:#8fa88c;--sage-d:#4f6b4d;--peach:#f7c8a6;--ink:#33272f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --pad:clamp(20px,6vw,64px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:1.0625rem/1.65 var(--sans);color:var(--ink);background:var(--milk)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,9vw,4.6rem)}
+h2{font-size:clamp(1.8rem,6vw,2.8rem)}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px;border-radius:8px}
+.wrap{max-width:680px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;font:600 1rem var(--sans);text-decoration:none;cursor:pointer;background:var(--clay);color:#fff;transition:background .45s ease}
+.btn:hover{background:var(--clay-d)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.ghost{transition:background .45s ease}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* HERO */
+.stage{position:relative;overflow:hidden;background:var(--plum)}
+.hero{position:relative;color:#f6eee6;min-height:100svh;display:flex;align-items:center;padding:104px 0 56px}
+.hero .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.b1{width:100vmax;height:100vmax;left:-45vmax;bottom:-60vmax;background:#a5566a;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4vmax,-3vmax) scale(1.08)}}
+.hero .wrap{position:relative}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.ava{width:64px;height:64px;flex:none;border-radius:50% 46% 54% 50%;background:linear-gradient(140deg,var(--peach),var(--clay));display:grid;place-items:center;font:500 1.7rem var(--serif);color:var(--plum)}
+.who b{display:block;font-weight:600}
+.who span{opacity:.75;font-size:.95rem}
+.hero p.lead{font-size:1.2rem;max-width:30em;opacity:.92}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero h1{animation:rise 1.4s .2s both cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* ROOM (chat) */
+.room{position:relative;color:var(--t,#f6eee6);padding:56px 0 72px;overflow:hidden;--t:#f6eee6;--bub:rgba(255,255,255,.1);--me:var(--peach);--mt:var(--plum);transition:color 2.5s}
+.room::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#f4c9b0 0%,#fbe3cf 45%,var(--milk) 100%);opacity:0;transition:opacity 3.5s ease}
+.room.dawn{--t:#3a2a2f;--bub:#fff;--me:var(--sage);--mt:#1f2d1e}
+.room.dawn::before{opacity:1}
+.dusk{position:absolute;inset:0;background:linear-gradient(0deg,var(--plum) 0,rgba(43,33,64,0) 140px),linear-gradient(180deg,rgba(43,33,64,0) 0,rgba(43,33,64,.38) 12vmax,rgba(43,33,64,.78) 30vmax,var(--plum) 52vmax);transition:opacity 3.5s ease}
+.room.dawn .dusk{opacity:0}
+.room .wrap{position:relative}
+.room-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:.92rem}
+.room-top a{opacity:.8}
+.note{font-size:.9rem;opacity:.75;margin-bottom:24px}
+#log{display:flex;flex-direction:column;gap:10px;min-height:120px}
+.b{max-width:86%;padding:12px 18px;border-radius:22px;animation:pop 1.3s cubic-bezier(.25,.6,.3,1) both;transition:background 2.5s,color 2.5s;overflow-wrap:anywhere}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.b.them{align-self:flex-start;background:var(--bub);border-bottom-left-radius:6px;color:inherit;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.b.me{align-self:flex-end;background:var(--me);color:var(--mt);border-bottom-right-radius:6px}
+.b.big{font-weight:600}
+.typing{display:flex;gap:5px;padding:16px 18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes dot{40%{opacity:1;transform:translateY(-3px)}}
+#tray{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;min-height:8px}
+.chip{min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:500 1rem var(--sans);cursor:pointer;transition:background .45s ease,color .45s ease;animation:pop .9s ease both}
+.chip:hover{background:rgba(127,127,127,.2)}
+.chip[aria-pressed=true]{background:var(--me);border-color:var(--me);color:var(--mt)}
+.chip.go{background:var(--clay);border-color:var(--clay);color:#fff}
+.chip.go:hover{background:var(--clay-d)}
+.chip.go:disabled{opacity:.35;cursor:not-allowed}
+.b p{margin:0 0 .7em}.b p:last-child{margin:0}.st{font-weight:600}.fn{display:block;font-weight:400;font-size:.82rem;opacity:.75;margin-top:12px}
+.brow{display:flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%}.brow .b{max-width:none;flex:0 1 auto}
+.rep{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.6;display:grid;place-items:center;cursor:pointer;transition:background .45s ease,opacity .45s ease;animation:pop 1.3s both}
+.rep:hover{opacity:1;background:rgba(127,127,127,.2)}
+.card li b{font-weight:600}.why{display:block;font-size:.92rem;opacity:.8;margin-top:3px}
+.card{font-weight:600}.card ul{font-weight:400;margin:8px 0 0;padding-left:20px}.card li{margin:6px 0}
+.chip.soft{border-style:dashed;opacity:.55}
+.chip.soft:hover{opacity:.9}
+.bw{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.ring{width:200px;height:200px;border-radius:50%;border:2px solid rgba(127,127,127,.35);display:grid;place-items:center}
+.orb{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff4e8,#ffdcc0 60%,#f4b890);box-shadow:0 0 22px rgba(247,200,166,.2);transform:scale(.3);opacity:.5}
+.bl{font-weight:600;margin:0;text-align:center;min-height:1.7em}
+.bs{margin:0;opacity:.75;font-size:.95rem;text-align:center;min-height:1.5em}
+.bb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.link{background:none;border:0;color:inherit;font:inherit;font-size:.92rem;text-decoration:underline;opacity:.8;cursor:pointer;min-height:44px}
+
+/* SECTIONS */
+section.pg{padding:72px 0}
+.help{background:var(--milk)}
+.item{padding:22px 0 22px 26px;border-left:3px solid var(--sage);margin-bottom:6px}
+.item:nth-child(even){border-color:var(--peach)}
+.item h3{font-size:1.35rem;margin-bottom:.25em}
+.item p{margin:0}
+.help .sub{font-size:1.15rem;color:#5a4a52}
+.book{background:var(--sand);border-radius:40px 40px 0 0}
+form{display:grid;gap:18px;margin:28px 0 44px}
+label,legend{font-weight:600;font-size:.98rem;display:block;margin-bottom:6px;padding:0}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:16px;border:1.5px solid #cdbfae;background:#fff;font:1rem var(--sans);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{margin:0;font-weight:500}
+.pills input{position:absolute;opacity:0}
+.pills span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid #cdbfae;background:#fff;cursor:pointer;transition:.2s}
+.pills input:checked+span{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--clay);outline-offset:2px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.95rem}
+.chk input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--sage-d)}
+.chk.off{opacity:.5}
+.hint{font-size:.9rem;color:#6b5a5f;margin:6px 0 0}
+#ok{display:none;padding:22px;border-radius:22px;background:#fff;font-family:var(--serif);font-size:1.25rem}
+details{border-top:1px solid #cdbfae;padding:4px 0}
+details:last-of-type{border-bottom:1px solid #cdbfae}
+summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--clay);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:14px;color:#55464c}
+footer{background:var(--sand);padding:0 0 40px;font-size:.88rem;color:#6b5a5f}
+
+/* HEADER */
+.top{position:fixed;inset:0 0 auto;z-index:10;background:rgba(43,33,64,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#f6eee6}
+.bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px var(--pad);min-height:64px}
+.logo{text-decoration:none;font:500 1.2rem/1.1 var(--serif);display:flex;flex-direction:column}
+.logo small{font:.78rem var(--sans);opacity:.7;margin-top:2px}
+.top nav{display:none;gap:24px;font-size:.95rem}
+.top nav a{text-decoration:none;opacity:.85;min-height:44px;display:inline-flex;align-items:center}
+.top nav a:hover{opacity:1;text-decoration:underline}
+.btn.sm{min-height:44px;padding:0 20px;font-size:.95rem;white-space:nowrap}
+/* ABOUT */
+.about{background:var(--sand)}
+.ab-head{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.ab-head h2{margin:0}
+.ab-head .role{margin:4px 0 0;color:#6b5a5f}
+.ava.big{width:96px;height:96px;font-size:2.6rem}
+.about h3{font-size:1.3rem;margin:34px 0 14px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--sage)}
+.tl li{position:relative;padding:0 0 16px 14px}
+.tl li::before{content:"";position:absolute;left:-25px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--sand)}
+.tl b{font-family:var(--serif);font-weight:500;margin-right:8px;color:var(--sage-d)}
+.meth{margin:0}
+.meth dt{font:500 1.15rem var(--serif);margin-top:16px}
+.meth dd{margin:2px 0 0;color:#55464c}
+.tl details{border:0;padding:0}
+.tl details:last-of-type{border:0}
+.tl summary{min-height:48px;font-weight:400}
+.tl details p{margin:0 0 4px;padding:0 4px 8px 0;font-size:.98rem}
+.about .tl li{padding-bottom:2px}
+.about .tl li::before{top:18px}
+/* FAQ */
+.faq{background:var(--milk)}
+/* FORM FIELD */
+.opt{font-weight:400;color:#6b5a5f}
+.fbox{border:1.5px solid #cdbfae;border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s}
+.fbox:focus-within{border-color:var(--sage-d)}
+.fbox textarea{border:0;border-radius:0;min-height:104px;outline:0}
+#mbox{padding:12px 16px;background:#f6ece0;border-bottom:1.5px solid #eadccb}
+#mbox .tag{display:block;font-size:.85rem;color:var(--sage-d);font-weight:600;margin-bottom:2px}
+#mbox p{margin:0;font:1.08rem/1.45 var(--serif)}
+.tl2{margin-top:22px}
+.tl2 li{padding-bottom:26px}
+.tl2 li:last-child{padding-bottom:6px}
+.tl2 li::before{top:.75em;box-shadow:0 0 0 4px var(--milk)}
+.tl2 b{display:block;font:500 1.35rem/1.25 var(--serif);color:var(--ink);margin:0}
+.tl2 .tm{display:block;font-size:.9rem;font-weight:600;color:var(--sage-d);margin:2px 0 6px}
+.tl2 p{margin:0}
+.mcards{display:grid;gap:14px}
+.mc{position:relative;overflow:hidden;padding:20px 22px;background:var(--c);border-radius:26px 34px 28px 32px}
+.mc:nth-child(even){border-radius:34px 26px 32px 28px}
+.mc::after{content:"";position:absolute;right:-22px;top:-22px;width:84px;height:84px;border-radius:50%;background:var(--c2);opacity:.7}
+.mc h4{position:relative;z-index:1;margin:0 56px 6px 0;font:500 1.2rem/1.25 var(--serif)}
+.mc p{position:relative;z-index:1;margin:0;color:#4a3d43}
+/* FLIP */
+.flips{display:grid;gap:14px;margin-top:26px}
+.flip{display:block;width:100%;height:100%;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;perspective:1000px;-webkit-tap-highlight-color:transparent}
+.in{display:grid;height:100%;transition:transform .9s cubic-bezier(.3,.6,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.f{grid-area:1/1;display:flex;flex-direction:column;padding:24px 22px 18px;border-radius:26px 34px 28px 32px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{background:var(--sand);box-shadow:inset 0 0 0 1.5px #dccfbd}
+.back{background:var(--bk);color:#fff;transform:rotateY(180deg)}
+.ft{font:500 1.4rem/1.2 var(--serif);margin-bottom:10px}
+.f ul{margin:0 0 14px;padding-left:20px}
+.f li{margin:5px 0}
+.hint2{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:.85rem;opacity:.75}
+.hint2 svg{width:18px;height:18px;flex:none}
+.flip:focus-visible{outline:3px solid var(--clay);outline-offset:4px;border-radius:30px}
+@media(min-width:760px){.flips{grid-template-columns:1fr 1fr}.chip,.b{font-size:1.05rem}.top nav{display:flex}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#top">Анна Соколова<small>психолог</small></a>
+    <nav aria-label="Разделы"><a href="#room">Разговор</a><a href="#help">Терапия</a><a href="#about">О психологе</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn sm" href="#book">Записаться</a>
+  </div>
+</header>
+
+<main>
+<div class="stage">
+<section class="hero" id="top">
+  <div class="blob b1"></div>
+  <div class="wrap">
+    <div class="who">
+      <div class="ava" aria-hidden="true">А</div>
+      <div><b>Анна Соколова</b><span>Психолог, 8 лет практики · онлайн и очно</span></div>
+    </div>
+    <h1>Здесь можно не держаться</h1>
+    <p class="lead">Привет. Я помогаю людям, которым стало тяжело, непонятно или просто слишком шумно внутри. Можно прийти с любым состоянием, объяснять правильно не нужно.</p>
+    <div class="cta-row">
+      <a class="btn" href="#book">Записаться на консультацию</a>
+      <a class="btn ghost" href="#room">Проходите, присаживайтесь</a>
+    </div>
+  </div>
+</section>
+
+<section class="room" id="room" aria-labelledby="room-h">
+  <div class="dusk" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="room-top">
+      <h2 id="room-h" style="font-size:1.1rem;margin:0;font-family:var(--sans);font-weight:600">Короткий разговор</h2>
+      <a href="#help">Пропустить</a>
+    </div>
+    <p class="note">Это не медицинская диагностика, а короткий разговор, который помогает прислушаться к себе. Ничего не отправляется, всё остаётся в вашем браузере.</p>
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="tray"></div>
+  </div>
+</section>
+
+</div>
+
+<section class="pg help" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <h2 id="help-h">Чем помогает терапия</h2>
+    <p class="sub">Это не советы и не «соберитесь». Это время, когда вас слушают всерьёз, и ваши мысли постепенно становятся яснее.</p>
+    <ol class="tl tl2">
+      <li><b>Первая встреча</b><span class="tm">около 50 минут</span><p>Мы знакомимся: вы рассказываете, что вас привело и чего вы ждёте от работы, а я объясняю, как всё устроено. Говорить можно ровно столько, сколько хочется. Если почувствуете, что мы не подходим друг другу, это нормально, я помогу найти другого специалиста.</p></li>
+      <li><b>Дальше</b><span class="tm">обычно раз в неделю</span><p>В вашем темпе. Мы разбираемся, что происходит, откуда это берётся и что можно поменять. Работаю в когнитивно-поведенческом подходе с вниманием к чувствам.</p></li>
+    </ol>
+    <div class="flips">
+      <button class="flip" type="button" aria-pressed="false" style="--bk:var(--sage-d)"><span class="in">
+        <span class="f front"><span class="ft">Чего не будет</span><ul><li>Оценок и ярлыков</li><li>Давления и советов «соберитесь»</li><li>Обязательства продолжать любой ценой</li><li>Передачи сказанного кому-либо</li></ul><span class="hint2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a9 9 0 0 1 15-3l3 3"/><path d="M21 3v5h-5"/><path d="M21 16a9 9 0 0 1-15 3l-3-3"/><path d="M3 21v-5h5"/></svg>Нажмите, чтобы перевернуть</span></span>
+        <span class="f back" aria-hidden="true"><span class="ft">Что будет</span><ul><li>Внимательное слушание в вашем темпе</li><li>Право молчать, сомневаться и менять решение</li><li>Ясные небольшие шаги, а не готовые рецепты</li><li>Безопасное место, где можно не держаться</li></ul><span class="hint2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Нажмите, чтобы вернуть</span></span>
+      </span></button>
+      <button class="flip" type="button" aria-pressed="false" style="--bk:var(--plum)"><span class="in">
+        <span class="f front"><span class="ft">С чем ко мне можно обратиться</span><ul><li>Тревога и усталость</li><li>Выгорание и трудные решения</li><li>Отношения, расставания, потери</li><li>Пустота и «что-то не так» без названия</li></ul><span class="hint2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a9 9 0 0 1 15-3l3 3"/><path d="M21 3v5h-5"/><path d="M21 16a9 9 0 0 1-15 3l-3-3"/><path d="M3 21v-5h5"/></svg>Нажмите, чтобы перевернуть</span></span>
+        <span class="f back" aria-hidden="true"><span class="ft">Что в итоге</span><ul><li>Чаще всего: больше ясности в голове</li><li>Понимание, откуда берётся то, что мучает</li><li>Навыки, которые работают и без меня</li><li>Ощущение опоры, пусть небольшой, но своей</li></ul><span class="hint2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Нажмите, чтобы вернуть</span></span>
+      </span></button>
+    </div>
+  </div>
+</section>
+
+<section class="pg about" id="about" aria-labelledby="ab-h">
+  <div class="wrap">
+    <div class="ab-head">
+      <div class="ava big" aria-hidden="true">А</div>
+      <div><h2 id="ab-h">Анна Соколова</h2><p class="role">Клинический психолог, КПТ-терапевт</p></div>
+    </div>
+    <p>Я работаю с взрослыми от 18 лет: онлайн и очно в Москве. Мне важно, чтобы на встрече было спокойно и по-человечески, поэтому не тороплю и не даю готовых рецептов. Мы вместе разбираемся, что происходит, и ищем то, что подойдёт именно вам.</p>
+    <h3>Образование</h3>
+    <ol class="tl">
+      <li><details><summary><span><b>2014</b>МГУ им. Ломоносова, клиническая психология</span></summary><p>Специалитет, пять лет. Практика в городской клинической больнице: работа с тревожными и депрессивными состояниями под руководством опытных врачей и психологов. Дипломная работа: «Совладание со стрессом у взрослых».</p></details></li>
+      <li><details><summary><span><b>2018</b>Переподготовка: когнитивно-поведенческая терапия</span></summary><p>Профессиональная переподготовка, 520 часов, в институте КПТ. Лекции, практикум и разборы случаев под супервизией. Диплом установленного образца.</p></details></li>
+      <li><details><summary><span><b>2021</b>Базовый курс по схема-терапии</span></summary><p>72 часа: ранние схемы и режимы, работа с детскими воспоминаниями и образами, практикум в парах и разбор собственных случаев с супервизором.</p></details></li>
+      <li><details><summary><span><b>сейчас</b>Личная терапия и регулярная супервизия</span></summary><p>Супервизия раз в две недели и собственная терапия: так принято в профессии. Специалист, который помогает другим, должен заботиться и о себе.</p></details></li>
+    </ol>
+    <h3>Методы</h3>
+    <div class="mcards">
+      <div class="mc" style="--c:#e3ebdd;--c2:#c9dac3"><h4>Когнитивно-поведенческая терапия</h4><p>Помогает заметить мысли и привычки, которые поддерживают тревогу и усталость, и постепенно их менять.</p></div>
+      <div class="mc" style="--c:#fbe2d0;--c2:#f6c8a6"><h4>Схема-терапия</h4><p>Для повторяющихся историй в отношениях и в отношении к себе. Работаем с корнями, а не только с симптомами.</p></div>
+      <div class="mc" style="--c:#e6dff0;--c2:#cfc2e3"><h4>Практики внимания к телу и дыханию</h4><p>Небольшие упражнения, которые можно применять самостоятельно между встречами.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Вопросы, которые часто стесняются задать</h2>
+    <details><summary>А вдруг я не смогу рассказать?</summary><p>Это бывает у многих. Можно молчать, начинать с мелочей, говорить обрывками. Я помогу найти слова, торопить не буду.</p></details>
+    <details><summary>Сколько стоит?</summary><p>Консультация 50 минут: 4 500 ₽. Первая встреча-знакомство: 2 500 ₽. Если сейчас сложно с деньгами, напишите, подумаем вместе.</p></details>
+    <details><summary>Как проходит онлайн?</summary><p>Видеосвязь в любом удобном мессенджере. Нужен только телефон и место, где вас не отвлекут. Очные встречи: Москва, у метро (адрес пришлю после записи).</p></details>
+    <details><summary>Можно отменить или перенести?</summary><p>Да, предупредите за сутки, и всё без штрафа.</p></details>
+    <details><summary>Это конфиденциально?</summary><p>Полностью. Содержание встреч не передаётся никому, исключения есть только в ситуациях угрозы жизни, о чём я говорю заранее.</p></details>
+  </div>
+</section>
+
+<section class="pg book" id="book" aria-labelledby="book-h">
+  <div class="wrap">
+    <h2 id="book-h">Первый шаг ни к чему не обязывает</h2>
+    <p>Оставьте заявку, и я отвечу в течение дня. Подберём удобное время, дальше решите сами.</p>
+    <form id="f" novalidate>
+      <div><label for="n">Как к вам обращаться</label><input id="n" name="name" type="text" autocomplete="given-name" required></div>
+      <fieldset><legend>Как удобнее связаться</legend>
+        <div class="pills">
+          <label><input type="radio" name="m" value="Telegram" checked><span>Telegram</span></label>
+          <label><input type="radio" name="m" value="WhatsApp"><span>WhatsApp</span></label>
+          <label><input type="radio" name="m" value="Звонок"><span>Звонок</span></label>
+        </div>
+      </fieldset>
+      <div><label for="c">Номер или ник</label><input id="c" name="contact" type="text" inputmode="text" autocomplete="tel" placeholder="+7 ... или @ник" required></div>
+      <div>
+        <label for="s">Что хочется обсудить <span class="opt">(необязательно)</span></label>
+        <div class="fbox">
+          <div id="mbox" hidden><span class="tag">Из вашего разговора</span><p id="mt"></p></div>
+          <textarea id="s" name="start" placeholder="Своими словами: что происходит и чего вы ждёте от встречи"></textarea>
+        </div>
+        <label class="chk" id="pf" style="margin-top:12px" hidden><input type="checkbox" id="pfc" name="share_dialog"><span>Отправить это вместе с заявкой</span></label>
+      </div>
+      <label class="chk"><input type="checkbox" required><span>Согласен(на) на обработку данных, чтобы со мной связались. <a href="#">Политика конфиденциальности</a></span></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <div id="ok" role="status" tabindex="-1">Спасибо. Я получила вашу заявку и отвечу в течение дня. Вы уже сделали самое трудное.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p>Анна Соколова, психолог-консультант. Не оказывает экстренную помощь: в кризисной ситуации звоните 112 или на линию доверия 8-800-2000-122.</p></div></footer>
+
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},
+      log=$('#log'),tray=$('#tray'),room=$('#room'),
+      RM=matchMedia('(prefers-reduced-motion:reduce)').matches,
+      mom='';
+  var busy=0;
+  var idle=async function(){while(busy)await new Promise(function(r){setTimeout(r,200)})};
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,RM?0:ms)})};
+  var W=[['усталость','усталость',0,'Усталость: вместе найдём, куда утекают силы, и вернём часть себе.'],['тревога','тревогу',1,'Тревога: научимся замечать тревожные мысли и делать их тише.'],['тишина','тишину',0,'Тишина: разберёмся, это покой или онемение и чего в ней не хватает.'],['злость','злость',0,'Злость: выясним, что она защищает, и найдём безопасный способ её выражать.'],['надежда','надежду',0,'Надежда: поможем превратить «хочется» в конкретные шаги.'],['пустота','пустоту',1,'Пустота: бережно посмотрим, что и когда перестало радовать.'],['забота','заботу',0,'Забота: здесь можно, чтобы позаботились и о вас.'],['ожидание','ожидание',0,'Ожидание: опора на то, что в ваших руках.'],['растерянность','растерянность',0,'Растерянность: разложим всё по полочкам и найдём первый ясный шаг.'],['одиночество','одиночество',1,'Одиночество: поймём, чего не хватает: близости, понимания или присутствия.'],['вина','вину',1,'Вина: отделим ответственность от самообвинения.'],['перегруз','перегруз',1,'Перегруз: выберем, что оставить, а что отпустить.']];
+  var D=[['несколько дней',0],['пару недель',1],['несколько месяцев',2],['больше полугода',3],['не помню, когда было иначе',3]];
+  var A=[['сон'],['тело'],['настроение'],['дела и учёба'],['отношения'],['концентрация'],['аппетит']];
+  var AT=['sleep','pmr','ba','five','dear','dump','eat'],WT=['rest','ground',0,'timeout',0,'ba','rest','ground','dump','dear','facts','triage'];
+  var T={sleep:['Буферный час перед сном (КПТ при бессоннице)','за час до сна уберите телефон, приглушите свет, займитесь чем-то спокойным.','мозгу нужен сигнал, что день закончился, и засыпать становится легче.'],
+  pmr:['Прогрессивная мышечная релаксация','на 5 секунд сильно сожмите кулаки, потом плечи, потом лицо, затем резко отпустите и почувствуйте разницу.','тело учится отличать напряжение от покоя, и физическая тревога спадает.'],
+  ba:['Поведенческая активация (КПТ)','запланируйте на сегодня одно маленькое приятное дело: прогулку, душ, звонок.','настроение часто подтягивается за действием, а не наоборот.'],
+  rest:['Запланированный отдых (поведенческая активация)','поставьте в день 15 минут восстановления как полноценное дело: чай, окно, музыка, без телефона.','отдых по плану не вызывает вины, и силы возвращаются быстрее.'],
+  five:['Правило пяти минут (КПТ)','возьмите самое маленькое дело и займитесь им всего 5 минут, потом решите, продолжать ли.','«гора дел» перестаёт давить, и легче сдвинуться с места.'],
+  triage:['Разгрузка списка дел (КПТ, приоритизация)','выпишите дела и оставьте на сегодня одно-два обязательных, остальное перенесите или передайте.','когда сил мало, меньше задач — способ сберечь ресурс и приглушить тревогу «не успеваю».'],
+  dear:['Ясное сообщение близкому (ДБТ)','напишите одному человеку одной-двумя фразами, что чувствуете и о чём просите.','ясная просьба снижает напряжение и возвращает ощущение связи.'],
+  dump:['Выгрузка мыслей на бумагу (КПТ)','запишите всё, что крутится в голове, в один список и отметьте одно главное.','мысли на бумаге занимают меньше места в голове, внимание освобождается.'],
+  eat:['Внимательная еда (майндфулнес)','съешьте что-то простое и тёплое без телефона, замечая вкус и температуру.','возвращает связь с телом и помогает ровнее держать силы.'],
+  timeout:['Таймаут (ДБТ)','выйдите из ситуации на 10 минут: пройдитесь, подышите, вернитесь, когда схлынет острота.','в пике эмоций трудно решать, а пауза помогает ответить, а не сорваться.'],
+  facts:['Проверка мыслей (КПТ)','спросите себя: «что здесь реально зависит от меня? что я сказал(а) бы близкому на моём месте?»','отделяет ответственность от самообвинения и смягчает вину.']};
+  var FB=[['Заземление 5-4-3-2-1 (ДБТ)','назовите про себя 5 вещей, которые видите, 4 звука, 3 ощущения в теле, 2 запаха, 1 вкус.','внимание возвращается в «здесь и сейчас», когда тревожные мысли уносят вперёд.'],['Назвать чувство вслух (ДБТ, КПТ)','скажите себе: «Сейчас я чувствую…» и подберите одно-два слова.','названное чувство теряет часть накала, с ним проще справляться.']];
+  T.ground=FB[0];
+  var H=[['чтобы стало тише',1],['чтобы меня услышали',1],['чтобы появилась опора',1],['просто выдохнуть',0],['чтобы меня не торопили',1],['чтобы найти силы',1],['чтобы разобраться, что со мной',1],['чтобы появился план',1]];
+  var LV=['Судя по ответам, сейчас скорее напряжённый период. Психолог не обязателен, но разговор с ним может помочь разобраться без спешки.','Судя по ответам, нагрузка заметная и держится не первый день. Это тот случай, когда разговор со специалистом может сэкономить много сил.','Судя по ответам, вам сейчас по-настоящему тяжело, и вы несёте это давно. Хорошее время не оставаться с этим в одиночку.'];
+  var TH=['Иногда хватает нескольких встреч, чтобы разобраться и вернуть опору.','Обычно работа идёт раз в неделю: вместе находим, что поддерживает состояние, и меняем это.','Начать можно с первой встречи-знакомства: расскажете сколько захотите, остальное в вашем темпе.'];
+  function show(el){el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+  function add(who,t,cls){var d=document.createElement('div');d.className='b '+who+(cls?' '+cls:'');d.textContent=t;log.appendChild(d);show(d);return d}
+  async function say(t,ms,cls){
+    await idle();
+    var d=document.createElement('div');d.className='b them typing';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';
+    log.appendChild(d);show(d);await wait(ms||900);d.remove();return add('them',t,cls)
+  }
+  function btn(t,cls,fn){var b=document.createElement('button');b.type='button';b.className='chip '+(cls||'');b.textContent=t;b.onclick=fn;return b}
+  function pick(items,multi,n,back,pre){
+    return new Promise(function(res){
+      tray.innerHTML='';var sel=[],go,more,extra=[];
+      items.forEach(function(it,i){
+        var b=btn(it[0],'',function(){
+          if(!multi){tray.innerHTML='';return res([i])}
+          var k=sel.indexOf(i);
+          if(k>-1){sel.splice(k,1);b.setAttribute('aria-pressed','false')}
+          else if(sel.length<3){sel.push(i);b.setAttribute('aria-pressed','true')}
+          go.disabled=!sel.length;
+        });
+        if(multi)b.setAttribute('aria-pressed','false');
+        if(multi&&pre&&pre.indexOf(i)>-1){sel.push(i);b.setAttribute('aria-pressed','true')}
+        if(n&&i>=n&&!(pre&&pre.indexOf(i)>-1)){b.hidden=true;extra.push(b)}else b.style.animationDelay=(i*60)+'ms';
+        tray.appendChild(b)
+      });
+      if(n&&n<items.length){more=btn('Больше вариантов','soft',function(){extra.forEach(function(b){b.hidden=false});more.hidden=true;extra[0].focus()});tray.appendChild(more)}
+      if(multi){go=btn('Это всё','go',function(){tray.innerHTML='';res(sel)});go.disabled=!sel.length;tray.appendChild(go)}
+      tray.appendChild(btn('Пока не знаю','soft',function(){tray.innerHTML='';res([])}));
+      if(back)tray.insertBefore(btn('← Назад','soft',function(){tray.innerHTML='';res(null)}),tray.firstChild);
+      show(tray);
+    })
+  }
+  function breathe(back){
+    return new Promise(function(res){
+      var N=3,P=[['Вдох через нос',4,1.3,1],['Задержите дыхание',7,1.3,1],['Медленный выдох через рот',8,.3,.45]],id=0,
+          sl=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+      tray.innerHTML='<div class="bw"><div class="ring"><div class="orb"></div></div><p class="bl" aria-live="polite">Вдох 4 · пауза 7 · выдох 8</p><p class="bs" aria-hidden="true"></p><div class="bb"></div></div>';
+      var orb=tray.querySelector('.orb'),bl=tray.querySelector('.bl'),bc=tray.querySelector('.bs'),bb=tray.querySelector('.bb');
+      function setB(a){bb.innerHTML='';a.forEach(function(x){bb.appendChild(btn(x[0],x[1],x[2]))})}
+      function finish(){id++;tray.innerHTML='';res()}
+      async function round(){
+        var my=++id;
+        setB([['Закончить','soft',finish]]);
+        orb.style.transition='transform .8s,opacity .8s';orb.style.transform='scale(.3)';orb.style.opacity=.5;
+        bl.textContent='Устройтесь поудобнее, плечи вниз';
+        for(var s=3;s>0;s--){bc.textContent='Начинаем через '+s;await sl(1000);if(my!==id)return}
+        for(var c=1;c<=N;c++)for(var k=0;k<3;k++){
+          bl.textContent=P[k][0];
+          orb.style.transition='transform '+P[k][1]+'s ease-in-out,opacity '+P[k][1]+'s ease-in-out';orb.style.transform='scale('+P[k][2]+')';orb.style.opacity=P[k][3];
+          for(var t=P[k][1];t>0;t--){bc.textContent=t+' · цикл '+c+' из '+N;await sl(1000);if(my!==id)return}
+        }
+        bl.textContent='Хорошо. Вы справились.';bc.textContent='';
+        setB([['Ещё три цикла','',round],['Дальше','go',finish]]);
+      }
+      setB([['Начать','go',round],['Пропустить','soft',finish]].concat(back?[['← Назад','soft',function(){id++;tray.innerHTML='';res(null)}]]:[]));
+      show(tray);
+    })
+  }
+  function list(a){return a.length>1?a.slice(0,-1).join(', ')+' и '+a[a.length-1]:a[0]}
+  function go(label){return idle().then(function(){return new Promise(function(res){tray.innerHTML='';tray.appendChild(btn(label,'go',function(){tray.innerHTML='';res()}));show(tray)})})}
+  async function card(t,a,sm){
+    var d=await say(t,1100,'card'),u=document.createElement('ul');
+    a.forEach(function(x){var l=document.createElement('li');
+      if(Array.isArray(x)){var b=document.createElement('b');b.textContent=x[0];l.appendChild(b);l.appendChild(document.createTextNode(': '+x[1]));var w=document.createElement('span');w.className='why';w.textContent='Чем помогает: '+x[2];l.appendChild(w)}
+      else l.textContent=x;
+      u.appendChild(l)});
+    d.appendChild(u);if(sm){var f=document.createElement('small');f.className='fn';f.textContent=sm;d.appendChild(f)}show(d)
+  }
+  async function flow(){
+    var Q=[
+      {s:[['Привет! Я Анна. Никаких анкет, только пара касаний, чтобы вам было чуть спокойнее. Можно остановиться в любой момент.',900],['Что из этого сейчас рядом с вами? Выберите до трёх слов.',1100]],it:W,mu:1,n:0,
+       me:function(x){return x.length?'Рядом: '+list(nm(W,x)):'Пока не знаю'},ack:function(x){return x.length?'Это уже немало: назвать то, что внутри.':'Не знать — тоже нормально.'}},
+      {s:[['Как давно это с вами?',900]],it:D,mu:0,n:0,me:function(x){return x.length?D[x[0]][0]:'Пока не знаю'}},
+      {s:[['Где это чувствуется сильнее всего? Тоже до трёх.',1000]],it:A,mu:1,n:0,me:function(x){return x.length?'Больше всего: '+list(nm(A,x)):'Пока не знаю'}},
+      {s:[['Закончите фразу: «Мне бы хотелось…»',1000]],it:H,mu:0,n:0,me:function(x){return x.length?'Мне бы хотелось '+H[x[0]][0]:'Мне бы хотелось… пока не знаю'}},
+      {s:[['Теперь короткая дыхательная пауза, около минуты. Это обычная техника «4-7-8»: вдох на 4 счёта, пауза на 7, выдох на 8. Сделаем три цикла.',1300],['Устройтесь поудобнее. Я подскажу, когда вдыхать и выдыхать. Начнём, когда вы нажмёте «Начать», спешить некуда. Если захочется ещё, можно повторить.',1400]]}
+    ],ans=[],asked=[],mark=[],k=0,row,m2;
+    function nm(it,x){return x.map(function(i){return it[i][0]})}
+    while(k<5){
+      var q=Q[k];
+      if(!asked[k]){
+        for(var z=0;z<q.s.length;z++)m2=await say(q.s[z][0],q.s[z][1]);
+        if(k==4){row=document.createElement('div');row.className='brow';m2.parentNode.insertBefore(row,m2);row.appendChild(m2)}
+        asked[k]=1;mark[k]=log.children.length;
+      }
+      var res=k<4?await pick(q.it,q.mu,q.n,k>0,ans[k]):await breathe(true);
+      if(res===null){
+        k--;asked[k+1]=0;
+        while(log.children.length>mark[k])log.lastElementChild.remove();
+        continue
+      }
+      if(k<4){ans[k]=res;add('me',q.me(res));if(q.ack)await say(q.ack(res),1000)}
+      k++
+    }
+    var a=ans[0],d=ans[1],r=ans[2],h=ans[3],hv=0,th=[],acc=a.map(function(i){return W[i][1]});
+    a.forEach(function(i){hv+=W[i][2];th.push(W[i][3])});
+    var dv=d.length?D[d[0]][1]:1,w=h.length?H[h[0]]:null;
+    var rb=document.createElement('button');rb.type='button';rb.className='rep';rb.title='Повторить дыхание';rb.setAttribute('aria-label','Повторить дыхательную практику');
+    rb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg>';
+    row.appendChild(rb);
+    rb.onclick=async function(){
+      if(busy)return;busy=1;
+      var keep=[].slice.call(tray.childNodes);keep.forEach(function(n){tray.removeChild(n)});
+      await breathe();
+      keep.forEach(function(n){tray.appendChild(n)});busy=0;show(tray)
+    };
+    room.classList.add('dawn');
+    await wait(1200);
+    var p=(acc.length?'Сегодня вы чувствуете '+list(acc)+'.':'Сегодня вам непросто назвать, что внутри.')+(w?' И вам бы хотелось'+(w[1]?',':'')+' '+w[0]+'.':'');
+    mom=p;$('#mt').textContent=p;$('#mbox').hidden=false;$('#pf').hidden=false;
+    var lv=dv+Math.min(r.length,3)+Math.min(hv,2);lv=lv<=2?0:lv<=5?1:2;
+    var m=await say('',1600);
+    [['Вы только что сделали то, что происходит на терапии: прислушались к себе и определили: '+p.charAt(0).toLowerCase()+p.slice(1),1],[LV[lv],0]]
+      .concat(lv==2?[['Если станет совсем плохо или появятся мысли навредить себе, звоните 112 или на линию доверия 8-800-2000-122.',0]]:[])
+      .forEach(function(x){var e=document.createElement('p');if(x[1])e.className='st';e.textContent=x[0];m.appendChild(e)});
+    show(m);
+    var strain=a.some(function(i){return i==0||i==1||i==11}),ids=[];
+    function addT(id){if(id&&ids.indexOf(id)<0&&ids.length<3)ids.push(id)}
+    r.forEach(function(i){var id=AT[i];if(strain){if(id=='ba')id='rest';if(id=='five')id='triage'}addT(id)});
+    a.forEach(function(i){addT(WT[i])});
+    var tips=ids.map(function(id){return T[id]});
+    for(var q=0;tips.length<2;q++)tips.push(FB[q]);
+    await go('Что можно сделать прямо сейчас');
+    await card('Что можно сделать прямо сейчас',tips,'Техники из КПТ, ДБТ и телесных практик. Попробуйте то, что откликается.');
+    await go('Чем может помочь терапия');
+    await card('Чем может помочь терапия',th.slice(0,2).concat(TH[lv]),'Спасибо за диалог. Это не диагноз, а отражение ваших ответов. Если захочется продолжить разговор, я рядом.');
+    tray.innerHTML='';
+    tray.appendChild(btn('Как это будет','',function(){document.getElementById('help').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+    tray.appendChild(btn('Записаться','go',function(){location.hash='#book'}));
+  }
+  var started=0;
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting&&!started){started=1;flow()}
+  },{threshold:.35}).observe(room);
+  document.querySelectorAll('.flip').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed',on);
+      b.querySelector('.front').setAttribute('aria-hidden',on);
+      b.querySelector('.back').setAttribute('aria-hidden',!on);
+    });
+  });
+  // form
+  $('#f').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!this.checkValidity()){this.reportValidity();return}
+    // WordPress: здесь будет отправка на обработчик формы
+    this.querySelectorAll('button[type=submit]').forEach(function(b){b.hidden=true});
+    var ok=$('#ok');ok.style.display='block';ok.focus();
+  });
+})();
+</script>
+</body>
+</html>

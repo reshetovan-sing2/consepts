@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матвей Ларин — краткосрочный психолог</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fira+Sans+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#EFE7DC;
+    --sand:#DCC8AE;
+    --card:#E4D8C8;
+    --ink:#191817;
+    --ink-2:#262422;
+    --ink-3:#2E2A26;
+    --rust:#B83F17;
+    --rust-dark:#962F0F;
+    --rust-light:#E5673A;
+    --muted:#5A534B;
+    --muted-lt:#B9B0A4;
+    --line:#3A3734;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Onest','Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3,p{text-wrap:pretty;}
+  .disp{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;}
+  .lnk{transition:color .15s;text-decoration:none;}
+  .lnk:hover{color:var(--rust-light)!important;}
+  .btn{display:inline-flex;align-items:center;gap:20px;height:52px;padding:0 24px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border:none;cursor:pointer;font-family:inherit;}
+  .btn-rust{background:var(--rust);color:#fff;transition:background .15s;}
+  .btn-rust:hover{background:var(--rust-dark);}
+  .btn-ink{background:var(--ink);color:var(--ivory);transition:background .15s;}
+  .btn-ink:hover{background:#000;}
+  .btn-line{background:transparent;border:1px solid var(--ivory);color:var(--ivory);transition:background .15s,color .15s;}
+  .btn-line:hover{background:var(--ivory);color:var(--ink);}
+  .card:hover{transform:translateY(-4px);}
+  .card{transition:transform .2s;}
+  .card-dark:hover{border-color:var(--rust-light)!important;}
+  .card-dark{transition:border-color .2s,transform .2s;}
+  .wrap{max-width:1440px;margin:0 auto;padding-left:clamp(20px,5.8vw,84px);padding-right:clamp(20px,5.8vw,84px);}
+  .spin{animation:spin 24s linear infinite;transform-origin:50% 50%;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none!important;}}
+
+  /* ---------- NAV ---------- */
+  header{background:var(--ink);color:var(--ivory);position:sticky;top:0;z-index:50;}
+  .nav-inner{max-width:1440px;margin:0 auto;height:76px;padding:0 clamp(20px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ivory);}
+  .brand-mark{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:38px;line-height:1;letter-spacing:-.04em;}
+  .brand-name{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+  .nav-links{display:flex;align-items:center;gap:clamp(18px,2.6vw,44px);}
+  .nav-links a{padding:14px 0;color:var(--ivory);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+  .nav-cta{flex:0 0 auto;}
+  .burger{display:none;background:none;border:none;color:var(--ivory);cursor:pointer;padding:8px;}
+  .mobile-panel{display:none;background:var(--ink);border-top:1px solid var(--line);}
+  .mobile-panel a{display:block;padding:16px clamp(20px,3vw,44px);color:var(--ivory);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line);}
+
+  @media (max-width:900px){
+    .nav-links{display:none!important;}
+    .nav-cta{display:none!important;}
+    .burger{display:flex!important;}
+    .mobile-panel.open{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:clamp(560px,46vw,700px);min-height:640px;overflow:hidden;background:var(--ivory);}
+  .hero-deco{position:absolute;z-index:1;}
+  .hero-photo{position:absolute;left:55%;right:0;top:0;bottom:0;z-index:3;}
+  .hero-photo svg{width:100%;height:100%;}
+  .hero-spin{position:absolute;left:46.4%;top:66%;width:clamp(110px,10.4vw,150px);height:clamp(110px,10.4vw,150px);z-index:5;border-radius:50%;background:#F7F1E8;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);}
+  .hero-spin svg.ring{position:absolute;left:0;top:0;width:100%;height:100%;}
+  .hero-text{position:relative;z-index:4;max-width:62%;padding:clamp(56px,7.5vw,108px) 0 0 clamp(20px,5.8vw,84px);}
+  .hero-tag{font-size:clamp(14px,1.4vw,20px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);}
+  .hero-title{margin:16px 0 0;font-size:clamp(84px,12.4vw,178px);line-height:.86;color:var(--ink);}
+  .hero-lead{margin:32px 0 0;max-width:520px;font-size:clamp(16px,1.4vw,20px);line-height:1.5;color:var(--ink-3);}
+
+  @media (max-width:900px){
+    .hero{height:auto;min-height:0;padding-bottom:0;}
+    .hero-deco{display:none!important;}
+    .hero-text{position:relative;max-width:100%;padding:44px 20px 40px;}
+    .hero-photo{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:360px;background:#B83F17;}
+    .hero-spin{display:none;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);}
+  .about-left{flex:1.9 1 640px;min-width:0;background:var(--ivory);padding:48px clamp(20px,5.8vw,84px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,3.4vw,50px);}
+  .about-photo{display:flex;flex:0 0 auto;height:280px;max-width:100%;}
+  .about-photo-strip{width:44px;background:var(--ink);display:flex;flex-direction:column;align-items:center;}
+  .about-photo-strip .label{flex:1;display:flex;align-items:center;justify-content:center;}
+  .about-photo-strip .label span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ivory);}
+  .about-photo-strip .chip{width:44px;height:44px;background:var(--rust);}
+  .about-photo-box{position:relative;width:clamp(220px,22vw,320px);background-color:#2A2725;background-image:repeating-linear-gradient(135deg,rgba(239,231,220,.07) 0 2px,transparent 2px 12px);}
+  .about-photo-box span{position:absolute;left:16px;bottom:14px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--muted-lt);}
+  .about-text{flex:1 1 340px;min-width:0;}
+  .about-text h2{margin:0;font-size:clamp(20px,1.9vw,27px);font-weight:800;line-height:1.18;letter-spacing:.005em;text-transform:uppercase;}
+  .about-text p{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--ink-3);max-width:460px;}
+  .stat-grid{flex:1 1 460px;min-width:0;background:#3B3835;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;}
+  .stat{background:var(--ink);color:var(--ivory);padding:36px clamp(20px,3vw,48px);}
+  .stat b{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:clamp(48px,4.8vw,72px);line-height:1;display:block;}
+  .stat span{margin-top:10px;display:block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-lt);}
+
+  /* ---------- FORMATS ---------- */
+  .formats{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);}
+  .formats-left{flex:0 1 32%;min-width:300px;background:var(--ink);color:var(--ivory);padding:64px clamp(20px,3vw,44px) 64px clamp(20px,5.8vw,84px);display:flex;flex-direction:column;justify-content:center;}
+  .formats-left h2{margin:14px 0 0;font-size:clamp(48px,4.6vw,68px);line-height:.92;}
+  .formats-left p{margin:22px 0 0;max-width:300px;font-size:15px;line-height:1.6;color:var(--muted-lt);}
+  .formats-right{flex:1 1 640px;min-width:0;background:var(--ivory);padding:56px clamp(20px,3.4vw,52px);display:flex;flex-wrap:wrap;gap:20px;align-content:center;}
+  .format-card{flex:1 1 240px;background:var(--card);padding:32px 28px;display:flex;flex-direction:column;}
+  .format-card h3{margin:22px 0 0;font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+  .format-card p{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--ink-3);}
+  .format-price{margin-top:auto;padding-top:22px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--muted);}
+
+  /* ---------- METHOD ---------- */
+  .method{background:var(--sand);border-top:1px solid var(--ink);}
+  .method-inner{padding:72px clamp(20px,5.8vw,84px) 80px;}
+  .method h2{margin:14px 0 0;font-size:clamp(44px,5vw,72px);line-height:.95;}
+  .steps{margin-top:44px;display:flex;flex-wrap:wrap;gap:32px;}
+  .step{flex:1 1 220px;border-top:2px solid var(--ink);padding-top:20px;}
+  .step .num{font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--rust);}
+  .step h3{margin:14px 0 0;font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+  .step p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--ink-3);}
+
+  /* ---------- PATH / QUOTE ---------- */
+  .path-section{background:var(--ivory);border-top:1px solid var(--ink);}
+  .path-inner{padding:56px clamp(20px,5.8vw,84px);display:flex;flex-wrap:wrap;gap:48px 56px;}
+  .req-col{flex:1.1 1 320px;min-width:0;}
+  .req-item{margin-bottom:22px;}
+  .req-row{display:flex;justify-content:space-between;gap:16px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+  .req-row span:last-child{color:var(--muted);}
+  .req-bar{margin-top:8px;height:3px;background:rgba(25,24,23,.15);}
+  .req-bar > span{display:block;height:3px;background:var(--rust);}
+  .req-note{margin:0;font-size:13px;line-height:1.5;color:var(--muted);}
+
+  .path-col{flex:1 1 320px;min-width:0;border-left:1px solid rgba(25,24,23,.25);padding-left:clamp(0px,3vw,48px);}
+  .path-list{margin-top:26px;display:flex;flex-direction:column;gap:26px;}
+  .path-row{display:flex;gap:28px;}
+  .path-year{flex:0 0 112px;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .path-role{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;}
+  .path-org{margin-top:2px;font-size:13.5px;color:var(--muted);}
+
+  .quote-col{flex:.95 1 300px;min-width:0;}
+  .quote-box{position:relative;border:1px solid var(--ink);padding:40px 32px 28px;}
+  .quote-badge{position:absolute;right:-1px;top:-1px;width:48px;height:48px;background:var(--rust);display:flex;align-items:center;justify-content:center;}
+  .quote-box p{margin:0;padding-right:20px;font-size:19px;font-weight:700;line-height:1.4;letter-spacing:.03em;text-transform:uppercase;}
+  .quote-sign{margin-top:14px;font-family:'Caveat','Marck Script',cursive;font-weight:600;font-size:44px;line-height:1;color:var(--rust);}
+
+  @media (max-width:900px){.path-col{border-left:0;padding-left:0;}}
+
+  /* ---------- CLUB ---------- */
+  .club{background:var(--ink);color:var(--ivory);border-top:1px solid var(--ink);}
+  .club-inner{padding:72px clamp(20px,5.8vw,84px) 80px;}
+  .club-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;}
+  .club-head h2{margin:12px 0 0;font-size:clamp(48px,5.4vw,80px);line-height:.92;}
+  .club-lead{margin:22px 0 0;max-width:640px;font-size:16px;line-height:1.6;color:var(--muted-lt);}
+  .club-cards{margin-top:44px;display:flex;flex-wrap:wrap;gap:20px;}
+  .club-card{flex:1 1 300px;position:relative;background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column;}
+  .club-card-top{position:relative;height:210px;overflow:hidden;background-color:#1F1D1C;background-image:repeating-linear-gradient(0deg,rgba(239,231,220,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(239,231,220,.05) 0 1px,transparent 1px 28px);border-bottom:1px solid var(--line);}
+  .club-card-top .ghost{position:absolute;left:22px;bottom:-34px;font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:210px;line-height:1;color:transparent;-webkit-text-stroke:2px var(--rust-light);}
+  .club-card-body{padding:24px 26px 84px;}
+  .club-card-body h3{margin:8px 0 0;font-size:20px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;}
+  .club-card-body p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--muted-lt);}
+  .club-card-arrow{position:absolute;right:16px;bottom:16px;width:44px;height:44px;background:var(--rust);display:flex;align-items:center;justify-content:center;}
+  .club-footer{margin-top:32px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;}
+  .club-footer p{margin:0;flex:1 1 420px;font-size:15px;line-height:1.6;color:var(--muted-lt);}
+
+  /* ---------- HONEST ---------- */
+  .honest{background:var(--sand);border-top:1px solid var(--ink);}
+  .honest-inner{padding:72px clamp(20px,5.8vw,84px) 80px;}
+  .honest h2{margin:14px 0 0;font-size:clamp(44px,5vw,72px);line-height:.95;}
+  .honest-cols{margin-top:40px;display:flex;flex-wrap:wrap;gap:24px;}
+  .honest-box{flex:1.2 1 340px;min-width:0;border:1px solid var(--ink);padding:36px 32px;}
+  .honest-box h3{margin:0;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .honest-list{margin-top:24px;display:flex;flex-direction:column;gap:20px;}
+  .honest-list li{display:flex;gap:16px;list-style:none;}
+  .honest-dot{flex:0 0 22px;height:3px;margin-top:11px;background:var(--rust);}
+  .honest-list p{margin:0;font-size:15.5px;line-height:1.55;color:var(--ink-3);}
+  .no-box{flex:1 1 340px;min-width:0;background:var(--ink);color:var(--ivory);padding:36px 32px;}
+  .no-box h3{margin:0;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rust-light);}
+  .no-list{margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;}
+  .no-list li{display:flex;gap:16px;align-items:baseline;list-style:none;}
+  .no-dot{flex:0 0 22px;height:3px;background:var(--rust-light);align-self:center;}
+  .no-list p{margin:0;font-size:15.5px;line-height:1.5;}
+  .honest-warning{margin:28px 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--muted-lt);}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--ivory);border-top:1px solid var(--ink);}
+  .reviews-inner{padding:64px clamp(20px,5.8vw,84px);display:flex;flex-wrap:wrap;gap:36px 56px;align-items:flex-start;}
+  .reviews h2{margin:0;font-size:clamp(36px,3.4vw,50px);line-height:1;}
+  .reviews-bar{margin-top:16px;width:48px;height:3px;background:var(--rust);}
+  .review{flex:1 1 300px;margin:0;display:flex;gap:20px;}
+  .avatar{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:26px;}
+  .avatar.a{background:var(--ink);color:var(--ivory);}
+  .avatar.b{background:var(--rust);color:#fff;}
+  .review blockquote{margin:0;font-size:16px;line-height:1.6;color:var(--ink-3);}
+  .review figcaption{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
+  .review .tag{margin-top:10px;display:inline-block;padding:4px 8px;border:1px dashed var(--rust-dark);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rust-dark);}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;overflow:hidden;background:var(--rust);color:#FFF8F0;}
+  .cta-ghost{position:absolute;right:-2%;bottom:-.3em;font-family:'Fira Sans Extra Condensed','Arial Narrow',Impact,sans-serif;font-weight:900;font-size:clamp(220px,32vw,460px);line-height:1;color:rgba(25,24,23,.14);letter-spacing:-.04em;}
+  .cta-inner{position:relative;z-index:2;padding:72px clamp(20px,5.8vw,84px);display:flex;flex-wrap:wrap;align-items:center;gap:32px 64px;}
+  .cta h2{flex:1 1 420px;margin:0;max-width:640px;font-size:clamp(44px,5vw,72px);line-height:.95;color:#FFF8F0;}
+  .cta-right{flex:1 1 360px;max-width:520px;}
+  .cta-right p{margin:0;font-size:17px;line-height:1.6;}
+  .cta-actions{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--ivory);}
+  .footer-inner{padding:48px clamp(20px,5.8vw,84px) 28px;display:flex;flex-wrap:wrap;gap:36px 64px;justify-content:space-between;}
+  .footer-brand{flex:1 1 280px;max-width:360px;}
+  .footer-brand > div{display:flex;align-items:center;gap:14px;}
+  .footer-brand p{margin:16px 0 0;font-size:14px;line-height:1.6;color:var(--muted-lt);}
+  .footer-nav{flex:1 1 260px;max-width:420px;}
+  .footer-nav-title{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rust-light);}
+  .footer-grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 32px;}
+  .footer-grid a{padding:9px 0;color:var(--ivory);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+  .footer-social{flex:1 1 280px;max-width:360px;}
+  .social-row{margin-top:16px;display:flex;gap:12px;}
+  .social-btn{width:46px;height:46px;border:1px solid #5A5550;color:var(--ivory);display:flex;align-items:center;justify-content:center;text-decoration:none;}
+  .footer-social p{margin:16px 0 0;font-size:13.5px;line-height:1.55;color:var(--muted-lt);}
+  .footer-bottom{border-top:1px solid var(--line);}
+  .footer-bottom-inner{padding:18px clamp(20px,5.8vw,84px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;font-size:12px;color:#A39A8E;}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand" aria-label="Матвей Ларин — на главную">
+      <span class="brand-mark"><span style="color:var(--rust-light)">М</span><span>Л</span></span>
+      <span class="brand-name">Матвей Ларин</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a class="lnk" href="#method">Метод</a>
+      <a class="lnk" href="#about">Обо мне</a>
+      <a class="lnk" href="#formats">Форматы</a>
+      <a class="lnk" href="#club">Клуб</a>
+      <a class="lnk" href="#reviews">Отзывы</a>
+      <a class="lnk" href="#contact">Контакты</a>
+    </nav>
+    <a class="btn btn-rust nav-cta" href="#contact">
+      На диагностику
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobilePanel">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path id="burgerIcon" d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#method">Метод</a>
+    <a href="#about">Обо мне</a>
+    <a href="#formats">Форматы</a>
+    <a href="#club">Клуб</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contact" style="border-bottom:none;">Контакты</a>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section id="top" class="hero">
+  <div class="hero-deco" style="left:52.7%;top:53%;width:8.1%;height:33%;background:#DCC8AE;z-index:1;"></div>
+  <div class="hero-deco" style="left:60.7%;top:11.5%;width:30%;height:69.5%;background:#B83F17;z-index:2;"></div>
+  <div class="hero-deco" style="left:88%;top:0;width:12%;height:100%;background:#191817;z-index:2;"></div>
+  <div class="hero-deco" style="right:3.6%;top:14%;width:56px;height:84px;background-image:radial-gradient(#EFE7DC 1.6px,transparent 1.8px);background-size:14px 14px;z-index:3;"></div>
+
+  <div class="hero-photo">
+    <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Место под портрет">
+      <path d="M20 640 C20 520 90 468 210 440 L390 440 C510 468 580 520 580 640 Z" fill="#0F0E0D"/>
+      <path d="M255 380 L345 380 L352 445 C330 472 270 472 248 445 Z" fill="#5D5750"/>
+      <ellipse cx="300" cy="270" rx="96" ry="122" fill="#6F6860"/>
+      <path d="M204 250 C200 150 260 128 302 128 C350 128 400 150 396 250 C380 200 340 180 300 180 C260 180 220 200 204 250 Z" fill="#1A1918"/>
+      <text x="300" y="610" text-anchor="middle" style="font-family:Onest,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:2.5px;fill:#B9B0A4;">[ ФОТО · ПОРТРЕТ Ч/Б ]</text>
+    </svg>
+  </div>
+
+  <a class="hero-deco hero-spin" href="#about" aria-label="Листай вниз">
+    <svg class="ring spin" viewBox="0 0 150 150" aria-hidden="true">
+      <defs><path id="ring" d="M75,75 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs>
+      <text style="font-family:Onest,Arial,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:3.6px;fill:#191817;"><textPath href="#ring">ЛИСТАЙ ВНИЗ • ЛИСТАЙ ВНИЗ • </textPath></text>
+    </svg>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#191817" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+
+  <div class="hero-text">
+    <div class="hero-tag">Краткосрочный психолог</div>
+    <h1 class="disp hero-title">Решаем<br>по делу<span style="color:var(--rust)">.</span></h1>
+    <p class="hero-lead">Убираю тревоги, страхи и застрявшие переживания за 1–4 встречи. Каждая встреча заканчивается проверкой на деле, а не вопросом «ну как ощущения?».</p>
+    <a class="btn btn-rust" href="#contact" style="margin-top:30px;">
+      Записаться на диагностику
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ========== ОБО МНЕ ========== -->
+<section id="about" class="about">
+  <div class="about-left">
+    <div class="about-photo">
+      <div class="about-photo-strip">
+        <div class="label"><span>ОБО МНЕ</span></div>
+        <div class="chip"></div>
+      </div>
+      <div class="about-photo-box"><span>[ ФОТО · РАБОЧИЙ КАБИНЕТ ]</span></div>
+    </div>
+    <div class="about-text">
+      <h2>Я — Матвей Ларин, краткосрочный психолог. Работаю онлайн.</h2>
+      <p>Девять лет я искал неисправности в промышленной автоматике. С людьми оказалось похоже: сбой почти всегда сидит не там, где горит лампочка. Поэтому я не веду клиентов годами. Нахожу причину, снимаю её понятными методами и проверяю, что всё заработало.</p>
+      <a class="lnk" href="#path" style="margin-top:20px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:var(--rust);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+        Мой путь
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><b>1–4</b><span>встречи на один запрос в среднем</span></div>
+    <div class="stat"><b>90</b><span>минут длится одна встреча</span></div>
+    <div class="stat"><b>100%</b><span>встреч кончается проверкой результата</span></div>
+    <div class="stat"><b>0</b><span>встреч «просто поговорить»</span></div>
+  </div>
+</section>
+
+<!-- ========== ФОРМАТЫ ========== -->
+<section id="formats" class="formats">
+  <div class="formats-left">
+    <div class="eyebrow" style="color:var(--rust-light);">Форматы</div>
+    <h2 class="disp">С чего<br>начать</h2>
+    <p>От первого знакомства до самостоятельной практики. Выбери формат под свою ситуацию или напиши, и мы подберём вместе.</p>
+    <a class="lnk" href="#contact" style="margin-top:22px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:var(--rust-light);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+      Написать мне
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+
+  <div class="formats-right">
+    <article class="format-card card">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <h3>Диагностика</h3>
+      <p>Час знакомства: разбираем запрос, ищем реальную причину и решаем, сколько встреч нужно и подходим ли мы друг другу. Без неё в работу не беру.</p>
+      <div class="format-price">60 минут · онлайн · [ЦЕНА] ₽</div>
+      <a class="lnk" href="#process" style="margin-top:6px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:var(--rust);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+        Как это проходит
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </article>
+
+    <article class="format-card card">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      <h3>Личная работа</h3>
+      <p>Один запрос, от одной до четырёх встреч. В конце каждой проверяем результат в реальной жизни: звоним, выступаем, знакомимся, отказываем.</p>
+      <div class="format-price">1–4 встречи · онлайн · [ЦЕНА] ₽ за встречу</div>
+      <a class="lnk" href="#process" style="margin-top:6px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:var(--rust);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+        Подробнее
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </article>
+
+    <article class="format-card card">
+      <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--rust)" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+      <h3>Клуб «Наладка»</h3>
+      <p>Подписка для самостоятельной работы: практики по шагам, разбор в эфире раз в неделю и закрытый чат. Для тех, кто готов делать сам, но не вслепую.</p>
+      <div class="format-price">подписка · [ЦЕНА] ₽ в месяц</div>
+      <a class="lnk" href="#club" style="margin-top:6px;display:inline-flex;align-items:center;gap:10px;padding:10px 0;color:var(--rust);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+        О клубе
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== МЕТОД / ПРОЦЕСС ========== -->
+<section id="method" class="method">
+  <div id="process" class="wrap method-inner">
+    <div class="eyebrow" style="color:var(--rust-dark);">Метод</div>
+    <h2 class="disp">Четыре шага.<br>Без тумана<span style="color:var(--rust)">.</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Диагностика</h3>
+        <p>Ты рассказываешь, что не так. Я задаю вопросы и даю несколько упражнений, чтобы найти причину, а не только симптом.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Цель и план</h3>
+        <p>Договариваемся, каким будет результат и по каким признакам поймём, что он достигнут. Я называю честное число встреч.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Проработка</h3>
+        <p>Короткие проверенные техники. Я веду процесс и страхую, а внутреннюю работу делаешь ты: за тебя её не сделает никто.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Проверка</h3>
+        <p>То, что пугало, мы делаем прямо сейчас. Если сдвига нет, я скажу об этом сразу и не стану растягивать работу ради часов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ЗАПРОСЫ / ПУТЬ / ЦИТАТА ========== -->
+<section id="path" class="path-section">
+  <div class="wrap path-inner">
+
+    <div class="req-col">
+      <div class="eyebrow" style="color:var(--rust);">С чем работаю</div>
+      <div style="margin-top:26px;">
+        <div class="req-item">
+          <div class="req-row"><span>Страхи и фобии</span><span>1–3 встречи</span></div>
+          <div class="req-bar"><span style="width:45%;"></span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-row"><span>Тревога и навязчивые мысли</span><span>2–4 встречи</span></div>
+          <div class="req-bar"><span style="width:65%;"></span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-row"><span>Расставания и разводы</span><span>2–4 встречи</span></div>
+          <div class="req-bar"><span style="width:65%;"></span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-row"><span>Самооценка и перфекционизм</span><span>2–3 встречи</span></div>
+          <div class="req-bar"><span style="width:55%;"></span></div>
+        </div>
+        <div class="req-item">
+          <div class="req-row"><span>Тяжёлые воспоминания</span><span>3–4 встречи</span></div>
+          <div class="req-bar"><span style="width:80%;"></span></div>
+        </div>
+      </div>
+      <p class="req-note">Это ориентир, а не обещание. Точнее назову на диагностике.</p>
+    </div>
+
+    <div class="path-col">
+      <div class="eyebrow" style="color:var(--rust);">Путь</div>
+      <div class="path-list">
+        <div class="path-row">
+          <div class="path-year">2009 — 2018</div>
+          <div><div class="path-role">Инженер-наладчик</div><div class="path-org">Промышленная автоматика, [компания]</div></div>
+        </div>
+        <div class="path-row">
+          <div class="path-year">2018 — 2020</div>
+          <div><div class="path-role">Переподготовка</div><div class="path-org">Психология, [вуз / программа]</div></div>
+        </div>
+        <div class="path-row">
+          <div class="path-year">2020 — 2022</div>
+          <div><div class="path-role">Краткосрочные методы</div><div class="path-org">Обучение и супервизия, [школа]</div></div>
+        </div>
+        <div class="path-row">
+          <div class="path-year">2022 — сейчас</div>
+          <div><div class="path-role">Частная практика</div><div class="path-org">Онлайн, [город]</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-col">
+      <div class="quote-box">
+        <div class="quote-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>
+        </div>
+        <p>Я не чиню людей. Я показываю, где перетёрлась проводка, и даю инструмент, чтобы заменить её самому.</p>
+        <div class="quote-sign">Матвей</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== КЛУБ ========== -->
+<section id="club" class="club">
+  <div class="wrap club-inner">
+    <div class="club-head">
+      <div>
+        <div class="eyebrow" style="color:var(--rust-light);">Клуб для самостоятельной работы</div>
+        <h2 class="disp">«Наладка»</h2>
+      </div>
+      <a class="lnk" href="#contact" style="display:inline-flex;align-items:center;gap:10px;padding:12px 0;color:var(--rust-light);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">
+        Войти в клуб
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+    <p class="club-lead">Те же методы, что я применяю на личных встречах, в формате шаг за шагом. Проходишь в своём темпе, а я на связи: отвечаю на вопросы и разбираю сложные места в эфире.</p>
+
+    <div class="club-cards">
+      <article class="club-card card-dark">
+        <div class="club-card-top"><div class="ghost">01</div></div>
+        <div class="club-card-body">
+          <div class="eyebrow" style="color:var(--rust-light);font-size:11px;">Этап 1</div>
+          <h3>Обезболить</h3>
+          <p>Убрать то, что болит сейчас: страхи, обиды, тяжёлые воспоминания. Каждая практика имеет чёткий критерий «стало / не стало».</p>
+        </div>
+        <div class="club-card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
+      </article>
+
+      <article class="club-card card-dark">
+        <div class="club-card-top"><div class="ghost">02</div></div>
+        <div class="club-card-body">
+          <div class="eyebrow" style="color:var(--rust-light);font-size:11px;">Этап 2</div>
+          <h3>Найти причину</h3>
+          <p>Разобраться, откуда берутся одни и те же сценарии в отношениях, деньгах и работе, и перенастроить их, а не терпеть.</p>
+        </div>
+        <div class="club-card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
+      </article>
+
+      <article class="club-card card-dark">
+        <div class="club-card-top"><div class="ghost">03</div></div>
+        <div class="club-card-body">
+          <div class="eyebrow" style="color:var(--rust-light);font-size:11px;">Этап 3</div>
+          <h3>Пересобрать</h3>
+          <p>Когда лишнее ушло, освободившиеся силы нужно куда-то направить: цели, решения, устойчивость к стрессу.</p>
+        </div>
+        <div class="club-card-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></div>
+      </article>
+    </div>
+
+    <div class="club-footer">
+      <p>Внутри также: разбор вопросов в эфире раз в неделю, закрытый чат, архив практик и личная помощь, если застрял на чём-то тяжёлом. Подписка [ЦЕНА] ₽ в месяц, уйти можно в любой момент.</p>
+      <a class="btn btn-line" href="#contact">
+        Вступить в клуб
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ЧЕСТНО ========== -->
+<section id="honest" class="honest">
+  <div class="wrap honest-inner">
+    <div class="eyebrow" style="color:var(--rust-dark);">Заранее и честно</div>
+    <h2 class="disp">Без иллюзий<span style="color:var(--rust)">.</span></h2>
+    <div class="honest-cols">
+
+      <div class="honest-box">
+        <h3>Чего ждать от работы</h3>
+        <ul class="honest-list">
+          <li><span class="honest-dot"></span><p><strong>Придётся работать.</strong> Я задаю направление и держу процесс, но внутреннюю часть за тебя не сделает никто.</p></li>
+          <li><span class="honest-dot"></span><p><strong>Бывает неприятно.</strong> Чтобы убрать старую боль, её сначала нужно увидеть.</p></li>
+          <li><span class="honest-dot"></span><p><strong>Не всегда с первого раза.</strong> Психике нужно время, и иногда одной встречи мало. Это нормально.</p></li>
+          <li><span class="honest-dot"></span><p><strong>Иногда штормит.</strong> Пока накопленное выходит наружу, пара дней может быть тяжелее обычного.</p></li>
+        </ul>
+      </div>
+
+      <div class="no-box">
+        <h3>С чем я не работаю</h3>
+        <ul class="no-list">
+          <li><span class="no-dot"></span><p>Дети и подростки до 18 лет</p></li>
+          <li><span class="no-dot"></span><p>Зависимости (алкоголь, наркотики)</p></li>
+          <li><span class="no-dot"></span><p>Острые психиатрические состояния</p></li>
+          <li><span class="no-dot"></span><p>Суицидальные мысли и попытки: здесь нужен другой формат помощи</p></li>
+        </ul>
+        <p class="honest-warning">Если тебе прямо сейчас очень плохо, не жди записи: обратись в экстренные службы или на кризисную линию в своём регионе.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== ОТЗЫВЫ ========== -->
+<section id="reviews" class="reviews">
+  <div class="wrap reviews-inner">
+    <div style="flex:0 0 auto;">
+      <h2 class="disp">Что говорят<br>клиенты</h2>
+      <div class="reviews-bar"></div>
+    </div>
+
+    <figure class="review">
+      <div class="avatar a" aria-hidden="true">ИМ</div>
+      <div>
+        <blockquote>«Не могла отказать начальнику, хотя вечно горела на работе. Отработали это прямо на встрече, а вечером я впервые сказала «нет» вслух. Ничего страшного не случилось».</blockquote>
+        <figcaption>— Ирина, менеджер по продукту</figcaption>
+        <div class="tag">Пример текста — заменить реальным отзывом</div>
+      </div>
+    </figure>
+
+    <figure class="review">
+      <div class="avatar b" aria-hidden="true">ДС</div>
+      <div>
+        <blockquote>«Полгода после аварии не мог сесть за руль. Три встречи, и в воскресенье я сам отвёз семью на дачу. Проверка была в конце последней встречи, и я не отвертелся».</blockquote>
+        <figcaption>— Дмитрий, руководитель проектов</figcaption>
+        <div class="tag">Пример текста — заменить реальным отзывом</div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section id="contact" class="cta">
+  <div class="cta-ghost disp" aria-hidden="true">МЛ</div>
+  <div class="wrap cta-inner">
+    <h2 class="disp">Начнём с часа знакомства.</h2>
+    <div class="cta-right">
+      <p>Напиши в Telegram, с чем пришёл, коротко. Отвечу в течение рабочего дня и предложу время. В работу без диагностики я не беру: это страховка для нас обоих.</p>
+      <div class="cta-actions">
+        <a class="btn btn-ink" href="https://t.me/">
+          Написать в Telegram
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+        <span style="font-size:14px;">или на почту [EMAIL]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div>
+        <span class="brand-mark"><span style="color:var(--rust-light)">М</span><span>Л</span></span>
+        <span class="brand-name">Матвей Ларин</span>
+      </div>
+      <p>Краткосрочная психологическая помощь онлайн. Понятные методы, честные сроки, проверка результата.</p>
+    </div>
+
+    <div class="footer-nav">
+      <div class="footer-nav-title">Навигация</div>
+      <div class="footer-grid">
+        <a class="lnk" href="#method">Метод</a>
+        <a class="lnk" href="#club">Клуб</a>
+        <a class="lnk" href="#about">Обо мне</a>
+        <a class="lnk" href="#reviews">Отзывы</a>
+        <a class="lnk" href="#formats">Форматы</a>
+        <a class="lnk" href="#contact">Контакты</a>
+      </div>
+    </div>
+
+    <div class="footer-social">
+      <div class="footer-nav-title">На связи</div>
+      <div class="social-row">
+        <a class="social-btn btn-line" href="https://t.me/" aria-label="Telegram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 3.5L2.5 11l6.5 2.5 2 6.5 3-4 5 3.5z"/></svg>
+        </a>
+        <a class="social-btn btn-line" href="#contact" aria-label="Почта">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+        </a>
+        <a class="social-btn btn-line" href="https://t.me/" aria-label="Канал «Журнал наладчика»">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>
+        </a>
+      </div>
+      <p>Канал «Журнал наладчика»: короткие заметки о том, как устроена голова.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-inner">
+      <span>© 2026 Матвей Ларин. Все права защищены. [РЕКВИЗИТЫ]</span>
+      <span>Психологическая помощь не заменяет медицинскую консультацию.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var burgerBtn = document.getElementById('burgerBtn');
+    var mobilePanel = document.getElementById('mobilePanel');
+    var burgerIcon = document.getElementById('burgerIcon');
+
+    function closeMenu() {
+      mobilePanel.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      burgerIcon.setAttribute('d', 'M4 7h16M4 12h16M4 17h16');
+    }
+
+    function toggleMenu() {
+      var isOpen = mobilePanel.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', String(isOpen));
+      burgerIcon.setAttribute('d', isOpen ? 'M5 5l14 14M19 5L5 19' : 'M4 7h16M4 12h16M4 17h16');
+    }
+
+    burgerBtn.addEventListener('click', toggleMenu);
+
+    mobilePanel.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeMenu();
+    });
+  })();
+</script>
+
+</body>
+</html>

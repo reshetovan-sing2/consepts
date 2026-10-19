@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ника Вольская — психолог. Тревога, выгорание, отношения</title>
+<meta name="description" content="Психолог в когнитивно-поведенческом подходе. Помогаю справиться с тревогой, выгоранием и сложностями в отношениях. Онлайн и очно в Москве. Первая встреча-знакомство бесплатно.">
+<meta name="theme-color" content="#4E4BEA">
+<meta property="og:title" content="Ника Вольская — психолог">
+<meta property="og:description" content="Когда внутри шторм, рядом нужен кто-то спокойный. Онлайн и очно в Москве.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Токены
+   ========================================================= */
+@property --sky1 { syntax:'<color>'; inherits:true; initial-value:#BFC8FF; }
+@property --sky2 { syntax:'<color>'; inherits:true; initial-value:#F4F0FF; }
+@property --sea  { syntax:'<color>'; inherits:true; initial-value:#6F6CF2; }
+@property --sea2 { syntax:'<color>'; inherits:true; initial-value:#A5A3F8; }
+@property --cloud{ syntax:'<color>'; inherits:true; initial-value:#FFFFFF; }
+@property --sunC { syntax:'<color>'; inherits:true; initial-value:#F3E27A; }
+@property --amp  { syntax:'<number>'; inherits:true; initial-value:.7; }
+@property --sunO { syntax:'<number>'; inherits:true; initial-value:1; }
+@property --sunS { syntax:'<number>'; inherits:true; initial-value:1; }
+@property --rainO{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --fogO { syntax:'<number>'; inherits:true; initial-value:0; }
+@property --boatO{ syntax:'<number>'; inherits:true; initial-value:1; }
+@property --c3O  { syntax:'<number>'; inherits:true; initial-value:0; }
+
+:root{
+  --mist:#ECEBF5;      /* фон страницы */
+  --paper:#FBFAFE;     /* листы */
+  --ink:#1C1936;       /* текст */
+  --ink-soft:#4B4768;
+  --cobalt:#4E4BEA;
+  --tang:#FF6A3D;
+  --blush:#F7C3D6;
+  --butter:#F3E27A;
+  --lilac:#DCDAFF;
+  --line:rgba(28,25,54,.16);
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --text:"Onest","Segoe UI",system-ui,-apple-system,sans-serif;
+  --r-sheet:32px;
+  interpolate-size:allow-keywords;
+  color-scheme:light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.55 var(--text);-webkit-font-smoothing:antialiased}
+body::after{ /* лёгкое зерно, как на референсах */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,.book .head :focus-visible,.breathe :focus-visible{outline-color:var(--butter)}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+main{overflow-x:clip}
+.wrap{width:min(100% - 20px,1180px);margin-inline:auto}
+
+/* листы-секции */
+.sheet{--pad:20px;position:relative;border-radius:var(--r-sheet);padding:36px var(--pad);margin-block:10px;overflow:clip}
+@media (min-width:760px){.sheet{--pad:48px;padding-block:60px}}
+@media (min-width:1100px){.sheet{--pad:64px;padding-block:76px}}
+
+h2{font:700 clamp(1.65rem,6.4vw,2.85rem)/1.06 var(--display);letter-spacing:-.03em;text-wrap:balance}
+h3{font:600 1.08rem/1.25 var(--display);letter-spacing:-.01em}
+.head{display:grid;gap:12px;max-width:44rem}
+.sub{color:var(--ink-soft);font-size:1.03rem;max-width:40em}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid transparent;font:600 1rem/1.1 var(--text);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s,transform .15s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn--tang{background:var(--tang);color:var(--ink)}
+.btn--tang:hover{background:#FF8358}
+.btn--ink{background:var(--ink);color:#fff}
+.btn--ink:hover{background:#2E2A55}
+.btn--glass{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn--glass:hover{background:rgba(255,255,255,.22)}
+.btn--line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:#fff}
+.btn--sm{min-height:44px;padding:0 18px;font-size:.93rem}
+.btn--wide{width:100%}
+.linkbtn{background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:500}
+.pill{display:inline-block;align-self:flex-start;padding:5px 12px;border-radius:999px;font:600 .8rem/1.2 var(--text)}
+.pill--blush{background:var(--blush);color:var(--ink)}
+.pill--tang{background:var(--tang);color:var(--ink)}
+
+/* =========================================================
+   Шапка
+   ========================================================= */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 4px}
+.logo{position:relative;display:inline-block;font:800 1.05rem/.9 var(--display);letter-spacing:-.045em;color:var(--ink);text-decoration:none}
+.logo__tag{position:absolute;left:62%;top:78%;background:var(--tang);color:var(--ink);font:600 .62rem/1 var(--text);letter-spacing:0;padding:4px 8px;border-radius:999px;rotate:-7deg;white-space:nowrap}
+
+/* =========================================================
+   Первый экран
+   ========================================================= */
+.hero{background:var(--cobalt);color:#fff;display:grid;gap:26px;padding-top:30px}
+.hero::before{ /* лучи, как на первом референсе */
+  content:"";position:absolute;inset:-20%;pointer-events:none;
+  background:repeating-conic-gradient(from 8deg at 78% 18%,rgba(255,255,255,.075) 0 7deg,transparent 7deg 24deg);
+}
+.hero>*{position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font:500 .82rem/1.2 var(--text)}
+.hero h1{font:700 clamp(2rem,8.6vw,4.1rem)/1.02 var(--display);letter-spacing:-.04em;margin:18px 0 16px;text-wrap:balance;animation:rise .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.lead{color:rgba(255,255,255,.88);max-width:34em;font-size:1.04rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero__note{margin-top:14px;font-size:.92rem;color:rgba(255,255,255,.85)}
+.hero__note span{color:var(--butter)}
+
+.hero__art{width:100%;max-width:400px;margin-inline:auto;aspect-ratio:1/1.02}
+.hero__blob{position:absolute;inset:8% 6% 0;background:var(--blush);border-radius:46% 54% 42% 58% / 52% 44% 56% 48%;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;animation:pop .9s cubic-bezier(.2,.9,.25,1.15) both}
+.hero__blob svg{width:92%}
+.figure{animation:idle 6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.sticker{position:absolute;padding:9px 15px;border-radius:999px;font:600 .88rem/1.15 var(--text);color:var(--ink);box-shadow:0 8px 20px -10px rgba(28,25,54,.5);animation:pop .6s cubic-bezier(.2,.9,.25,1.4) both;white-space:nowrap}
+.sticker--1{top:3%;left:0;background:var(--butter);rotate:-8deg;animation-delay:.45s}
+.sticker--2{top:42%;right:-2%;background:var(--paper);rotate:6deg;animation-delay:.6s}
+.sticker--3{bottom:7%;left:2%;background:var(--tang);rotate:-4deg;animation-delay:.75s}
+
+@media (min-width:760px){
+  .hero{grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}
+}
+@keyframes pop{from{opacity:0;scale:.6}}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+@keyframes idle{50%{transform:translateY(-3px) scaleY(1.012)}}
+
+/* лента */
+.ticker{background:var(--tang);rotate:-1.6deg;margin:18px -12px;padding:12px 0;overflow:hidden}
+.ticker__track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+.ticker__track span{font:600 clamp(1rem,3.6vw,1.35rem)/1 var(--display);letter-spacing:-.02em;padding-inline:16px;white-space:nowrap}
+.ticker__track i{font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   Внутренняя погода
+   ========================================================= */
+.weather{
+  background:var(--paper);
+  --wave:9s;--rock:3deg;--rockT:3s;
+  transition:--sky1 1.2s,--sky2 1.2s,--sea 1.2s,--sea2 1.2s,--cloud 1.2s,--sunC 1s,--amp 1.4s,--sunO .8s,--sunS 1s,--rainO .6s,--fogO 1s,--boatO .8s,--c3O .8s;
+}
+.weather__grid{display:grid;gap:14px;margin-top:24px}
+.stage{position:relative;height:clamp(230px,60vw,360px);border-radius:26px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--sky1),var(--sky2) 72%)}
+.stage::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.stage__label{position:absolute;left:12px;top:12px;z-index:6;background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:999px;font:600 .82rem/1.2 var(--text)}
+.stage__sun{position:absolute;top:13%;right:13%;width:clamp(54px,15vw,92px);aspect-ratio:1;border-radius:50%;background:var(--sunC);opacity:var(--sunO);transform:scale(var(--sunS));
+  box-shadow:0 0 0 12px color-mix(in srgb,var(--sunC) 35%,transparent),0 0 0 26px color-mix(in srgb,var(--sunC) 16%,transparent)}
+.cloud{position:absolute;width:var(--w,110px);height:calc(var(--w,110px) * .34);background:var(--cloud);border-radius:999px;animation:drift var(--dt,26s) ease-in-out infinite alternate;z-index:1}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:48%;aspect-ratio:1;left:14%;bottom:40%}
+.cloud::after{width:34%;aspect-ratio:1;left:52%;bottom:48%}
+.c1{--w:clamp(90px,26vw,140px);top:30%;left:5%}
+.c2{--w:clamp(60px,18vw,96px);top:17%;left:44%;--dt:34s;animation-direction:alternate-reverse}
+.c3{--w:clamp(110px,32vw,170px);top:28%;left:52%;--dt:30s;opacity:var(--c3O)}
+@keyframes drift{to{translate:42px 0}}
+.bolt{position:absolute;left:34%;top:20%;width:clamp(30px,9vw,48px);color:var(--butter);opacity:0;z-index:2}
+.rain{position:absolute;inset:0;opacity:var(--rainO);pointer-events:none;z-index:2}
+.rain i{position:absolute;top:-12%;left:var(--x);width:2px;height:16px;border-radius:2px;background:rgba(255,255,255,.8);animation:fall var(--rs,.9s) linear infinite;animation-delay:var(--d)}
+@keyframes fall{to{transform:translate(-16px,480px)}}
+.fog{position:absolute;inset:0;opacity:var(--fogO);pointer-events:none;z-index:4}
+.fog i{position:absolute;left:-30%;width:160%;height:20%;top:var(--y);background:rgba(255,255,255,.75);filter:blur(14px);border-radius:50%;animation:fogmove var(--ft,16s) ease-in-out infinite alternate}
+@keyframes fogmove{to{translate:16% 0}}
+.crest{position:absolute;left:0;right:0;bottom:calc(34% - 1px);transform-origin:bottom;transform:scaleY(var(--amp));overflow:hidden}
+.crest svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wave var(--wave) linear infinite}
+.crest--back{height:22%;z-index:1}
+.crest--back svg{fill:var(--sea2);animation-duration:calc(var(--wave) * 1.7);animation-direction:reverse}
+.crest--front{height:12%;z-index:3}
+.crest--front svg{fill:var(--sea)}
+.sea{position:absolute;left:0;right:0;bottom:0;height:34%;background:var(--sea);z-index:3}
+@keyframes wave{to{transform:translateX(-50%)}}
+.boat{position:absolute;left:40%;width:clamp(46px,13vw,66px);bottom:calc(34% + 7% * var(--amp) - 8px);opacity:var(--boatO);z-index:2;transform-origin:50% 90%;animation:rock var(--rockT) ease-in-out infinite alternate}
+@keyframes rock{from{rotate:calc(var(--rock) * -1);translate:0 3px}to{rotate:var(--rock);translate:0 -3px}}
+
+.weather[data-w="clear"]{--sky1:#A7D3FF;--sky2:#FFF4D6;--sea:#4E4BEA;--sea2:#8EA6FF;--amp:.6;--wave:10s;--rock:2.5deg;--rockT:3.2s}
+.weather[data-w="fog"]{--sky1:#C4C3D2;--sky2:#ECECF1;--sea:#9896B0;--sea2:#BDBCCD;--cloud:#E4E3EC;--amp:.4;--wave:15s;--rock:2deg;--rockT:4.2s;--sunO:.35;--fogO:1;--boatO:.55;--c3O:1}
+.weather[data-w="fog"] .stage__sun{filter:blur(6px)}
+.weather[data-w="storm"]{--sky1:#221F47;--sky2:#57538C;--sea:#1E1B44;--sea2:#3D3978;--cloud:#6A6790;--amp:1.9;--wave:2.4s;--rock:16deg;--rockT:.9s;--sunO:0;--rainO:1;--c3O:1}
+.weather[data-w="storm"] .rain i{--rs:.55s}
+.weather[data-w="storm"] .bolt{animation:flash 5s infinite}
+.weather[data-w="storm"] .stage::after{animation:skyflash 5s infinite}
+.weather[data-w="rain"]{--sky1:#7C8AB6;--sky2:#C8CEE2;--sea:#4A588C;--sea2:#7280AC;--cloud:#A8AFC7;--amp:1;--wave:6s;--rock:5deg;--rockT:2.2s;--sunO:0;--rainO:1;--c3O:1}
+.weather[data-w="calm"]{--sky1:#C6C4BF;--sky2:#DDDBD5;--sea:#A7A59F;--sea2:#BDBBB5;--cloud:#D6D4CE;--amp:.05;--wave:60s;--rock:.4deg;--rockT:7s;--sunO:.18}
+.weather[data-w="calm"] .cloud{animation-play-state:paused}
+.weather[data-w="heat"]{--sky1:#FF8F57;--sky2:#FFD7A3;--sea:#E2683A;--sea2:#F29A69;--cloud:#FFE2C4;--amp:.35;--wave:12s;--rock:2deg;--rockT:3.6s;--sunS:1.45;--sunC:#FFE36E}
+.weather[data-w="heat"] .stage__sun{animation:sunpulse 3s ease-in-out infinite}
+@keyframes flash{0%,86%,100%{opacity:0}87%,90%{opacity:1}88.5%{opacity:.2}}
+@keyframes skyflash{0%,86%,100%{opacity:0}87%{opacity:.35}88.5%{opacity:0}89.5%{opacity:.2}}
+@keyframes sunpulse{50%{scale:1.08}}
+
+.wopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wopt{cursor:pointer}
+.wopt__box{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px 11px;border-radius:18px;border:2px solid var(--line);background:var(--mist);text-align:center;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.wopt__box svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wopt__box b{font:600 .9rem/1.1 var(--display);letter-spacing:-.01em}
+.wopt__box small{font-size:.78rem;color:var(--ink-soft);line-height:1.2}
+.wopt:hover .wopt__box{border-color:var(--ink)}
+.wopt input:checked + .wopt__box{background:var(--ink);border-color:var(--ink);color:#fff}
+.wopt input:checked + .wopt__box small{color:rgba(255,255,255,.75)}
+.wopt input:focus-visible + .wopt__box{outline:3px solid var(--cobalt);outline-offset:2px}
+.wopt:active .wopt__box{transform:scale(.96)}
+
+.wcard{margin-top:6px;border-radius:24px;background:var(--mist);padding:20px}
+.wcard.is-in{animation:cardin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardin{from{opacity:0;translate:0 12px}}
+.wcard__empty{color:var(--ink-soft)}
+.wcard__title{font:700 1.3rem/1.15 var(--display);letter-spacing:-.02em;margin-bottom:8px}
+.wcard__block{background:var(--paper);border-radius:18px;padding:14px 16px;margin-top:10px}
+.wcard__block h4{font:600 .95rem/1.3 var(--text);margin-bottom:4px}
+.wcard__act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wcard__note{margin-top:12px;font-size:.84rem;color:var(--ink-soft)}
+.wadd[aria-pressed="true"]{background:var(--tang);color:var(--ink)}
+
+@media (min-width:860px){
+  .weather__grid{grid-template-columns:1.1fr 1fr;gap:24px;align-items:start}
+  .stage{position:sticky;top:20px;height:440px}
+}
+
+/* =========================================================
+   Дыхание
+   ========================================================= */
+.breathe{background:var(--ink);color:#fff;display:grid;gap:10px}
+.breathe .sub{color:rgba(255,255,255,.78)}
+.orb{position:relative;width:min(74vw,300px);aspect-ratio:1;margin:26px auto 16px;display:grid;place-items:center}
+.orb__ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,255,255,.25);transition:border-color .6s}
+.orb[data-phase="hold"] .orb__ring{border-color:var(--butter)}
+.orb__core{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE6EE,var(--blush) 48%,#E896B6);box-shadow:0 0 70px rgba(247,195,214,.35);transform:scale(var(--s,.55));transition:transform var(--dur,1s) cubic-bezier(.45,0,.55,1)}
+.orb__txt{position:relative;display:grid;place-items:center;text-align:center;color:var(--ink);gap:2px}
+.orb__label{font:700 1.2rem/1.1 var(--display)}
+.orb__count{font:600 1rem/1 var(--text);min-height:1em}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);transition:background-color .4s,scale .4s}
+.dots i.on{background:var(--tang);scale:1.2}
+.bcontrols{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:.93rem}
+.toggle input{appearance:none;width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;cursor:pointer;transition:background-color .2s;margin:0}
+.toggle input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:translate .2s}
+.toggle input:checked{background:var(--tang)}
+.toggle input:checked::after{translate:18px 0}
+.after{margin-top:22px;background:rgba(255,255,255,.07);border-radius:22px;padding:18px;text-align:center}
+.after__q{font:600 1.05rem var(--display)}
+.after__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.after__btns button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-weight:600}
+.after__btns button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.after__msg{margin-top:12px;color:rgba(255,255,255,.88)}
+.after__msg a{color:var(--butter)}
+@media (min-width:760px){.breathe{grid-template-columns:1fr 1fr;align-items:center;gap:48px}}
+
+/* =========================================================
+   Узнаёте себя
+   ========================================================= */
+.recog{background:var(--blush)}
+.recog .sub{color:#4a3a52}
+.stmts{display:grid;gap:10px;margin-top:24px}
+.stmt{width:100%;text-align:left;font:500 1rem/1.35 var(--text);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:16px 16px 16px 54px;position:relative;cursor:pointer;rotate:var(--r,0deg);transition:background-color .2s,color .2s,translate .2s}
+.stmts li:nth-child(odd) .stmt{--r:-.7deg}
+.stmts li:nth-child(even) .stmt{--r:.6deg}
+.stmt::before{content:"";position:absolute;left:16px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;border:2px solid var(--ink);background:var(--paper) center/15px no-repeat;transition:background-color .2s,border-color .2s}
+.stmt:hover{translate:0 -2px}
+.stmt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.stmt[aria-pressed="true"]::before{background-color:var(--tang);border-color:var(--tang);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%231C1936' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.stmt[aria-pressed="true"]{animation:tick .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tick{50%{scale:1.03}}
+.rresult{margin-top:18px;background:var(--ink);color:#fff;border-radius:24px;padding:18px 20px;display:flex;gap:16px;align-items:center}
+.rresult__n{font:700 2.6rem/1 var(--display);color:var(--tang);min-width:1.2em;text-align:center}
+@media (min-width:760px){.stmts{grid-template-columns:1fr 1fr}}
+
+/* =========================================================
+   Обо мне
+   ========================================================= */
+.about{background:var(--paper)}
+.about__grid{display:grid;gap:30px}
+.about__story{display:grid;gap:12px;margin-top:16px;max-width:36em;color:var(--ink-soft);font-size:1.03rem}
+.deckwrap{display:grid;justify-items:center;gap:12px}
+.deck{position:relative;width:100%;max-width:340px;height:230px;cursor:pointer;margin-bottom:28px}
+.dcard{position:absolute;inset:0;border-radius:24px;padding:20px 22px;background:var(--c);color:var(--ink);display:flex;flex-direction:column;gap:6px;
+  transform:translateY(calc(var(--i,0) * 14px)) rotate(calc(var(--rot,0) * 1deg)) scale(calc(1 - var(--i,0) * .05));
+  z-index:calc(10 - var(--i,0));transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s;box-shadow:0 12px 26px -18px rgba(28,25,54,.6)}
+.dcard.is-fly{transform:translateX(115%) rotate(16deg);opacity:0}
+.dcard__year{font:800 2.4rem/1 var(--display);letter-spacing:-.04em}
+.dcard strong{font:600 1.08rem/1.25 var(--display);margin-top:auto}
+.dcard span:last-child{font-size:.93rem;opacity:.85}
+.dcard--dark{color:#fff}
+.deck__ctrl{display:flex;align-items:center;gap:14px}
+.deck__ctrl span{font-weight:600;color:var(--ink-soft)}
+.deck__note{font-size:.88rem;color:var(--ink-soft);text-align:center}
+.princ{display:grid;gap:10px;margin-top:34px}
+.princ li{background:var(--mist);border-radius:22px;padding:18px}
+.princ h3{font-size:.98rem;margin-bottom:6px}
+.princ p{font-size:.94rem;color:var(--ink-soft)}
+.notfor{margin-top:14px;border:2px dashed var(--ink-soft);border-radius:24px;padding:20px}
+.notfor>p{color:var(--ink-soft);margin:6px 0 12px}
+.notfor li{position:relative;padding-left:22px;margin-top:8px}
+.notfor li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--tang)}
+@media (min-width:560px){.princ{grid-template-columns:1fr 1fr}}
+@media (min-width:860px){.about__grid{grid-template-columns:1.2fr 1fr;align-items:center}.princ{grid-template-columns:repeat(4,1fr)}}
+
+/* =========================================================
+   Сомнения
+   ========================================================= */
+.myths{background:var(--butter)}
+.myths .sub{color:#4d4631}
+.flips{display:grid;gap:12px;margin-top:24px}
+.flip{display:block;width:100%;height:100%;padding:0;border:0;background:none;perspective:1200px;cursor:pointer;text-align:left}
+.flip__in{position:relative;display:grid;min-height:210px;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.flip__face{grid-area:1/1;border-radius:24px;padding:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;gap:12px}
+.flip__front{background:var(--paper)}
+.flip__back{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.flip[aria-pressed="true"] .flip__in{transform:rotateY(180deg)}
+.flip__q{font:600 1.08rem/1.3 var(--display);letter-spacing:-.01em}
+.flip__hint{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600;color:var(--ink-soft)}
+.flip__hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.flip:hover .flip__front{box-shadow:inset 0 0 0 2px var(--ink)}
+@media (min-width:640px){.flips{grid-template-columns:1fr 1fr}}
+@media (min-width:1100px){.flips{grid-template-columns:repeat(4,1fr)}}
+
+/* =========================================================
+   Как проходит работа
+   ========================================================= */
+.process{background:var(--paper);display:grid;gap:10px}
+.steps{position:relative;margin-top:24px;view-timeline-name:--steps}
+.steps::before,.steps::after{content:"";position:absolute;left:21px;top:22px;bottom:40px;width:3px;border-radius:3px;background:var(--line)}
+.steps::after{background:var(--tang);transform-origin:top}
+@supports (animation-timeline:view()){
+  .steps::after{animation:fillline linear both;animation-timeline:--steps;animation-range:cover 10% cover 60%}
+}
+@keyframes fillline{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.step{position:relative;padding:0 0 26px 64px}
+.step__n{position:absolute;left:0;top:0;width:45px;height:45px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 1rem var(--display);z-index:1}
+.step--free .step__n{background:var(--tang);color:var(--ink)}
+.step h3{margin:10px 0 6px}
+.step p{color:var(--ink-soft)}
+.step .pill{margin-left:6px;vertical-align:2px;font-size:.72rem}
+@media (min-width:860px){
+  .process{grid-template-columns:.9fr 1.1fr;gap:48px}
+  .process .head{position:sticky;top:30px;align-self:start}
+  .steps{margin-top:0}
+}
+
+/* =========================================================
+   Стоимость
+   ========================================================= */
+.price{background:var(--tang)}
+.price .sub{color:#3a2018}
+.price__grid{display:grid;gap:22px}
+.rules{display:grid;gap:10px;margin-top:22px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.rules svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.calc{background:var(--paper);border-radius:28px;padding:20px;display:grid;gap:16px}
+.seg{border:0;padding:0;margin:0;min-width:0}
+.seg legend{font:600 .92rem var(--text);margin-bottom:8px;padding:0}
+.seg__row{display:flex;background:var(--mist);border-radius:22px;padding:4px;gap:4px}
+.seg__row label{flex:1;display:grid;place-items:center;text-align:center;min-height:46px;padding:8px 6px;border-radius:18px;font:600 .9rem/1.15 var(--text);cursor:pointer;transition:background-color .2s,color .2s}
+.seg__row label small{display:block;font-weight:500;font-size:.75rem;opacity:.75}
+.seg__row input:checked + label{background:var(--ink);color:#fff}
+.seg__row input:focus-visible + label{outline:3px solid var(--cobalt);outline-offset:2px}
+.sum{background:var(--ink);color:#fff;border-radius:22px;padding:18px 20px;display:grid;gap:6px;justify-items:start}
+.sum__per{font:700 clamp(2rem,9vw,3rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sum__meta,.sum__total{color:rgba(255,255,255,.8);font-size:.95rem}
+.sum__save{background:var(--butter);color:var(--ink);padding:4px 10px;border-radius:999px;font-weight:600;font-size:.85rem}
+@media (min-width:860px){.price__grid{grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}}
+
+/* =========================================================
+   Отзывы
+   ========================================================= */
+.voices{background:var(--lilac)}
+.vlist{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px calc(var(--pad) * -1) 0;padding:4px var(--pad) 16px;scrollbar-width:none}
+.vlist::-webkit-scrollbar{display:none}
+.vlist li{flex:0 0 min(84%,340px);scroll-snap-align:center}
+.bubble{margin:0;height:100%;background:var(--paper);border-radius:24px 24px 24px 6px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.bubble cite{margin-top:auto;font-style:normal;font-weight:600;font-size:.9rem;color:var(--ink-soft)}
+.voices__note{font-size:.86rem;color:var(--ink-soft);margin-top:8px}
+@media (min-width:1100px){.vlist{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin-inline:0;padding-inline:0}}
+
+/* =========================================================
+   Вопросы
+   ========================================================= */
+.faq{background:var(--paper)}
+.qas{margin-top:22px;max-width:52rem}
+.qa{border-top:2px solid var(--ink)}
+.qa:last-child{border-bottom:2px solid var(--ink)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:600 1rem/1.3 var(--display);letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:0 0 36px;height:36px;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' stroke='%231C1936' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;transition:rotate .3s,background-color .3s}
+.qa[open] summary::after{rotate:45deg;background-color:var(--tang)}
+.qa__a{padding:0 0 20px;color:var(--ink-soft);max-width:60ch}
+@supports selector(::details-content){
+  .qa::details-content{block-size:0;overflow:hidden;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+  .qa[open]::details-content{block-size:auto}
+}
+
+/* =========================================================
+   Заявка
+   ========================================================= */
+.book{background:var(--cobalt);color:#fff}
+.book .sub{color:rgba(255,255,255,.85)}
+.book__grid{display:grid;gap:24px}
+.assure{display:grid;gap:8px;margin-top:6px}
+.assure li{display:flex;gap:10px;align-items:center;font-weight:500}
+.assure li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--butter)}
+.formcard{background:var(--paper);color:var(--ink);border-radius:28px;padding:22px 18px}
+.field{margin:0 0 20px;border:0;padding:0;min-width:0}
+.field>label,.field legend{display:block;font:600 .95rem/1.3 var(--text);margin-bottom:8px;padding:0}
+.opt{font-weight:400;color:var(--ink-soft)}
+.hint{font-size:.86rem;color:var(--ink-soft);margin:-4px 0 10px}
+.in{width:100%;min-height:52px;border:2px solid var(--line);border-radius:16px;padding:12px 16px;font:1rem/1.4 var(--text);color:var(--ink);background:#fff;transition:border-color .2s,box-shadow .2s}
+.in:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(78,75,234,.18)}
+textarea.in{min-height:100px;resize:vertical}
+.in:user-invalid{border-color:#B3321A;background:#FFF1EC}
+.err{display:none;color:#B3321A;font-size:.86rem;margin-top:6px}
+.in:user-invalid ~ .err{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:2px solid var(--line);border-radius:999px;font:500 .93rem/1.2 var(--text);cursor:pointer;user-select:none;transition:background-color .2s,border-color .2s,color .2s}
+.chips label:hover{border-color:var(--ink)}
+.chips input:checked + label{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible + label{outline:3px solid var(--cobalt);outline-offset:2px}
+.picked{margin:-8px 0 20px;background:var(--butter);border-radius:14px;padding:10px 14px;font-size:.92rem;font-weight:500}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin-bottom:20px;cursor:pointer}
+.consent input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--cobalt)}
+.done h3{font-size:1.3rem;margin-bottom:8px}
+.done>p{color:var(--ink-soft)}
+.msg{margin:16px 0;background:var(--mist);border-radius:20px 20px 20px 6px;padding:16px;white-space:pre-wrap;font-size:.93rem;line-height:1.5}
+.done__btns{display:grid;gap:8px}
+.done[data-via="wa"] #waLink{order:-1}
+.done[data-via="wa"] #waLink{background:var(--tang);color:var(--ink)}
+.done[data-via="wa"] #tgLink{background:var(--ink);color:#fff}
+@media (min-width:860px){.book__grid{grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}.formcard{padding:32px}}
+
+/* =========================================================
+   Экстренная помощь и подвал
+   ========================================================= */
+.sos{background:var(--paper);border:2px solid var(--ink)}
+.sos h2{font-size:clamp(1.3rem,5vw,1.9rem)}
+.sos>p{margin-top:10px;color:var(--ink-soft);max-width:40em}
+.sos ul{display:grid;gap:10px;margin-top:18px}
+.sos li{display:grid;gap:2px;background:var(--mist);border-radius:18px;padding:14px 16px}
+.sos li a{font:700 1.2rem/1.2 var(--display);text-decoration:none}
+.sos li span{font-size:.9rem;color:var(--ink-soft)}
+@media (min-width:760px){.sos ul{grid-template-columns:repeat(3,1fr)}}
+
+.foot{background:var(--ink);color:#fff;border-radius:var(--r-sheet) var(--r-sheet) 0 0;margin-top:10px;padding:36px 20px 120px}
+.foot .logo{color:#fff}
+.foot__in{display:grid;gap:14px;max-width:1180px;margin-inline:auto}
+.foot__links{display:flex;gap:16px;font-weight:600}
+.foot__small{font-size:.84rem;color:rgba(255,255,255,.65)}
+
+/* =========================================================
+   Нижняя панель, диалог, уведомления
+   ========================================================= */
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:4px;padding:5px;background:var(--ink);border-radius:999px;box-shadow:0 14px 30px -12px rgba(28,25,54,.6);transform:translate(-50%,170%);transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:calc(100% - 20px)}
+.dock.is-shown{transform:translate(-50%,0)}
+.dock__req{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 10px 0 16px;background:none;border:0;border-radius:999px;color:#fff;font-weight:600;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.dock .btn{min-height:46px;padding:0 20px;white-space:nowrap}
+.badge{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:700 .8rem/1 var(--display)}
+.dock.has-items .badge{background:var(--tang);color:var(--ink)}
+.badge.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{scale:1.5}}
+.flyer{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:var(--tang);color:var(--ink);font:600 .85rem/1 var(--text);padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(28,25,54,.6)}
+.toast{position:fixed;left:50%;top:12px;z-index:70;translate:-50% -180%;background:var(--ink);color:#fff;padding:12px 18px;border-radius:18px;font-size:.92rem;font-weight:500;visibility:hidden;transition:translate .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s;width:max-content;max-width:calc(100% - 24px);text-align:center}
+.toast.is-on{translate:-50% 0;visibility:visible;transition:translate .4s cubic-bezier(.2,.8,.2,1),visibility 0s}
+
+.dlg{border:0;padding:0;margin:auto auto 0;width:100%;max-width:520px;max-height:85vh;border-radius:28px 28px 0 0;background:var(--paper);color:var(--ink)}
+.dlg::backdrop{background:rgba(28,25,54,.5)}
+.dlg[open]{animation:sheetup .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetup{from{translate:0 40px;opacity:0}}
+.dlg__in{padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.dlg__top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dlg__top h3{font-size:1.25rem}
+.x{width:40px;height:40px;border-radius:50%;border:0;background:var(--mist);font-size:1.4rem;line-height:1;cursor:pointer}
+.dlg__lead{color:var(--ink-soft);margin:8px 0 14px;font-size:.95rem}
+.dlg__list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.rm{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 8px 0 14px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:500;cursor:pointer}
+.rm span:last-child{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dlg__empty{margin-bottom:18px;color:var(--ink-soft)}
+@media (min-width:760px){.dlg{margin:auto;border-radius:28px}}
+
+/* уважение к настройкам «уменьшить движение» */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .orb__core{transition-duration:var(--dur,1s)!important} /* дыхательный круг запускается только вручную */
+  .flip__in{transform-style:flat}
+  .flip__back{transform:none;opacity:0}
+  .flip[aria-pressed="true"] .flip__in{transform:none}
+  .flip[aria-pressed="true"] .flip__back{opacity:1}
+  .flip[aria-pressed="true"] .flip__front{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <a class="logo" href="#top" aria-label="Ника Вольская, психолог — наверх">ника<br>вольская<span class="logo__tag" aria-hidden="true">психолог</span></a>
+  <a class="btn btn--ink btn--sm" href="#book">Записаться</a>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Первый экран ===== -->
+  <section class="sheet hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__text">
+      <ul class="tags" aria-label="Коротко о работе">
+        <li>Онлайн и очно в Москве</li>
+        <li>Когнитивно-поведенческий подход</li>
+      </ul>
+      <h1 id="hero-title">Когда внутри шторм, рядом нужен <span style="white-space:nowrap">кто-то</span> спокойный</h1>
+      <p class="lead">Я Ника Вольская, психолог. Помогаю взрослым справляться с тревогой, выгоранием и сценариями, которые повторяются в отношениях. Без советов «просто не думай об этом» — с понятными инструментами и бережно.</p>
+      <div class="actions">
+        <a class="btn btn--tang" href="#book">Записаться на знакомство</a>
+        <a class="btn btn--glass" href="#breathe">Сначала подышать</a>
+      </div>
+      <p class="hero__note"><span aria-hidden="true">✦</span> Первые 20 минут знакомства бесплатно</p>
+    </div>
+
+    <div class="hero__art">
+      <!-- Замените иллюстрацию на фото: <img src="photo.jpg" alt="Ника Вольская" style="width:100%;height:100%;object-fit:cover"> -->
+      <div class="hero__blob">
+        <svg viewBox="0 0 300 320" role="img" aria-label="Иллюстрация: спокойная девушка с закрытыми глазами">
+          <g class="figure">
+            <path d="M78 176C60 100 104 44 156 44c58 0 94 52 80 126-6 36 10 62 0 86-22-6-36-24-40-44h-90c-4 24-18 42-42 48-10-24 16-48 14-84z" fill="#FF6A3D"/>
+            <rect x="132" y="196" width="36" height="56" rx="14" fill="#F4C7B2"/>
+            <path d="M28 320c8-58 66-84 122-84s114 26 122 84z" fill="#1C1936"/>
+            <path d="M118 244c10 10 54 10 64 0" stroke="#4E4BEA" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="152" cy="146" rx="50" ry="60" fill="#F9D5C3"/>
+            <path d="M100 134c-2-42 30-60 58-58 34 2 52 24 48 56-16-22-46-30-78-16-12 5-22 12-28 18z" fill="#FF6A3D"/>
+            <circle cx="126" cy="170" r="9" fill="#F7A9C0" opacity=".75"/>
+            <circle cx="180" cy="170" r="9" fill="#F7A9C0" opacity=".75"/>
+            <path d="M124 150q9 7 18 0M162 150q9 7 18 0" stroke="#1C1936" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M151 156q-5 12 3 13" stroke="#D9937A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M140 184q12 8 24 0" stroke="#1C1936" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <span class="sticker sticker--1">Привет! Я Ника</span>
+      <span class="sticker sticker--2">7 лет практики</span>
+      <span class="sticker sticker--3">Еженедельная супервизия</span>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>тревога</span><i>✦</i><span>выгорание</span><i>✦</i><span>самооценка</span><i>✦</i><span>отношения</span><i>✦</i><span>границы</span><i>✦</i><span>поиск себя</span><i>✦</i><span>утрата</span><i>✦</i>
+      <span>тревога</span><i>✦</i><span>выгорание</span><i>✦</i><span>самооценка</span><i>✦</i><span>отношения</span><i>✦</i><span>границы</span><i>✦</i><span>поиск себя</span><i>✦</i><span>утрата</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ===== Внутренняя погода ===== -->
+  <section class="sheet weather" id="weather" data-w="none" aria-labelledby="w-title">
+    <div class="head">
+      <h2 id="w-title">Какая у вас сейчас внутренняя погода?</h2>
+      <p class="sub">Выберите то, что ближе. Я подскажу, что может помочь прямо сейчас и как с этим можно работать вместе.</p>
+    </div>
+
+    <div class="weather__grid">
+      <div class="stage" aria-hidden="true">
+        <span class="stage__label" id="wLabel">Лодка — это вы</span>
+        <div class="stage__sun"></div>
+        <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+        <svg class="bolt" viewBox="0 0 24 24"><path d="M13 1 4 14h6l-1 9 9-13h-6l1-9z" fill="currentColor"/></svg>
+        <div class="rain" id="rain"></div>
+        <div class="crest crest--back"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 100V50Q75 0 150 50T300 50T450 50T600 50T750 50T900 50T1050 50T1200 50V100Z"/></svg></div>
+        <svg class="boat" viewBox="0 0 60 50">
+          <path d="M31 6v28" stroke="#1C1936" stroke-width="2.4"/>
+          <path d="M32 8l18 23H32z" fill="#FF6A3D"/>
+          <path d="M29 12L15 31h14z" fill="#FBFAFE"/>
+          <path d="M5 34h50l-8 12H13z" fill="#1C1936"/>
+        </svg>
+        <div class="crest crest--front"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 100V50Q75 0 150 50T300 50T450 50T600 50T750 50T900 50T1050 50T1200 50V100Z"/></svg></div>
+        <div class="sea"></div>
+        <div class="fog"><i style="--y:36%"></i><i style="--y:50%;--ft:21s"></i><i style="--y:64%;--ft:13s"></i></div>
+      </div>
+
+      <div>
+        <div class="wopts" role="radiogroup" aria-labelledby="w-title">
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="storm"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8z"/></svg><b>Шторм</b><small>тревога</small></span></label>
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="rain"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.3 1.6A3.3 3.3 0 0 1 17 14z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg><b>Дождь</b><small>грусть</small></span></label>
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="fog"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M6 12h14M3 16h15M7 20h10"/></svg><b>Туман</b><small>растерянность</small></span></label>
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="calm"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12a4 4 0 0 1 8 0"/><path d="M3 15h18M6 19h12"/></svg><b>Штиль</b><small>нет сил</small></span></label>
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="heat"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><b>Жара</b><small>раздражение</small></span></label>
+          <label class="wopt"><input class="sr" type="radio" name="weather" value="clear"><span class="wopt__box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.5M2.5 9H4M4.4 4.4l1 1M13.6 4.4l-1 1"/><path d="M10 19a3.5 3.5 0 0 1 .6-7 4.5 4.5 0 0 1 8.4 1.8A2.7 2.7 0 0 1 18.5 19z"/></svg><b>Проясняется</b><small>хочу лучше</small></span></label>
+        </div>
+
+        <div class="wcard" id="wCard" aria-live="polite">
+          <p class="wcard__empty">Лодка на картинке — это вы. Выберите погоду: море изменится вместе с вами, а здесь появится подсказка.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Дыхание ===== -->
+  <section class="sheet breathe" id="breathe" aria-labelledby="br-title">
+    <div class="head">
+      <h2 id="br-title">Одна минута, чтобы выдохнуть</h2>
+      <p class="sub">Дыхание с удлинённым выдохом помогает телу выйти из режима тревоги. Круг растёт на вдохе и сжимается на выдохе — просто следуйте за ним. На телефоне можно включить вибрацию и дышать с закрытыми глазами.</p>
+    </div>
+    <div>
+      <div class="orb" id="orb" data-phase="idle">
+        <div class="orb__ring"></div>
+        <div class="orb__core" id="orbCore"></div>
+        <div class="orb__txt">
+          <span class="orb__label" id="orbLabel" aria-live="polite">Готовы?</span>
+          <span class="orb__count" id="orbCount" aria-hidden="true">5 циклов</span>
+        </div>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="bcontrols">
+        <button type="button" class="btn btn--tang" id="breathBtn">Начать</button>
+        <label class="toggle" id="vibroWrap" hidden><input type="checkbox" id="vibro"> <span>Вибрация</span></label>
+      </div>
+      <div class="after" id="breathAfter" hidden>
+        <p class="after__q">Как вы сейчас?</p>
+        <div class="after__btns">
+          <button type="button" data-feel="better" aria-pressed="false">Спокойнее</button>
+          <button type="button" data-feel="same" aria-pressed="false">Так же</button>
+          <button type="button" data-feel="worse" aria-pressed="false">Стало хуже</button>
+        </div>
+        <p class="after__msg" id="feelMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Узнаёте себя ===== -->
+  <section class="sheet recog" id="recog" aria-labelledby="r-title">
+    <div class="head">
+      <h2 id="r-title">Узнаёте себя?</h2>
+      <p class="sub">Отметьте то, что откликается. Выбранное сразу попадёт в заявку — не придётся подбирать слова, когда будете писать.</p>
+    </div>
+    <ul class="stmts">
+      <li><button type="button" class="stmt" data-topic="Тревога" aria-pressed="false">Мысли крутятся по кругу, особенно ночью</button></li>
+      <li><button type="button" class="stmt" data-topic="Выгорание" aria-pressed="false">Устаю так, что даже отдых не помогает</button></li>
+      <li><button type="button" class="stmt" data-topic="Самооценка" aria-pressed="false">Постоянно сравниваю себя с другими — и проигрываю</button></li>
+      <li><button type="button" class="stmt" data-topic="Отношения" aria-pressed="false">В отношениях повторяется один и тот же сценарий</button></li>
+      <li><button type="button" class="stmt" data-topic="Поиск себя" aria-pressed="false">Не понимаю, чего хочу на самом деле</button></li>
+      <li><button type="button" class="stmt" data-topic="Границы" aria-pressed="false">Трудно сказать «нет», даже когда очень надо</button></li>
+      <li><button type="button" class="stmt" data-topic="Злость" aria-pressed="false">Срываюсь на близких, а потом виню себя</button></li>
+      <li><button type="button" class="stmt" data-topic="Утрата и горе" aria-pressed="false">После потери не получается жить как раньше</button></li>
+    </ul>
+    <div class="rresult" aria-live="polite">
+      <span class="rresult__n" id="recN">0</span>
+      <p id="recText">Пока ничего не отмечено — и это тоже нормально.</p>
+    </div>
+  </section>
+
+  <!-- ===== Обо мне ===== -->
+  <section class="sheet about" id="about" aria-labelledby="a-title">
+    <div class="about__grid">
+      <div>
+        <h2 id="a-title">Немного обо мне</h2>
+        <div class="about__story">
+          <p>Я пришла в психологию из рекламы. Шесть лет работала на износ, пока однажды просто не смогла встать с кровати. Терапия помогла мне не «собраться», а понять, как я вообще до этого дошла. Теперь помогаю другим пройти этот путь бережнее и быстрее.</p>
+          <p>Работаю в когнитивно-поведенческом подходе: он опирается на исследования и даёт конкретные инструменты. Мы не будем годами разбирать детство, но и не станем делать вид, что прошлого нет.</p>
+        </div>
+      </div>
+      <div class="deckwrap">
+        <ol class="deck" id="deck" aria-label="Образование и квалификация">
+          <li class="dcard" style="--c:var(--butter)" data-n="1"><span class="dcard__year">2016</span><strong>Клиническая психология</strong><span>Высшее психологическое образование</span></li>
+          <li class="dcard dcard--dark" style="--c:var(--cobalt)" data-n="2"><span class="dcard__year">2018</span><strong>Когнитивно-поведенческая терапия</strong><span>Профессиональная переподготовка, 2 года</span></li>
+          <li class="dcard" style="--c:var(--tang)" data-n="3"><span class="dcard__year">2021</span><strong>Схема-терапия</strong><span>Повышение квалификации</span></li>
+          <li class="dcard" style="--c:var(--blush)" data-n="4"><span class="dcard__year">2023</span><strong>Терапия принятия и ответственности</strong><span>Повышение квалификации</span></li>
+          <li class="dcard" style="--c:var(--lilac)" data-n="5"><span class="dcard__year">всегда</span><strong>Личная терапия и супервизия</strong><span>200+ часов личной терапии, супервизия каждую неделю</span></li>
+        </ol>
+        <div class="deck__ctrl">
+          <button type="button" class="btn btn--ink btn--sm" id="deckNext">Следующий документ</button>
+          <span id="deckCount" aria-live="polite">1 из 5</span>
+        </div>
+        <p class="deck__note">Дипломы и сертификаты покажу на знакомстве — просто попросите.</p>
+      </div>
+    </div>
+
+    <ul class="princ">
+      <li><h3>Конфиденциально</h3><p>Всё сказанное остаётся между нами. Записи сессий я не веду.</p></li>
+      <li><h3>Без оценок</h3><p>Здесь не стыдят, не торопят и не объясняют, как «правильно» жить.</p></li>
+      <li><h3>В вашем темпе</h3><p>Вы решаете, о чём говорить и насколько глубоко.</p></li>
+      <li><h3>С опорой на науку</h3><p>Использую методы с доказанной эффективностью и регулярно разбираю работу с супервизором.</p></li>
+    </ul>
+
+    <div class="notfor">
+      <h3>С чем я не работаю</h3>
+      <p>Говорю об этом заранее, чтобы вы быстрее попали к тому, кто поможет лучше.</p>
+      <ul>
+        <li>Острые психотические состояния — нужен психиатр, помогу найти специалиста.</li>
+        <li>Зависимости в активной фазе — здесь эффективнее нарколог и профильные программы.</li>
+        <li>Дети и подростки до 18 лет — порекомендую детских психологов, которым доверяю.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Сомнения ===== -->
+  <section class="sheet myths" id="myths" aria-labelledby="m-title">
+    <div class="head">
+      <h2 id="m-title">Что обычно мешает прийти</h2>
+      <p class="sub">Нажмите на карточку, чтобы увидеть, как всё устроено на самом деле.</p>
+    </div>
+    <ul class="flips">
+      <li><button type="button" class="flip" aria-pressed="false"><span class="flip__in">
+        <span class="flip__face flip__front"><span class="pill pill--blush">Сомнение</span><span class="flip__q">«Мне не настолько плохо, чтобы идти к психологу»</span><span class="flip__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>Перевернуть</span></span>
+        <span class="flip__face flip__back"><span class="pill pill--tang">На самом деле</span><span>Прийти можно, когда «вроде нормально, но что-то не так». Чем раньше, тем меньше сил уходит на борьбу с собой.</span></span>
+      </span></button></li>
+      <li><button type="button" class="flip" aria-pressed="false"><span class="flip__in">
+        <span class="flip__face flip__front"><span class="pill pill--blush">Сомнение</span><span class="flip__q">«Мне будут давать советы, как жить»</span><span class="flip__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>Перевернуть</span></span>
+        <span class="flip__face flip__back"><span class="pill pill--tang">На самом деле</span><span>Я не даю советов и не оцениваю. Моя задача — помочь вам увидеть свои варианты и выбрать подходящий.</span></span>
+      </span></button></li>
+      <li><button type="button" class="flip" aria-pressed="false"><span class="flip__in">
+        <span class="flip__face flip__front"><span class="pill pill--blush">Сомнение</span><span class="flip__q">«Придётся годами копаться в детстве»</span><span class="flip__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>Перевернуть</span></span>
+        <span class="flip__face flip__back"><span class="pill pill--tang">На самом деле</span><span>КПТ сосредоточена на том, что происходит сейчас. К прошлому обращаемся, когда оно помогает понять настоящее.</span></span>
+      </span></button></li>
+      <li><button type="button" class="flip" aria-pressed="false"><span class="flip__in">
+        <span class="flip__face flip__front"><span class="pill pill--blush">Сомнение</span><span class="flip__q">«Я даже не знаю, с чем идти»</span><span class="flip__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>Перевернуть</span></span>
+        <span class="flip__face flip__back"><span class="pill pill--tang">На самом деле</span><span>Сформулировать запрос — уже часть работы. Можно прийти со словами «мне плохо, и я не понимаю почему».</span></span>
+      </span></button></li>
+    </ul>
+  </section>
+
+  <!-- ===== Как проходит работа ===== -->
+  <section class="sheet process" id="process" aria-labelledby="pr-title">
+    <div class="head">
+      <h2 id="pr-title">Как всё будет</h2>
+      <p class="sub">Никаких сюрпризов: вы заранее знаете, что происходит на каждом шаге, и в любой момент можете остановиться.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="step__n">1</span><h3>Заявка</h3><p>Оставляете заявку на этой странице. Я отвечу в течение рабочего дня и предложу время.</p></li>
+      <li class="step step--free"><span class="step__n">2</span><h3>Знакомство <span class="pill pill--tang">бесплатно</span></h3><p>20 минут по видео: вы рассказываете, что беспокоит, я — как могу помочь. Решение продолжать остаётся за вами.</p></li>
+      <li class="step"><span class="step__n">3</span><h3>Первая сессия</h3><p>50 минут. Подробно разбираем ситуацию и формулируем цель, к которой будем идти.</p></li>
+      <li class="step"><span class="step__n">4</span><h3>Регулярные встречи</h3><p>Обычно раз в неделю. Между встречами — небольшие практики, если вам это подходит.</p></li>
+      <li class="step"><span class="step__n">5</span><h3>Сверка и завершение</h3><p>Раз в пять встреч смотрим, что изменилось. Заканчиваем, когда вы чувствуете, что справляетесь сами.</p></li>
+    </ol>
+  </section>
+
+  <!-- ===== Стоимость ===== -->
+  <section class="sheet price" id="price" aria-labelledby="p-title">
+    <div class="price__grid">
+      <div>
+        <div class="head">
+          <h2 id="p-title">Форматы и стоимость</h2>
+          <p class="sub">Соберите удобный вариант — стоимость посчитается сразу.</p>
+        </div>
+        <ul class="rules">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Индивидуальная встреча длится 50 минут, для пары — 80 минут.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Перенос и отмена бесплатно, если предупредить за 24 часа.</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg>Оплата перед встречей: по ссылке или переводом, с чеком.</li>
+        </ul>
+      </div>
+
+      <div class="calc" id="calc">
+        <fieldset class="seg">
+          <legend>Кто придёт</legend>
+          <div class="seg__row">
+            <input class="sr" type="radio" name="who" id="who-solo" value="solo" checked><label for="who-solo">Только я</label>
+            <input class="sr" type="radio" name="who" id="who-couple" value="couple"><label for="who-couple">Мы с партнёром</label>
+          </div>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Где</legend>
+          <div class="seg__row">
+            <input class="sr" type="radio" name="where" id="where-online" value="online" checked><label for="where-online">Онлайн</label>
+            <input class="sr" type="radio" name="where" id="where-offline" value="offline"><label for="where-offline">Очно, Чистые пруды</label>
+          </div>
+        </fieldset>
+        <fieldset class="seg">
+          <legend>Сколько встреч</legend>
+          <div class="seg__row">
+            <input class="sr" type="radio" name="n" id="n1" value="1" checked><label for="n1">1</label>
+            <input class="sr" type="radio" name="n" id="n4" value="4"><label for="n4">4<small>−5%</small></label>
+            <input class="sr" type="radio" name="n" id="n8" value="8"><label for="n8">8<small>−10%</small></label>
+          </div>
+        </fieldset>
+        <div class="sum" aria-live="polite">
+          <span class="sum__per" id="sumPer">4 500 ₽</span>
+          <span class="sum__meta" id="sumMeta">за встречу, 50 минут</span>
+          <span class="sum__total" id="sumTotal" hidden></span>
+          <span class="sum__save" id="sumSave" hidden></span>
+        </div>
+        <button type="button" class="btn btn--ink btn--wide" id="pickFormat">Выбрать и перейти к заявке</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Отзывы ===== -->
+  <section class="sheet voices" id="voices" aria-labelledby="v-title">
+    <div class="head">
+      <h2 id="v-title">Что изменилось у клиентов</h2>
+    </div>
+    <ul class="vlist">
+      <li><blockquote class="bubble"><p>Я пришла с паническими атаками в метро. Через три месяца впервые спокойно доехала до работы и даже не заметила дорогу.</p><cite>Анна, 29</cite></blockquote></li>
+      <li><blockquote class="bubble"><p>Больше всего боялся, что меня будут жалеть или учить жить. Ни того, ни другого. Было ощущение, что мы вдвоём разбираем сложный механизм.</p><cite>Д., 34</cite></blockquote></li>
+      <li><blockquote class="bubble"><p>Поняла, почему в каждых отношениях оказывалась «удобной». Теперь умею говорить «нет» и не извиняться после этого десять минут.</p><cite>М., 31</cite></blockquote></li>
+      <li><blockquote class="bubble"><p>Выгорела так, что не могла открыть ноутбук. Меня не торопили, но и не давали утонуть в жалобах. Работаю там же, но совсем по-другому.</p><cite>Е., 38</cite></blockquote></li>
+    </ul>
+    <p class="voices__note">Отзывы публикуются анонимно и с письменного согласия клиентов.</p>
+  </section>
+
+  <!-- ===== Вопросы ===== -->
+  <section class="sheet faq" id="faq" aria-labelledby="f-title">
+    <h2 id="f-title">Частые вопросы</h2>
+    <div class="qas">
+      <details class="qa" name="faq"><summary>Сколько встреч понадобится?</summary><p class="qa__a">Зависит от запроса. На знакомстве обсудим примерный срок, а раз в пять встреч будем сверяться, что уже изменилось. Работа с одной конкретной темой в КПТ часто занимает от 10 до 20 встреч.</p></details>
+      <details class="qa" name="faq"><summary>Как проходит онлайн-сессия?</summary><p class="qa__a">По видеосвязи в удобном для вас сервисе. Понадобятся наушники и место, где вас никто не услышит. Если так спокойнее, можно без камеры.</p></details>
+      <details class="qa" name="faq"><summary>Это правда конфиденциально?</summary><p class="qa__a">Да. Всё, что вы рассказываете, остаётся между нами. Единственное исключение — прямая угроза жизни, об этом я предупреждаю заранее. На супервизии обсуждаю случаи только без имён и деталей, по которым вас можно узнать.</p></details>
+      <details class="qa" name="faq"><summary>А если мы не подойдём друг другу?</summary><p class="qa__a">Так бывает, и это нормально. Скажите мне об этом прямо — я не обижусь и помогу подобрать другого специалиста.</p></details>
+      <details class="qa" name="faq"><summary>Вы ставите диагнозы и назначаете лекарства?</summary><p class="qa__a">Нет, это делает психиатр. Если увижу, что вам нужна его помощь, скажу об этом и порекомендую специалистов, которым доверяю. Параллельно с лечением мы можем продолжать работу.</p></details>
+    </div>
+  </section>
+
+  <!-- ===== Заявка ===== -->
+  <section class="sheet book" id="book" aria-labelledby="b-title">
+    <div class="book__grid">
+      <div class="head">
+        <h2 id="b-title">Запишитесь на бесплатное знакомство</h2>
+        <p class="sub">20 минут по видео. Часть заявки уже заполнена тем, что вы отметили на странице.</p>
+        <ul class="assure">
+          <li>Отвечу в течение рабочего дня</li>
+          <li>Знакомство ни к чему не обязывает</li>
+          <li>Вашу заявку увижу только я</li>
+        </ul>
+      </div>
+
+      <div class="formcard">
+        <form id="form">
+          <div class="field">
+            <label for="f-name">Как к вам обращаться</label>
+            <input class="in" id="f-name" name="name" required autocomplete="given-name" maxlength="60" aria-describedby="e-name">
+            <p class="err" id="e-name">Напишите имя, так мне будет проще к вам обратиться.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>С чем хотите прийти</legend>
+            <p class="hint">Можно выбрать несколько или ничего.</p>
+            <div class="chips" id="topicChips"></div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Формат</legend>
+            <div class="chips">
+              <input class="sr" type="radio" name="format" id="fm-online" value="online"><label for="fm-online">Онлайн</label>
+              <input class="sr" type="radio" name="format" id="fm-offline" value="offline"><label for="fm-offline">Очно</label>
+              <input class="sr" type="radio" name="format" id="fm-any" value="any" checked><label for="fm-any">Пока не знаю</label>
+            </div>
+          </fieldset>
+          <p class="picked" id="pickedNote" hidden></p>
+
+          <fieldset class="field">
+            <legend>Когда удобно</legend>
+            <div class="chips">
+              <input class="sr" type="checkbox" name="time" id="tm1" value="Утром"><label for="tm1">Утром</label>
+              <input class="sr" type="checkbox" name="time" id="tm2" value="Днём"><label for="tm2">Днём</label>
+              <input class="sr" type="checkbox" name="time" id="tm3" value="Вечером"><label for="tm3">Вечером</label>
+              <input class="sr" type="checkbox" name="time" id="tm4" value="В выходные"><label for="tm4">В выходные</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Как с вами связаться</legend>
+            <div class="chips">
+              <input class="sr" type="radio" name="via" id="via-tg" value="tg" checked><label for="via-tg">Telegram</label>
+              <input class="sr" type="radio" name="via" id="via-wa" value="wa"><label for="via-wa">WhatsApp</label>
+              <input class="sr" type="radio" name="via" id="via-call" value="call"><label for="via-call">Звонок</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="f-contact" id="l-contact">Ник в Telegram</label>
+            <input class="in" id="f-contact" name="contact" required type="text" placeholder="@username" pattern="@?[A-Za-z0-9_]{5,32}" autocomplete="off" aria-describedby="e-contact">
+            <p class="err" id="e-contact">Ник из 5–32 латинских букв, цифр или «_».</p>
+          </div>
+
+          <div class="field">
+            <label for="f-note">Пара слов о себе <span class="opt">(необязательно)</span></label>
+            <textarea class="in" id="f-note" name="note" maxlength="600" placeholder="Например: тревога усилилась после переезда"></textarea>
+          </div>
+
+          <label class="consent"><input type="checkbox" name="consent" required><span>Соглашаюсь на обработку персональных данных и с <a href="#privacy">политикой конфиденциальности</a></span></label>
+
+          <button class="btn btn--tang btn--wide" type="submit" id="submitBtn">Отправить заявку</button>
+        </form>
+
+        <div class="done" id="done" hidden tabindex="-1">
+          <h3 id="doneTitle">Заявка готова</h3>
+          <p id="doneText"></p>
+          <div class="msg" id="doneMsg"></div>
+          <div class="done__btns">
+            <a class="btn btn--tang" id="tgLink" href="#" target="_blank" rel="noopener">Отправить в Telegram</a>
+            <a class="btn btn--ink" id="waLink" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a>
+            <button type="button" class="btn btn--line" id="copyMsg">Скопировать текст</button>
+            <button type="button" class="linkbtn" id="editForm">Изменить заявку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Экстренная помощь ===== -->
+  <aside class="sheet sos" id="sos" aria-labelledby="s-title">
+    <h2 id="s-title">Если прямо сейчас очень тяжело</h2>
+    <p>Если вы думаете о том, чтобы причинить себе вред, не ждите записи и не оставайтесь с этим в одиночку. Позвоните сейчас:</p>
+    <ul>
+      <li><a href="tel:84959895050">8 (495) 989-50-50</a><span>Экстренная психологическая помощь МЧС, круглосуточно и бесплатно</span></li>
+      <li><a href="tel:88002000122">8 (800) 2000-122</a><span>Телефон доверия для детей, подростков и их родителей</span></li>
+      <li><a href="tel:112">112</a><span>Если есть угроза жизни</span></li>
+    </ul>
+  </aside>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <a class="logo" href="#top">ника<br>вольская</a>
+    <p>Психолог, когнитивно-поведенческий подход.<br>Москва, м. Чистые пруды, и онлайн.</p>
+    <p class="foot__links"><a id="footTg" href="#">Telegram</a><a id="footWa" href="#">WhatsApp</a></p>
+    <p class="foot__small" id="privacy">Психологическое консультирование не является медицинской услугой. Самозанятая, ИНН 000000000000. <a href="#">Политика конфиденциальности</a></p>
+    <p class="foot__small">© <span id="year">2026</span> Ника Вольская</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <button type="button" class="dock__req" id="dockReq" aria-haspopup="dialog">Мой запрос <span class="badge" id="badge">0</span></button>
+  <a class="btn btn--tang" href="#book">Записаться</a>
+</div>
+
+<dialog class="dlg" id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg__in">
+    <div class="dlg__top">
+      <h3 id="dlg-title">Мой запрос</h3>
+      <button type="button" class="x" id="dlgClose" aria-label="Закрыть">×</button>
+    </div>
+    <p class="dlg__lead">Темы, которые вы отметили на странице. Они уже стоят в заявке — можно убрать лишнее.</p>
+    <ul class="dlg__list" id="dlgList"></ul>
+    <p class="dlg__empty" id="dlgEmpty">Пока пусто. Отмечайте то, что откликается, в разделах <a href="#weather">«Внутренняя погода»</a> и <a href="#recog">«Узнаёте себя?»</a>.</p>
+    <a class="btn btn--tang btn--wide" href="#book">Перейти к заявке</a>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ========= Настройки: замените на свои ========= */
+  const CONFIG = {
+    name: 'Ника',
+    telegram: 'nika_psy',        // ник в Telegram без @
+    whatsapp: '79990000000',     // номер WhatsApp: только цифры, с кодом страны
+    endpoint: ''                 // адрес для приёма заявок (Formspree, свой сервер, бот). Пусто — заявка уходит через мессенджер
+  };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+
+  const TOPICS = ['Тревога', 'Выгорание', 'Самооценка', 'Отношения', 'Поиск себя', 'Границы', 'Злость', 'Утрата и горе', 'Самопознание', 'Пока не знаю'];
+  const state = { topics: new Set(), price: null, pricePicked: false, hinted: false };
+
+  /* ========= Уведомления ========= */
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 3200);
+  }
+
+  /* ========= Запрос, который собирается по ходу страницы ========= */
+  const badge = $('#badge');
+  const dock = $('#dock');
+
+  function bump() {
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+
+  function fly(fromEl, label) {
+    if (!fromEl || reduce.matches) { bump(); return; }
+    const a = fromEl.getBoundingClientRect();
+    const b = badge.getBoundingClientRect();
+    const f = document.createElement('span');
+    f.className = 'flyer';
+    f.textContent = label;
+    document.body.append(f);
+    const fw = f.offsetWidth, fh = f.offsetHeight;
+    const x0 = a.left + a.width / 2 - fw / 2, y0 = a.top + a.height / 2 - fh / 2;
+    const x1 = b.left + b.width / 2 - fw / 2, y1 = b.top + b.height / 2 - fh / 2;
+    const anim = f.animate([
+      { transform: `translate(${x0}px, ${y0}px) scale(1)`, opacity: 1 },
+      { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 70}px) scale(.85)`, opacity: 1, offset: .5 },
+      { transform: `translate(${x1}px, ${y1}px) scale(.3)`, opacity: .15 }
+    ], { duration: 750, easing: 'cubic-bezier(.5,0,.3,1)' });
+    anim.onfinish = () => { f.remove(); bump(); };
+  }
+
+  function setTopic(t, on, src) {
+    if (on === state.topics.has(t)) return;
+    if (on) state.topics.add(t); else state.topics.delete(t);
+    if (on && src) fly(src, t); else bump();
+    if (on && !state.hinted) {
+      state.hinted = true;
+      toast('Тема добавлена в заявку. Всё собранное — в кнопке «Мой запрос» внизу.');
+    }
+    sync();
+  }
+
+  function sync() {
+    const n = state.topics.size;
+    badge.textContent = n;
+    dock.classList.toggle('has-items', n > 0);
+    $('#dockReq').setAttribute('aria-label', `Мой запрос: ${n} ${plural(n, 'тема', 'темы', 'тем')}`);
+    $$('[data-topic]').forEach(el => {
+      const on = state.topics.has(el.dataset.topic);
+      if (el.matches('input')) el.checked = on;
+      else el.setAttribute('aria-pressed', String(on));
+    });
+    $$('.wadd').forEach(b => { b.textContent = state.topics.has(b.dataset.topic) ? 'В вашем запросе ✓' : 'Добавить в мой запрос'; });
+    renderRecog();
+    renderDialog();
+  }
+
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  document.addEventListener('click', e => {
+    const tb = e.target.closest('button[data-topic]');
+    if (tb) { const t = tb.dataset.topic; setTopic(t, !state.topics.has(t), tb); return; }
+    const rm = e.target.closest('[data-remove]');
+    if (rm) setTopic(rm.dataset.remove, false);
+  });
+
+  /* ========= Внутренняя погода ========= */
+  const W = {
+    storm: { name: 'Шторм', feel: 'тревога', tag: 'Тревога',
+      text: 'Мысли несутся по кругу, сердце колотится, сложно уснуть и сосредоточиться.',
+      tip: 'Техника «5-4-3-2-1»: назовите 5 вещей, которые видите, 4 — которые можете потрогать, 3 звука, 2 запаха и 1 вкус. Это возвращает внимание из тревожных мыслей в «здесь и сейчас».',
+      work: 'Разберём, что запускает тревогу, и соберём личный набор инструментов, который работает именно у вас.' },
+    rain: { name: 'Дождь', feel: 'грусть', tag: 'Утрата и горе',
+      text: 'Тяжело на душе, хочется спрятаться. Возможно, случилась потеря или что-то важное закончилось.',
+      tip: 'Грусти можно быть. Вместо «возьми себя в руки» попробуйте побыть с собой бережно: тёплое питьё, плед и одно сообщение тому, кто вам дорог.',
+      work: 'Дадим место тому, что болит, и поможем вам прожить утрату, а не замереть в ней.' },
+    fog: { name: 'Туман', feel: 'растерянность', tag: 'Поиск себя',
+      text: 'Непонятно, чего хочется и куда двигаться. Всё будто размыто, даже собственные желания.',
+      tip: 'Не ищите ответ на вопрос «чего я хочу от жизни». Спросите: чего мне хочется в ближайший час? Туман рассеивается маленькими шагами.',
+      work: 'Проясним ваши ценности и желания и отделим свои цели от чужих ожиданий.' },
+    calm: { name: 'Штиль', feel: 'выгорание', tag: 'Выгорание',
+      text: 'Ничего не хочется, даже того, что раньше радовало. Отдых не восстанавливает.',
+      tip: 'Уменьшите шаг до смешного: не «разобрать почту», а «открыть почту». Энергия приходит после маленького действия, а не до него.',
+      work: 'Найдём, куда утекают силы, и вернём в жизнь то, что наполняет, без насилия над собой.' },
+    heat: { name: 'Жара', feel: 'раздражение', tag: 'Злость',
+      text: 'Всё бесит, легко вспыхнуть, а потом стыдно перед близкими.',
+      tip: 'Злость — сигнал, что задета граница или важная потребность. Прежде чем ответить, спросите себя: что для меня сейчас важно и что это нарушило?',
+      work: 'Научимся замечать злость раньше взрыва и спокойно говорить о своих границах.' },
+    clear: { name: 'Проясняется', feel: 'в целом нормально', tag: 'Самопознание',
+      text: 'Острого кризиса нет, но хочется лучше понимать себя и жить осознаннее.',
+      tip: 'Хороший момент для терапии: без пожара легче исследовать себя. Запишите три ситуации за неделю, после которых настроение заметно менялось, — это отличный материал для первой встречи.',
+      work: 'Исследуем ваши сценарии и сильные стороны, чтобы решения давались легче.' }
+  };
+
+  const wSec = $('#weather'), wCard = $('#wCard'), wLabel = $('#wLabel');
+  const rain = $('#rain');
+  for (let i = 0; i < 24; i++) {
+    const d = document.createElement('i');
+    d.style.setProperty('--x', (Math.random() * 110).toFixed(1) + '%');
+    d.style.setProperty('--d', (-Math.random() * 1.2).toFixed(2) + 's');
+    rain.append(d);
+  }
+
+  $$('input[name="weather"]').forEach(r => r.addEventListener('change', () => showWeather(r.value)));
+
+  function showWeather(k) {
+    const d = W[k];
+    wSec.dataset.w = k;
+    wLabel.textContent = d.name;
+    const extra = (k === 'storm' || k === 'heat')
+      ? '<a class="btn btn--line btn--sm" href="#breathe">Подышать минуту</a>' : '';
+    wCard.innerHTML = `
+      <h3 class="wcard__title">${d.name}: ${d.feel}</h3>
+      <p>${d.text}</p>
+      <div class="wcard__block"><h4>Что может помочь прямо сейчас</h4><p>${d.tip}</p></div>
+      <div class="wcard__block"><h4>Как мы можем с этим работать</h4><p>${d.work}</p></div>
+      <div class="wcard__act">
+        <button type="button" class="btn btn--ink btn--sm wadd" data-topic="${d.tag}" aria-pressed="false">Добавить в мой запрос</button>${extra}
+      </div>
+      <p class="wcard__note">Это не диагноз, а способ назвать своё состояние.</p>`;
+    wCard.classList.remove('is-in');
+    void wCard.offsetWidth;
+    wCard.classList.add('is-in');
+    sync();
+  }
+
+  /* ========= Дыхание 4 — 2 — 6 ========= */
+  const PHASES = [
+    { k: 'in', t: 4, label: 'Вдох', s: 1, vib: [70] },
+    { k: 'hold', t: 2, label: 'Пауза', s: 1, vib: [25, 60, 25] },
+    { k: 'out', t: 6, label: 'Выдох', s: .55, vib: [160] }
+  ];
+  const CYCLES = 5;
+  const orb = $('#orb'), core = $('#orbCore'), oLabel = $('#orbLabel'), oCount = $('#orbCount');
+  const bBtn = $('#breathBtn'), dots = $$('#dots i'), after = $('#breathAfter');
+  const vibro = $('#vibro');
+  if ('vibrate' in navigator && matchMedia('(pointer: coarse)').matches) $('#vibroWrap').hidden = false;
+  let run = null;
+
+  function resetOrb(text, count) {
+    orb.dataset.phase = 'idle';
+    core.style.setProperty('--dur', '1s');
+    core.style.setProperty('--s', '.55');
+    oLabel.textContent = text;
+    oCount.textContent = count;
+  }
+
+  function stopBreath() {
+    if (run) { clearTimeout(run.timer); clearInterval(run.tick); }
+    run = null;
+  }
+
+  function step() {
+    if (!run) return;
+    const ph = PHASES[run.p];
+    orb.dataset.phase = ph.k;
+    core.style.setProperty('--dur', ph.t + 's');
+    core.style.setProperty('--s', ph.s);
+    oLabel.textContent = ph.label;
+    let left = ph.t;
+    oCount.textContent = left;
+    if (vibro.checked && navigator.vibrate) navigator.vibrate(ph.vib);
+    run.tick = setInterval(() => { left--; if (left > 0) oCount.textContent = left; }, 1000);
+    run.timer = setTimeout(() => {
+      if (!run) return;
+      clearInterval(run.tick);
+      run.p++;
+      if (run.p === PHASES.length) {
+        run.p = 0;
+        run.c++;
+        dots[run.c - 1].classList.add('on');
+        if (run.c === CYCLES) { finishBreath(); return; }
+      }
+      step();
+    }, ph.t * 1000);
+  }
+
+  function finishBreath() {
+    stopBreath();
+    resetOrb('Готово', 'минута ваша');
+    bBtn.textContent = 'Ещё раз';
+    after.hidden = false;
+    $$('[data-feel]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    $('#feelMsg').textContent = '';
+  }
+
+  bBtn.addEventListener('click', () => {
+    if (run) {
+      stopBreath();
+      resetOrb('Готовы?', '5 циклов');
+      bBtn.textContent = 'Начать';
+      return;
+    }
+    dots.forEach(d => d.classList.remove('on'));
+    after.hidden = true;
+    bBtn.textContent = 'Остановить';
+    run = { p: 0, c: 0 };
+    step();
+  });
+
+  const FEEL = {
+    better: 'Отлично. Эту технику можно использовать где угодно: в метро, перед важной встречей, ночью. Сохраните страницу в закладки — круг всегда здесь.',
+    same: 'Это нормально: иногда одной минуты мало, особенно когда напряжение копится давно. Попробуйте ещё раз или загляните во «внутреннюю погоду» выше — там есть другие способы.',
+    worse: 'Бывает, что внимание к дыханию усиливает тревогу, и это не ваша ошибка. Переведите взгляд на комнату и назовите пять предметов вокруг. Если сейчас очень тяжело, не оставайтесь с этим одни — <a href="#sos">вот куда можно позвонить прямо сейчас</a>.'
+  };
+  $$('[data-feel]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-feel]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#feelMsg').innerHTML = FEEL[b.dataset.feel];
+  }));
+
+  /* ========= Узнаёте себя ========= */
+  function renderRecog() {
+    const n = $$('.stmt[aria-pressed="true"]').length;
+    $('#recN').textContent = n;
+    let t;
+    if (n === 0) t = 'Пока ничего не отмечено — и это тоже нормально.';
+    else if (n <= 2) t = 'Хорошо, что вы это замечаете. Даже одна такая тема заметно влияет на всё остальное, и с ней можно работать.';
+    else t = 'Когда совпадает несколько пунктов, силы обычно уходят на то, чтобы просто держаться. Это не слабость и не «само пройдёт» — с этим можно работать.';
+    $('#recText').textContent = t;
+  }
+
+  /* ========= Колода дипломов ========= */
+  const deck = $('#deck');
+  let cards = $$('.dcard', deck);
+  let busy = false;
+  function layoutDeck() {
+    cards.forEach((c, i) => {
+      c.style.setProperty('--i', i);
+      c.style.setProperty('--rot', i === 0 ? 0 : (i % 2 ? 4 : -3));
+    });
+    $('#deckCount').textContent = `${cards[0].dataset.n} из ${cards.length}`;
+  }
+  function nextCard() {
+    if (busy) return;
+    busy = true;
+    const top = cards[0];
+    top.classList.add('is-fly');
+    setTimeout(() => {
+      cards.push(cards.shift());
+      top.classList.remove('is-fly');
+      layoutDeck();
+      busy = false;
+    }, reduce.matches ? 0 : 380);
+  }
+  deck.addEventListener('click', nextCard);
+  $('#deckNext').addEventListener('click', nextCard);
+  layoutDeck();
+
+  /* ========= Карточки-сомнения ========= */
+  $$('.flip').forEach(f => f.addEventListener('click', () => {
+    f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'));
+  }));
+
+  /* ========= Калькулятор ========= */
+  const PRICES = { solo: { online: 4500, offline: 5500, min: 50 }, couple: { online: 7000, offline: 8000, min: 80 } };
+  const DISC = { 1: 0, 4: .05, 8: .10 };
+  const perEl = $('#sumPer');
+  let shown = 4500, raf;
+
+  function tween(to) {
+    cancelAnimationFrame(raf);
+    if (reduce.matches) { shown = to; perEl.textContent = rub(to); return; }
+    const from = shown, t0 = performance.now(), dur = 450;
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      shown = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+      perEl.textContent = rub(shown);
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+
+  function describePrice(p) {
+    return `${p.who === 'solo' ? 'индивидуально' : 'для пары'}, ${p.where === 'online' ? 'онлайн' : 'очно'}, ` +
+      `${p.n === 1 ? 'разовая встреча' : `пакет из ${p.n} встреч`} — ${rub(p.per)} за встречу`;
+  }
+
+  function calc() {
+    const who = $('input[name="who"]:checked').value;
+    const where = $('input[name="where"]:checked').value;
+    const n = Number($('input[name="n"]:checked').value);
+    const base = PRICES[who][where];
+    const per = Math.round(base * (1 - DISC[n]) / 50) * 50;
+    const total = per * n, save = base * n - total;
+    state.price = { who, where, n, per, total };
+    tween(per);
+    $('#sumMeta').textContent = `за встречу, ${PRICES[who].min} минут`;
+    const tEl = $('#sumTotal'), sEl = $('#sumSave');
+    tEl.hidden = n === 1;
+    tEl.textContent = `Всего за ${n} ${plural(n, 'встречу', 'встречи', 'встреч')}: ${rub(total)}`;
+    sEl.hidden = save === 0;
+    sEl.textContent = `Экономия ${rub(save)}`;
+  }
+  $('#calc').addEventListener('change', calc);
+  calc();
+
+  $('#pickFormat').addEventListener('click', () => {
+    const p = state.price;
+    state.pricePicked = true;
+    const r = $(`#form input[name="format"][value="${p.where}"]`);
+    if (r) r.checked = true;
+    const note = $('#pickedNote');
+    note.hidden = false;
+    note.textContent = `Выбрано: ${describePrice(p)}`;
+    toast('Формат добавлен в заявку');
+    $('#book').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+
+  /* ========= Форма заявки ========= */
+  const form = $('#form'), done = $('#done');
+  const chipsBox = $('#topicChips');
+  TOPICS.forEach((t, i) => {
+    const input = document.createElement('input');
+    Object.assign(input, { className: 'sr', type: 'checkbox', id: 'tp' + i, name: 'topic', value: t });
+    input.dataset.topic = t;
+    const label = document.createElement('label');
+    label.htmlFor = 'tp' + i;
+    label.textContent = t;
+    chipsBox.append(input, label);
+  });
+
+  form.addEventListener('change', e => {
+    if (e.target.matches('input[data-topic]')) setTopic(e.target.dataset.topic, e.target.checked);
+    if (e.target.name === 'via') setVia(e.target.value);
+  });
+
+  const VIA = {
+    tg:   { label: 'Ник в Telegram', ph: '@username', type: 'text', pattern: '@?[A-Za-z0-9_]{5,32}', ac: 'off', err: 'Ник из 5–32 латинских букв, цифр или «_».', name: 'Telegram' },
+    wa:   { label: 'Номер WhatsApp', ph: '+7 999 123-45-67', type: 'tel', pattern: '[+0-9()\\s\\-]{10,20}', ac: 'tel', err: 'Номер из 10–15 цифр, например +7 999 123-45-67.', name: 'WhatsApp' },
+    call: { label: 'Номер телефона', ph: '+7 999 123-45-67', type: 'tel', pattern: '[+0-9()\\s\\-]{10,20}', ac: 'tel', err: 'Номер из 10–15 цифр, например +7 999 123-45-67.', name: 'звонок' }
+  };
+  const contact = $('#f-contact');
+  function setVia(v) {
+    const c = VIA[v];
+    $('#l-contact').textContent = c.label;
+    contact.placeholder = c.ph;
+    contact.type = c.type;
+    contact.pattern = c.pattern;
+    contact.autocomplete = c.ac;
+    contact.inputMode = c.type === 'tel' ? 'tel' : 'text';
+    $('#e-contact').textContent = c.err;
+  }
+
+  function buildMsg(fd) {
+    const lines = [`Здравствуйте, ${CONFIG.name}! Хочу записаться на бесплатное знакомство.`, ''];
+    lines.push(`Меня зовут: ${fd.get('name').trim()}`);
+    const topics = [...state.topics];
+    lines.push(`С чем хочу прийти: ${topics.length ? topics.join(', ').toLowerCase() : 'пока не знаю'}`);
+    lines.push(`Формат: ${{ online: 'онлайн', offline: 'очно', any: 'пока не знаю' }[fd.get('format')]}`);
+    if (state.pricePicked && state.price) lines.push(`Интересует: ${describePrice(state.price)}`);
+    const times = fd.getAll('time');
+    lines.push(`Удобное время: ${times.length ? times.join(', ').toLowerCase() : 'любое'}`);
+    lines.push(`Связаться: ${VIA[fd.get('via')].name}, ${fd.get('contact').trim()}`);
+    const note = fd.get('note').trim();
+    if (note) lines.push('', note);
+    return lines.join('\n');
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      ta.remove();
+      return ok;
+    }
+  }
+
+  let lastMsg = '';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const fd = new FormData(form);
+    const msg = buildMsg(fd);
+    let sent = false;
+    if (CONFIG.endpoint) {
+      const btn = $('#submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Отправляю…';
+      try {
+        const res = await fetch(CONFIG.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(fd), topics: [...state.topics], time: fd.getAll('time'), message: msg })
+        });
+        sent = res.ok;
+      } catch {}
+      btn.disabled = false;
+      btn.textContent = 'Отправить заявку';
+    }
+    showDone(msg, sent, fd.get('name').trim(), fd.get('via'));
+  });
+
+  function showDone(msg, sent, name, via) {
+    lastMsg = msg;
+    $('#doneTitle').textContent = sent ? `Заявка отправлена, ${name}!` : `Заявка готова, ${name}!`;
+    $('#doneText').textContent = sent
+      ? 'Я отвечу в течение рабочего дня. Если захочется что-то добавить, напишите мне напрямую.'
+      : 'Осталось отправить её мне — текст уже составлен. Я отвечу в течение рабочего дня.';
+    $('#doneMsg').textContent = msg;
+    $('#tgLink').href = `https://t.me/${CONFIG.telegram}`;
+    $('#waLink').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    done.dataset.via = via;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+  }
+
+  $('#tgLink').addEventListener('click', () => {
+    copyText(lastMsg).then(ok => toast(ok ? 'Текст скопирован — вставьте его в чат' : 'Скопируйте текст заявки вручную'));
+  });
+  $('#copyMsg').addEventListener('click', () => {
+    copyText(lastMsg).then(ok => toast(ok ? 'Текст скопирован' : 'Не получилось скопировать — выделите текст вручную'));
+  });
+  $('#editForm').addEventListener('click', () => {
+    done.hidden = true;
+    form.hidden = false;
+    $('#f-name').focus();
+  });
+
+  /* ========= Нижняя панель и диалог ========= */
+  let pastHero = false, atBook = false;
+  const updateDock = () => dock.classList.toggle('is-shown', pastHero && !atBook);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; updateDock(); }, { threshold: .1 }).observe($('#top'));
+  new IntersectionObserver(([e]) => { atBook = e.isIntersecting; updateDock(); }, { threshold: .08 }).observe($('#book'));
+
+  const dlg = $('#dlg');
+  function renderDialog() {
+    const list = $('#dlgList');
+    list.replaceChildren();
+    state.topics.forEach(t => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rm';
+      b.dataset.remove = t;
+      b.setAttribute('aria-label', `Убрать тему «${t}»`);
+      const s1 = document.createElement('span'); s1.textContent = t;
+      const s2 = document.createElement('span'); s2.textContent = '×'; s2.setAttribute('aria-hidden', 'true');
+      b.append(s1, s2);
+      li.append(b);
+      list.append(li);
+    });
+    list.hidden = state.topics.size === 0;
+    $('#dlgEmpty').hidden = state.topics.size > 0;
+  }
+  $('#dockReq').addEventListener('click', () => { renderDialog(); dlg.showModal(); });
+  $('#dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) dlg.close();
+    if (e.target.closest('a[href^="#"]')) dlg.close();
+  });
+
+  /* ========= Контакты в подвале ========= */
+  $('#footTg').href = `https://t.me/${CONFIG.telegram}`;
+  $('#footWa').href = `https://wa.me/${CONFIG.whatsapp}`;
+  $('#year').textContent = new Date().getFullYear();
+
+  sync();
+})();
+</script>
+</body>
+</html>
