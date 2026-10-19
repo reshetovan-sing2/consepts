@@ -1,8 +1,7 @@
 import argparse
 import re
 import sys
-from collections import defaultdict
-from datetime import datetime
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -63,7 +62,10 @@ FIELDS = {
         "Состояние публикации",
         "Путь к файлам",
         "Адрес портфолио",
-        "Задача GitHub"
+        "Задача GitHub",
+        "Дата публикации",
+        "Дата продажи",
+        "Дата публикации проекта"
     ],
     "sources": [
         "Название",
@@ -73,18 +75,9 @@ FIELDS = {
         "Состояние разбора",
         "Полезные элементы",
         "Связанные записи"
-    ],
-    "history": [
-        "Дата",
-        "Концепт",
-        "Событие",
-        "Цена",
-        "Валюта",
-        "Версия",
-        "Примечание"
     ]
 }
-PREFIX = {"types": "T", "scenarios": "S", "mechanics": "M", "ideas": "I", "concepts": "C", "sources": "SRC", "history": "EVT"}
+PREFIX = {"types": "T", "scenarios": "S", "mechanics": "M", "ideas": "I", "concepts": "C", "sources": "SRC"}
 BY_PREFIX = {value: key for key, value in PREFIX.items()}
 STATES = {
     ("concepts", "Этап разработки"): {"идея", "выбран", "в работе", "проверка", "готов", "архив"},
@@ -95,13 +88,12 @@ STATES = {
     ("mechanics", "Состояние публикации"): {"не опубликована", "опубликована отдельно", "снята с показа"},
     ("sources", "Состояние разбора"): {"ожидается", "доступен, не разобран", "разобран"},
     ("ideas", "Решение"): {"рассмотреть", "использовать", "архив"},
-    ("history", "Событие"): {"выставлен", "снят", "возвращён", "цена изменена", "продан"},
 }
 RELATIONS = {
     "Источники": {"sources"}, "Типажи": {"types"}, "Основной типаж": {"types"},
     "Дополнительные типажи": {"types"}, "Сценарии": {"scenarios"},
     "Запланированные механики": {"mechanics"}, "Реализованные механики": {"mechanics"},
-    "Связанные записи": set(FIELDS) - {"history"}, "Концепт": {"concepts"},
+    "Связанные записи": set(FIELDS),
 }
 Record = dict[str, str]
 Catalog = dict[str, list[Record]]
@@ -258,6 +250,33 @@ def validate(catalog: Catalog, root: Path) -> list[str]:
                         errors.append(f"{identity}: механика одновременно запланирована и реализована")
                 except CatalogError:
                     pass
+                dates = {}
+                for field in ["Дата публикации", "Дата продажи", "Дата публикации проекта"]:
+                    if item[field] == "—":
+                        continue
+                    try:
+                        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", item[field]):
+                            raise ValueError
+                        dates[field] = date.fromisoformat(item[field])
+                    except ValueError:
+                        errors.append(f"{identity}: неверная дата {field}")
+                required = []
+                if item["Этап разработки"] == "готов" or item["Состояние продажи"] in {"в продаже", "продан"}:
+                    required.append("Дата публикации")
+                if item["Состояние продажи"] == "продан":
+                    required.append("Дата продажи")
+                if item["Состояние публикации"] == "опубликован как проект":
+                    required.extend(["Дата продажи", "Дата публикации проекта"])
+                for field in required:
+                    if item[field] == "—":
+                        errors.append(f"{identity}: требуется {field}")
+                if "Дата продажи" in dates and item["Состояние продажи"] != "продан":
+                    errors.append(f"{identity}: дата продажи требует состояния продан")
+                if "Дата публикации проекта" in dates and "Дата продажи" not in dates:
+                    errors.append(f"{identity}: проекту нужна дата продажи")
+                order = [dates[f] for f in ["Дата публикации", "Дата продажи", "Дата публикации проекта"] if f in dates]
+                if order != sorted(order):
+                    errors.append(f"{identity}: нарушен порядок дат")
                 path = item["Путь к файлам"]
                 if path != "—":
                     resolved = (root / path).resolve()
@@ -269,48 +288,6 @@ def validate(catalog: Catalog, root: Path) -> list[str]:
                     errors.append(f"{identity}: продажа несовместима с архивом")
             if kind == "mechanics" and item["Состояние публикации"] == "опубликована отдельно" and item["Адрес страницы"] == "—":
                 errors.append(f"{identity}: опубликованной механике нужен адрес")
-    if errors:
-        return errors
-    timelines = defaultdict(list)
-    for item in usable["history"]:
-        identity = item["id"]
-        try:
-            stamp = datetime.fromisoformat(item["Дата"])
-            if "T" not in item["Дата"] or stamp.utcoffset() is None:
-                raise ValueError
-        except ValueError:
-            errors.append(f"{identity}: дата ISO 8601 должна содержать часовой пояс")
-            continue
-        if not re.fullmatch(r"[0-9a-fA-F]{40}", item["Версия"]):
-            errors.append(f"{identity}: требуется полный SHA версии")
-        price = item["Цена"]
-        if item["Событие"] != "снят" or price != "—":
-            if not re.fullmatch(r"[0-9]+", price) or int(price) < 1 or not re.fullmatch(r"[A-Z]{3}", item["Валюта"]):
-                errors.append(f"{identity}: требуется положительная целая цена и валюта")
-        timelines[ids(item["Концепт"])[0] if len(ids(item["Концепт"])) == 1 else "?"].append((stamp, item))
-        if len(ids(item["Концепт"])) != 1:
-            errors.append(f"{identity}: требуется один концепт события")
-    for concept in usable["concepts"]:
-        state = "не выставлен"
-        previous = None
-        for stamp, event in timelines.get(concept["id"], []):
-            action = event["Событие"]
-            allowed = (
-                (action == "выставлен" and previous is None)
-                or (action == "возвращён" and previous is not None and state == "не выставлен")
-                or (action in {"снят", "цена изменена", "продан"} and state == "в продаже")
-            )
-            if state == "продан" or not allowed or (previous is not None and stamp <= previous):
-                errors.append(f"{event['id']}: нарушен порядок событий")
-            if action in {"выставлен", "возвращён"}:
-                state = "в продаже"
-            elif action == "снят":
-                state = "не выставлен"
-            elif action == "продан":
-                state = "продан"
-            previous = stamp
-        if concept["Состояние продажи"] != state:
-            errors.append(f"{concept['id']}: состояние продажи не соответствует истории")
     return errors
 
 

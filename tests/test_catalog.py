@@ -67,7 +67,10 @@ FIELDS = {
         "Состояние публикации",
         "Путь к файлам",
         "Адрес портфолио",
-        "Задача GitHub"
+        "Задача GitHub",
+        "Дата публикации",
+        "Дата продажи",
+        "Дата публикации проекта"
     ],
     "sources": [
         "Название",
@@ -77,15 +80,6 @@ FIELDS = {
         "Состояние разбора",
         "Полезные элементы",
         "Связанные записи"
-    ],
-    "history": [
-        "Дата",
-        "Концепт",
-        "Событие",
-        "Цена",
-        "Валюта",
-        "Версия",
-        "Примечание"
     ]
 }
 
@@ -117,17 +111,10 @@ def make_catalog():
             "Дополнительные типажи": ref("T-002", "types"),
             "Этап разработки": "готов", "Состояние продажи": "не выставлен",
             "Состояние публикации": "не опубликован",
-            "Состав механик проверен": "да",
+            "Состав механик проверен": "да", "Дата публикации": "2026-10-01",
         },
     )]
     return catalog
-
-
-def event(identity, date, action, price="45000"):
-    return record(
-        "history", identity, Дата=date, Концепт=ref("C-001", "concepts"),
-        Событие=action, Цена=price, Валюта="RUB", Версия="a" * 40,
-    )
 
 
 def serialize(records):
@@ -174,6 +161,7 @@ class CatalogTests(unittest.TestCase):
         self.catalog["concepts"][0].update({
             "Состояние продажи": "продан", "Состояние публикации": "опубликован как проект",
             "Адрес портфолио": "https://example.com/portfolio/demo/",
+            "Дата продажи": "2026-10-10", "Дата публикации проекта": "2026-10-15",
         })
         summary = render_summary(self.catalog)
         for label in ["Всего концептов без архива", "Готово", "Продано", "Опубликовано как проекты"]:
@@ -323,42 +311,44 @@ class CatalogTests(unittest.TestCase):
             catalog["concepts"][0][field] = value
             self.assertTrue(validate(catalog, self.root))
 
-    def test_history_records_pauses_prices_and_sale(self):
-        self.catalog["concepts"][0]["Состояние продажи"] = "продан"
-        self.catalog["history"] = [
-            event("EVT-001", "2026-10-01T10:00:00+08:00", "выставлен"),
-            event("EVT-002", "2026-10-04T10:00:00+08:00", "снят", "—"),
-            event("EVT-003", "2026-10-08T10:00:00+08:00", "возвращён"),
-            event("EVT-004", "2026-10-09T10:00:00+08:00", "цена изменена", "42000"),
-            event("EVT-005", "2026-10-11T10:00:00+08:00", "продан", "40000"),
-        ]
+    def test_three_dates_allow_same_day_without_event_journal(self):
+        concept = self.catalog["concepts"][0]
+        concept.update({
+            "Состояние продажи": "продан", "Состояние публикации": "опубликован как проект",
+            "Адрес портфолио": "https://example.com/demo/",
+            "Дата продажи": "2026-10-01", "Дата публикации проекта": "2026-10-01",
+        })
         self.assertEqual(validate(self.catalog, self.root), [])
         self.write()
         self.assertEqual(self.run_sync(), 0)
-        self.assertEqual(len(load_catalog(self.root)["history"]), 5)
+        self.assertNotIn("history", load_catalog(self.root))
 
-    def test_history_invalid_sequences_and_prices_fail(self):
-        cases = [
-            [event("EVT-001", "2026-10-01T10:00:00+08:00", "продан")],
-            [event("EVT-001", "2026-10-01T10:00:00+08:00", "выставлен", "0")],
-            [event("EVT-001", "2026-10-01T10:00:00", "выставлен")],
-            [event("EVT-001", "2026-10-01T10:00:00+08:00", "выставлен"),
-             event("EVT-002", "2026-10-01T02:00:00+00:00", "цена изменена")],
-            [event("EVT-001", "2026-10-01T10:00:00+08:00", "выставлен"),
-             event("EVT-002", "2026-10-02T10:00:00+08:00", "возвращён")],
-        ]
-        for events in cases:
-            with self.subTest(events=events):
+    def test_invalid_or_reversed_dates_fail(self):
+        for field, value in [
+            ("Дата публикации", "2026-02-30"),
+            ("Дата публикации", "20261001"),
+            ("Дата продажи", "2026-09-30"),
+            ("Дата публикации проекта", "2026-10-01"),
+        ]:
+            with self.subTest(field=field, value=value):
                 catalog = copy.deepcopy(self.catalog)
-                catalog["concepts"][0]["Состояние продажи"] = "в продаже"
-                catalog["history"] = events
+                concept = catalog["concepts"][0]
+                concept.update({"Состояние продажи": "продан", "Дата продажи": "2026-10-10"})
+                concept[field] = value
                 self.assertTrue(validate(catalog, self.root))
 
-    def test_sale_status_requires_matching_history(self):
-        self.catalog["concepts"][0]["Состояние продажи"] = "продан"
-        self.assertTrue(validate(self.catalog, self.root))
-        self.catalog["history"] = [event("EVT-001", "2026-10-01T10:00:00+08:00", "выставлен")]
-        self.assertTrue(validate(self.catalog, self.root))
+    def test_ready_sale_and_project_require_their_dates(self):
+        for field, value, date_field in [
+            ("Этап разработки", "готов", "Дата публикации"),
+            ("Состояние продажи", "продан", "Дата продажи"),
+            ("Состояние публикации", "опубликован как проект", "Дата публикации проекта"),
+        ]:
+            catalog = copy.deepcopy(self.catalog)
+            concept = catalog["concepts"][0]
+            concept.update({"Состояние продажи": "продан", "Дата продажи": "2026-10-10"})
+            concept[field] = value
+            concept[date_field] = "—"
+            self.assertTrue(validate(catalog, self.root))
 
     def test_archive_excluded_and_shared_mechanic_links_both(self):
         self.catalog["concepts"][0]["Реализованные механики"] = ref("M-001", "mechanics")

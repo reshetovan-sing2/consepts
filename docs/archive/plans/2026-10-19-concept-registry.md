@@ -1,5 +1,7 @@
 # Учёт концептов и механик — Implementation Plan
 
+Архив завершённого этапа. Не читать по умолчанию: часть решений заменена последующими указаниями владельца. Актуальные правила — [процесс](../../process.md) и [формат учёта](../../catalog-format.md).
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Создать понятную структуру GitHub с шестью связанными реестрами, учётом источников и историей публикаций/продаж и воспроизводимой сводкой.
