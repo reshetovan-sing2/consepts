@@ -129,6 +129,13 @@ def serialize(records):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_empty_registry_refers_to_current_plan(self):
+        catalog = make_catalog()
+        catalog["concepts"] = []
+        summary = render_summary(catalog)
+        self.assertIn("[PLAN.md](PLAN.md)", summary)
+        self.assertNotIn("Концепты ещё не выбраны", summary)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

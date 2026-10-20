@@ -350,7 +350,7 @@ def render_summary(catalog: Catalog) -> str:
         if c["Путь к файлам"] == "—":
             name += " · исходники не добавлены"
         concept_rows.append([name, text_cell(c["Этап разработки"]), text_cell(c["Состояние продажи"]), text_cell(c["Состояние публикации"]), actual])
-    result.append(table(["Концепт", "Разработка", "Продажа", "Портфолио", "Реализованные механики"], concept_rows) if concept_rows else "Концепты ещё не выбраны. Черновики будут разобраны после загрузки исходных материалов.")
+    result.append(table(["Концепт", "Разработка", "Продажа", "Портфолио", "Реализованные механики"], concept_rows) if concept_rows else "В реестре пока нет записей концептов. Текущая задача и состояние разработки — в [PLAN.md](PLAN.md).")
     return "\n\n".join(result) + "\n"
 
 

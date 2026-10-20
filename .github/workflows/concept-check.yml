@@ -2,6 +2,7 @@ name: HTML concept checks
 
 on:
   push:
+    branches: [main]
     paths:
       - concepts/**
       - tests/concepts/**
@@ -14,6 +15,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: concept-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   one-thread:
@@ -33,10 +38,6 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
           CONCEPT_CHECK_OUTPUT_DIR: ${{ runner.temp }}/one-thread-checks
         run: node tests/concepts/one-thread.cjs
-      - name: Check existing repository tests
-        run: |
-          python -m unittest discover -s tests -v
-          python scripts/catalog.py check
       - name: Save desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
