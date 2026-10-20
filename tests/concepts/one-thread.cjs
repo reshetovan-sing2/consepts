@@ -57,6 +57,11 @@ async function run() {
   await page.getByRole('button', { name: 'Сбросить выбор и текст' }).click();
   await page.waitForFunction(() => document.querySelector('#personal-topic').hidden && document.querySelector('#own-words').value === '');
   await page.locator('#own-words').fill('Тестовый личный ответ');
+  await page.goto('about:blank');
+  await page.goBack();
+  assert.equal(await page.locator('#own-words').inputValue(), '');
+  assert.equal(await page.locator('input[name="thread"]:checked').count(), 0);
+  await page.locator('#own-words').fill('Тестовый личный ответ');
   await page.reload();
   assert.equal(await page.locator('#own-words').inputValue(), '');
   assert.equal(await page.locator('input[name="thread"]:checked').count(), 0);
@@ -106,6 +111,8 @@ async function run() {
     return result;
   }));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст не создаёт горизонтальный скролл');
+  await page.setViewportSize({ width: 320, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст помещается и на 320px');
   assert.deepEqual(errors, []);
   assert.equal(await page.evaluate(() => localStorage.length), 0);
   assert.equal(await page.evaluate(() => sessionStorage.length), 0);
