@@ -44,9 +44,9 @@ svg{display:block;max-width:100%}
 .demo-bar{border-bottom:1px solid var(--line);text-align:center;font-size:.7rem;letter-spacing:.03em;padding:.45rem 1rem;color:var(--muted)}
 .header{position:relative;z-index:10}
 .header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;min-height:6rem;border-bottom:1px solid var(--line)}
-.brand{text-decoration:none;display:flex;align-items:center;gap:.7rem;flex-shrink:0}
-.brand-mark{width:2.8rem;height:2.8rem;color:var(--accent)}
-.brand-name{font-size:1.34rem;letter-spacing:-.05em;line-height:1.1}
+.brand{max-width:100%;text-decoration:none;display:flex;align-items:center;gap:.7rem;flex-shrink:0}
+.brand-mark{flex-shrink:0;width:2.8rem;height:2.8rem;color:var(--accent)}
+.brand-name{min-width:0;font-size:1.34rem;letter-spacing:-.05em;line-height:1.1}
 .brand-note{display:block;font-size:.61rem;letter-spacing:.025em;margin-top:.3rem;color:var(--muted)}
 .nav{display:flex;align-items:center;gap:2.1rem;font-size:.8rem}
 .nav a{text-decoration:none;min-height:2.75rem;display:flex;align-items:center}
@@ -164,7 +164,7 @@ details p{font-size:.9rem;color:var(--muted);padding:0 1.2rem 1.5rem 0;animation
 .booking-grid{display:grid;gap:2.5rem}
 .booking h2{max-width:10em}
 .booking-copy>p{margin-top:1.5rem;font-size:.96rem;max-width:26rem}
-.booking-line{max-width:19rem;margin-top:2rem;color:var(--accent)}
+.booking-line{width:100%;max-width:19rem;margin-top:2rem;color:var(--accent)}
 .booking-panel{background:var(--paper);padding:1.5rem;align-self:start;min-width:0}
 .booking-panel h3{font-size:1.25rem;margin-bottom:.8rem}
 .booking-panel>div>p{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem}
@@ -190,7 +190,7 @@ noscript{display:block;background:var(--paper);border:1px solid var(--accent);pa
 @media(min-width:640px){.wrap{width:min(100% - 4rem,1280px)}.section{padding-block:6rem}.hero{padding-top:3.2rem}.hero-art{max-width:40rem;margin-inline:auto}.situation-list{grid-template-columns:1fr 1fr;column-gap:3rem}.situation{padding-block:1.7rem}.practice-notes{grid-template-columns:1fr 1fr}.booking-panel{padding:2rem}}
 @media(min-width:1024px){.hero-grid{grid-template-columns:1.05fr 1.1fr;gap:0;min-height:41rem;align-items:center}.hero-copy{padding-bottom:1.5rem}.hero-art{width:calc(100% + 2rem);margin-left:-1.4rem;max-width:none}.hero-description{font-size:1.05rem;margin-top:2rem}.hero-actions{margin-top:2rem}.hero-bottom{margin-top:0}.situations{padding-top:5rem}.situation-list{margin-left:21%;margin-top:3rem}.situation-foot{margin-left:21%}.thread-layout{grid-template-columns:.85fr 1.15fr;gap:5rem}.thread-controls{max-width:28rem}.knot svg{max-height:26rem}.knot-caption{margin-top:-1rem}.practice-notes{grid-template-columns:1fr 1fr;gap:5rem}.about-grid{grid-template-columns:.95fr 1.05fr;gap:6rem;align-items:center}.about-copy{padding-block:1rem}.about-art{aspect-ratio:.95}.meeting-grid{grid-template-columns:1.2fr 1fr;gap:6rem}.faq-grid{grid-template-columns:.8fr 1.2fr;gap:6rem}.booking-grid{grid-template-columns:1.1fr .9fr;gap:6rem}.booking-copy{padding-top:.5rem}}
 @media(max-width:1023px){.nav{display:none}.hero-copy{max-width:36rem}.hero-art{margin-top:.5rem}.hero-bottom{margin-top:1rem}.about-art{max-width:34rem;width:100%}.about-art svg{max-width:17rem}}
-@media(max-width:639px){.header-inner{min-height:5.2rem;gap:.8rem}.brand-mark{width:2.15rem;height:2.15rem}.brand-name{font-size:1.15rem}.brand-note{font-size:.52rem}.header-book{font-size:.74rem}.demo-bar{font-size:.62rem}.hero .eyebrow{font-size:.65rem;margin-bottom:1.4rem}.hero-description{font-size:.93rem;margin-top:1.4rem}.hero-actions{gap:.8rem 1.2rem}.hero-actions .button{width:100%}.hero-actions .text-link{font-size:.83rem}.hero-art{margin-top:.8rem}.hero-bottom{font-size:.68rem;align-items:flex-start;gap:.7rem}.hero-bottom i{height:2rem}.situation p{font-size:1rem}.thread-heading>p{font-size:.93rem}.thread-layout{margin-top:2rem;gap:1.5rem}.knot svg{max-height:20rem}.knot-caption{margin-top:0}.topic{padding:1.2rem}.topic-title{font-size:1.22rem}.privacy{font-size:.71rem}.practice-notes{font-size:.74rem}.about-art{aspect-ratio:1.1}.about-copy .intro{font-size:1.15rem}.meeting-grid{gap:1rem}.terms{padding:1.3rem}.terms dl>div{font-size:.81rem}.faq-grid{gap:2rem}.booking-panel{padding:1.3rem}.footer-top>p{font-size:.75rem}.footer-bottom{font-size:.66rem}}
+@media(max-width:639px){.header-inner{min-height:5.2rem;gap:.8rem}.brand-mark{flex-shrink:0;width:2.15rem;height:2.15rem}.brand-name{min-width:0;font-size:1.15rem}.brand-note{font-size:.52rem}.header-book{font-size:.74rem}.demo-bar{font-size:.62rem}.hero .eyebrow{font-size:.65rem;margin-bottom:1.4rem}.hero-description{font-size:.93rem;margin-top:1.4rem}.hero-actions{gap:.8rem 1.2rem}.hero-actions .button{width:100%}.hero-actions .text-link{font-size:.83rem}.hero-art{margin-top:.8rem}.hero-bottom{font-size:.68rem;align-items:flex-start;gap:.7rem}.hero-bottom i{height:2rem}.situation p{font-size:1rem}.thread-heading>p{font-size:.93rem}.thread-layout{margin-top:2rem;gap:1.5rem}.knot svg{max-height:20rem}.knot-caption{margin-top:0}.topic{padding:1.2rem}.topic-title{font-size:1.22rem}.privacy{font-size:.71rem}.practice-notes{font-size:.74rem}.about-art{aspect-ratio:1.1}.about-copy .intro{font-size:1.15rem}.meeting-grid{gap:1rem}.terms{padding:1.3rem}.terms dl>div{font-size:.81rem}.faq-grid{gap:2rem}.booking-panel{padding:1.3rem}.footer-top>p{font-size:.75rem}.footer-bottom{font-size:.66rem}}
 </style>
 </head>
 <body>

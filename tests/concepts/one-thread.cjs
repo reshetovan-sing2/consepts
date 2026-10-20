@@ -112,6 +112,8 @@ async function run() {
   }));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст не создаёт горизонтальный скролл');
   await page.setViewportSize({ width: 320, height: 844 });
+  await page.screenshot({ path: path.join(out, 'zoom-200-320.png'), fullPage: true });
+  console.log('320px zoom:', await page.evaluate(() => ({ width:document.documentElement.scrollWidth, overflow:Array.from(document.querySelectorAll('body *')).map(e => ({tag:e.tagName,cls:e.getAttribute('class'),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right})).filter(e=>e.left < -1 || e.right > innerWidth+1) })));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст помещается и на 320px');
   assert.deepEqual(errors, []);
   assert.equal(await page.evaluate(() => localStorage.length), 0);
