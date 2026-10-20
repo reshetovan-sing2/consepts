@@ -92,6 +92,19 @@ async function run() {
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
   await page.screenshot({ path: path.join(out, 'zoom-200.png'), fullPage: true });
   console.log('Zoom layout:', await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth, overflow: Array.from(document.querySelectorAll('body *')).map(e => ({ tag:e.tagName, cls:e.getAttribute('class'), text:e.textContent.slice(0,80), left:e.getBoundingClientRect().left, right:e.getBoundingClientRect().right })).filter(e => e.left < -1 || e.right > innerWidth+1) })));
+  console.log('Text overflow:', await page.evaluate(() => {
+    const result = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.textContent.trim() || node.parentElement.closest('script,style,noscript')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const rects = Array.from(range.getClientRects()).filter(r => r.width && (r.right > innerWidth + 1 || r.left < -1));
+      if (rects.length) result.push({ text: node.textContent.slice(0,80), parent: node.parentElement.outerHTML.slice(0,160), rects: rects.map(r => ({ left:r.left,right:r.right })) });
+    }
+    return result;
+  }));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст не создаёт горизонтальный скролл');
   assert.deepEqual(errors, []);
   assert.equal(await page.evaluate(() => localStorage.length), 0);
