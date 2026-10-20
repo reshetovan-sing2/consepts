@@ -29,6 +29,7 @@ async function run() {
     await page.locator(`input[name="thread"][value="${value}"]`).check();
     assert.equal(await page.locator('input[name="thread"]:checked').count(), 1);
     assert.equal(await page.locator('.knot [data-thread].is-selected').count(), 1);
+    assert.equal(await page.locator('.knot [data-thread].is-selected').getAttribute('data-thread'), value);
     assert.equal(await page.locator('.hero-art [data-thread].is-selected').count(), 1);
     assert.equal(await page.locator('.knot [data-thread]').count(), 5);
     for (const p of await page.locator('.knot [data-thread]').all()) {
@@ -52,19 +53,24 @@ async function run() {
   assert.equal(await page.locator('input[name="thread"]:checked').inputValue(), 'work');
   await page.keyboard.press('ArrowRight');
   assert.equal(await page.locator('input[name="thread"]:checked').inputValue(), 'home');
+  await page.locator('#own-words').fill('Быстрый ввод перед сбросом');
+  await page.getByRole('button', { name: 'Сбросить выбор и текст' }).click();
+  await page.waitForFunction(() => document.querySelector('#personal-topic').hidden && document.querySelector('#own-words').value === '');
   await page.locator('#own-words').fill('Тестовый личный ответ');
   await page.reload();
   assert.equal(await page.locator('#own-words').inputValue(), '');
   assert.equal(await page.locator('input[name="thread"]:checked').count(), 0);
   await page.getByRole('button', { name: 'Показать, как выглядит запись' }).click();
   assert.match(await page.locator('#booking-result').textContent(), /Ничего не отправлено/);
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'booking-result');
   await page.getByRole('button', { name: 'Вернуться к выбору формата' }).click();
   assert.ok(await page.getByRole('button', { name: 'Показать, как выглядит запись' }).isVisible());
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'show-booking');
   await page.locator('summary').first().focus();
   await page.keyboard.press('Enter');
   assert.ok(await page.locator('details').first().evaluate(e => e.open));
-  for (const width of [320, 390, 768, 1440, 1920]) {
-    await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+  for (const [width, height] of [[320,844], [390,844], [844,390], [768,1000], [1440,1000], [1920,1080]]) {
+    await page.setViewportSize({ width, height });
     await page.evaluate(() => scrollTo(0, 0));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Нет горизонтального переполнения при ${width}px`);
     const cta = page.getByRole('link', { name: 'Выбрать одну нить' });
