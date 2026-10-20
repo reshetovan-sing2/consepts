@@ -27,16 +27,17 @@ jobs:
       - name: Install browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/concept-tests" --no-package-lock --no-save playwright@1.62.1
-          "$RUNNER_TEMP/concept-tests/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+          "$RUNNER_TEMP/concept-tests/node_modules/.bin/playwright" install chromium firefox webkit
       - name: Check HTML and real browser interactions
         env:
           NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
+          CONCEPT_CHECK_OUTPUT_DIR: ${{ runner.temp }}/one-thread-checks
         run: node tests/concepts/one-thread.cjs
       - name: Save desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: one-thread-browser-checks
-          path: ../checks/*.png
+          path: ${{ runner.temp }}/one-thread-checks/*.png
           if-no-files-found: warn
           retention-days: 14

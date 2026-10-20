@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium, firefox, webkit } = require('playwright');
 
 const file = path.resolve(__dirname, '../../concepts/odna-nit.html');
-const out = path.resolve(__dirname, '../../../checks');
+const out = process.env.CONCEPT_CHECK_OUTPUT_DIR || path.resolve(__dirname, '../../../checks');
 fs.mkdirSync(out, { recursive: true });
 
 async function run() {
@@ -16,6 +16,7 @@ async function run() {
   assert.doesNotMatch(html, /prefers-reduced-motion|localStorage|sessionStorage|indexedDB|sendBeacon|\bfetch\s*\(|XMLHttpRequest|<!--|\/\*/);
   assert.doesNotMatch(html, /(?:src|href)=["'](?:https?:|\/\/|mailto:|tel:)/);
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || chromium.executablePath(), args: ['--no-sandbox'] });
+  try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const errors = [];
   const requests = [];
@@ -94,7 +95,9 @@ async function run() {
   assert.ok(await staticPage.getByRole('heading', { name: 'Встречи, в которых есть место тебе' }).isVisible());
   assert.equal(await staticPage.locator('form').count(), 0, 'Без JS нет формы с возможностью отправки');
   for (const note of await staticPage.locator('noscript').all()) assert.ok(await note.isVisible());
-  await browser.close();
+  } finally {
+    await browser.close();
+  }
   for (const [name, engine] of [['firefox', firefox], ['webkit', webkit]]) {
     let b;
     try { b = await engine.launch({ headless: true }); }
