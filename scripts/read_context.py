@@ -15,7 +15,12 @@ def main():
         source = args.path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
         parser.exit(1, f"{exc}\n")
-    source = re.sub(r'(data:[^,\s\"\'<>]*;base64,)[A-Za-z0-9+/_=-]+', r'\1[base64 скрыт]', source, flags=re.IGNORECASE)
+    source = re.sub(
+        r'(data:[^,\s\"\'<>]*;base64,)([A-Za-z0-9+/_=-]+(?:\r?\n[ \t]*[A-Za-z0-9+/_=-]+)*)',
+        lambda match: match[1] + '[base64 скрыт]' + '\n' * match[2].count('\n'),
+        source,
+        flags=re.IGNORECASE,
+    )
     for number, line in enumerate(source.splitlines(), 1):
         if number >= args.start and (args.end is None or number <= args.end):
             print(f"{number}: {line}")

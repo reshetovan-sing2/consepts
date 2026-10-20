@@ -30,6 +30,14 @@ class ReadContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "3: <script>run()</script>\n")
 
+    def test_hides_wrapped_payload_without_shifting_following_lines(self):
+        self.source.write_text('<img src="data:image/webp;base64,QUJD\n  RA==">\n<script>run()</script>\n', encoding="utf-8")
+        result = self.run_reader()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("QUJD", result.stdout)
+        self.assertNotIn("RA==", result.stdout)
+        self.assertIn("3: <script>run()</script>", result.stdout)
+
     def test_rejects_invalid_ranges(self):
         for args in [("--start", "0"), ("--start", "3", "--end", "2")]:
             with self.subTest(args=args):
