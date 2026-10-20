@@ -84,6 +84,8 @@ async function run() {
   await page.waitForFunction(() => document.querySelector('#personal-topic').textContent.length === 600);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await page.evaluate(() => document.documentElement.style.fontSize = '200%');
+  await page.screenshot({ path: path.join(out, 'zoom-200.png'), fullPage: true });
+  console.log('Zoom layout:', await page.evaluate(() => ({ viewport: innerWidth, width: document.documentElement.scrollWidth, overflow: Array.from(document.querySelectorAll('body *')).map(e => ({ tag:e.tagName, cls:e.getAttribute('class'), text:e.textContent.slice(0,80), left:e.getBoundingClientRect().left, right:e.getBoundingClientRect().right })).filter(e => e.left < -1 || e.right > innerWidth+1) })));
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Увеличенный текст не создаёт горизонтальный скролл');
   assert.deepEqual(errors, []);
   assert.equal(await page.evaluate(() => localStorage.length), 0);
