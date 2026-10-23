@@ -1,0 +1,48 @@
+name: HTML concept checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - concepts/**
+      - tests/concepts/**
+      - .github/workflows/concept-check.yml
+  pull_request:
+    paths:
+      - concepts/**
+      - tests/concepts/**
+      - .github/workflows/concept-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: concept-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  one-thread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/concept-tests" --no-package-lock --no-save playwright@1.62.1
+          "$RUNNER_TEMP/concept-tests/node_modules/.bin/playwright" install chromium firefox webkit
+      - name: Check HTML and real browser interactions
+        env:
+          NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
+          CONCEPT_CHECK_OUTPUT_DIR: ${{ runner.temp }}/one-thread-checks
+        run: node tests/concepts/one-thread.cjs
+      - name: Save desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-thread-browser-checks
+          path: ${{ runner.temp }}/one-thread-checks/*.png
+          if-no-files-found: warn
+          retention-days: 14
