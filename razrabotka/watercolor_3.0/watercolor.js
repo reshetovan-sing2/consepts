@@ -79,8 +79,21 @@
     byId('cancel-clear').addEventListener('click', () => {byId('clear-confirm').hidden = true; byId('ask-clear').focus();});
     byId('clear-practice').addEventListener('click', () => {fields.forEach((field, index) => {field.value = ''; byId('step-check-' + index).textContent = ''; writingTabs[index].removeAttribute('aria-label');}); byId('letter').value = ''; built = false; draftEdited = false; builtSource = ''; byId('letter-empty').hidden = false; byId('letter-content').hidden = true; byId('copy-letter').hidden = true; byId('compose').hidden = true; byId('letter-controls').hidden = true; byId('replace-confirm').hidden = true; byId('clear-confirm').hidden = true; byId('compose').textContent = 'Собрать заново'; byId('letter-status').textContent = 'Практика очищена.'; showWritingStep(0, true); moveTo(byId('practice'));});
 
-    const meetingFormats = {individual: {name: 'индивидуальную встречу', duration: '50 минут', price: '4 500 ₽'}, couple: {name: 'встречу для пары', duration: '80 минут', price: '7 000 ₽'}};
-    document.querySelectorAll('[data-book-format]').forEach(button => button.addEventListener('click', () => {document.querySelectorAll('input[name="meeting-format"]').forEach(radio => radio.checked = radio.value === button.dataset.bookFormat); byId('contact-output').hidden = true; byId('contact-status').textContent = ''; moveTo(byId('booking')); document.querySelector('input[name="meeting-format"]:checked').focus({preventScroll: true});}));
-    byId('contact-form').addEventListener('submit', event => {event.preventDefault(); const format = meetingFormats[document.querySelector('input[name="meeting-format"]:checked').value]; const name = byId('visitor-name').value.trim(), time = byId('preferred-time').value.trim(), city = byId('visitor-city').value.trim(); const lines = ['Здравствуйте, Вера! Хочу записаться на ' + format.name + ' (' + format.duration + ', ' + format.price + ', онлайн).']; if (name) lines.push('Меня зовут ' + name + '.'); if (time) lines.push('Мне удобно: ' + time + '.'); if (city) lines.push('Мой город или часовой пояс: ' + city + '.'); lines.push('Подскажите, пожалуйста, какое время сейчас доступно?'); byId('contact-text').value = lines.join('\n\n'); byId('contact-output').hidden = false; byId('contact-copy-status').textContent = ''; byId('contact-status').textContent = 'Обращение подготовлено. Его можно изменить и скопировать.'; byId('contact-text').focus({preventScroll: true}); moveTo(byId('contact-output'), 'center');});
-    byId('copy-contact').addEventListener('click', () => copyText(byId('contact-text'), byId('contact-copy-status')));
+    document.querySelectorAll('[data-book-format]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('input[name="meeting-format"]').forEach(radio => radio.checked = radio.value === button.dataset.bookFormat);
+      byId('contact-status').textContent = '';
+      moveTo(byId('booking'));
+      document.querySelector('input[name="meeting-format"]:checked').focus({preventScroll: true});
+    }));
+    const contactForm = byId('contact-form');
+    byId('contact-submit-button').disabled = false;
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      // Replace with the form endpoint when submission is connected.
+      byId('contact-status').textContent = 'Сейчас не удалось отправить заявку. Пожалуйста, попробуйте позже. Ваши данные остались в форме.';
+      byId('contact-status').focus({preventScroll: true});
+      moveTo(byId('contact-status'), 'nearest');
+    });
+    contactForm.addEventListener('input', () => {byId('contact-status').textContent = '';});
     selectTopic(0);
