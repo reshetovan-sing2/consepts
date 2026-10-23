@@ -7,7 +7,9 @@
   <meta name="description"
     content="Вера Миронова — психолог по отношениям. Индивидуальные и парные консультации. Место, где можно говорить о сложном.">
   <title>Вера Миронова — между строк</title>
+  <script src="watercolor-mode.js"></script>
   <link rel="stylesheet" href="watercolor.css">
+  <link rel="stylesheet" href="watercolor-4.css">
 </head>
 
 <body>
@@ -71,6 +73,7 @@
 
     <section class="chapter conversation" id="situations" aria-labelledby="situations-title">
       <div class="wrap">
+        <p class="section-kicker"><span>02</span> Услышать друг друга</p>
         <div class="dialogue-heading">
           <h2 id="situations-title">Знакомая фраза.<br><em>Другой способ сказать.</em></h2>
           <p class="lede">Выберите ситуацию и посмотрите, как выразить переживание и просьбу.</p>
@@ -84,11 +87,15 @@
 <button class="situation-tab" id="topic-6" role="tab" aria-selected="false" aria-controls="scene" tabindex="-1" data-topic="6">Деньги</button></div>
         <div id="scene" role="tabpanel" aria-labelledby="topic-0" tabindex="0">
           <div class="dialogue-context"><span class="eyebrow">Ситуация</span><p id="scene-title" aria-live="polite"></p></div>
-          <div class="comparison" id="dialogue-comparison">
-            <div class="comparison-head"><p class="eyebrow">Как звучит сейчас</p><div><p class="eyebrow">Как можно сказать иначе</p><button type="button" class="comparison-hide" id="hide-rephrases" aria-expanded="false" aria-controls="voices" hidden>Скрыть <span aria-hidden="true">↗</span></button></div></div>
-            <div id="voices" class="comparison-rows"></div>
-            <div class="comparison-invite" id="rephrase-invite"><span class="invite-arrow" aria-hidden="true">↗</span><p>Те же чувства.<br><em>Другие слова.</em></p><button type="button" class="button" id="show-rephrases" aria-expanded="false" aria-controls="voices">Показать, как сказать иначе <span aria-hidden="true">→</span></button></div>
+          <div class="comparison is-revealed" id="dialogue-comparison">
+            <div class="comparison-head"><p>Привычные слова</p><p>Попробовать иначе</p></div>
+            <div id="voices" class="comparison-rows" aria-live="polite" aria-atomic="true"></div>
+            <div class="dialogue-pagination">
+              <p id="reply-count">Реплика 1 из 4</p>
+              <div class="reply-controls"><button type="button" id="previous-reply" aria-label="Предыдущая реплика">←</button><button type="button" id="next-reply" aria-label="Следующая реплика">→</button></div>
+            </div>
           </div>
+          <p class="vera-note"><span>На что обратить внимание</span>О своём переживании можно говорить прямо — и оставлять другому пространство для ответа.</p>
         </div>
         <div class="dialogue-footer"><p>Это пример, а не универсально правильные слова.</p><a class="editorial-link" href="#practice" data-start-practice>Подобрать фразы для моего диалога <span aria-hidden="true">↗</span></a></div>
         <noscript><p>Чтобы переключать ситуации и открывать примеры, включите JavaScript.</p></noscript>
@@ -97,8 +104,9 @@
 
     <section class="chapter atelier" id="practice" aria-labelledby="practice-title">
       <div class="wrap">
+        <p class="section-kicker"><span>03</span> Попробовать для себя</p>
         <div class="atelier-heading">
-          <h2 id="practice-title">Найдите слова<br><em>для своего<br>разговора.</em></h2>
+          <h2 id="practice-title">Ваш разговор.<br><em>Ваши слова.</em></h2>
           <div class="practice-intro">
           <p class="lede">Возьмите один конкретный момент. Несколько вопросов помогут описать, что произошло, как вы это
             переживаете и о чём хотите попросить.</p>
@@ -163,14 +171,13 @@
             <span class="sr-only" id="writing-meter" role="status" aria-live="polite">Вопрос 1 из 3</span>
           </div>
           <div class="letter-sheet" id="letter-sheet">
-            <div class="letter-topline"><span class="eyebrow">Ваши слова · ваш черновик</span><img class="letter-stamp" src="img/watercolor_letter-stamp.webp" width="1145" height="1374" alt="" aria-hidden="true" loading="lazy"></div>
+            <div class="letter-topline"><span class="eyebrow">Ваши слова · ваш черновик</span><span class="letter-mark" aria-hidden="true">↗</span></div>
             <h3 id="letter-title">Начало<br><em>разговора.</em></h3>
             <div id="letter-empty">
-              <p class="letter-empty-main">Здесь появится фраза,<br>с которой можно начать.</p>
+              <p class="letter-empty-main" id="live-draft">Здесь появится фраза,<br>с которой можно начать.</p>
               <div class="letter-empty-rule" aria-hidden="true"></div>
               <div class="letter-empty-rule short" aria-hidden="true"></div>
-              <p class="letter-empty-help">Она может быть короткой и несовершенной. Вы сможете изменить её, чтобы она
-                звучала по-вашему.</p>
+              <p class="letter-empty-help">Начните с одного предложения. Черновик будет складываться по мере ваших ответов.</p>
             </div>
             <div id="letter-content" hidden><label class="letter-input-label" for="letter">Измените текст, чтобы он
                 звучал по-вашему</label><textarea class="letter-input" id="letter" maxlength="8000"></textarea>
@@ -202,10 +209,12 @@
 
     <section class="chapter meetings" id="formats" aria-labelledby="formats-title">
       <div class="wrap">
+        <p class="section-kicker"><span>04</span> Пространство для работы</p>
         <div class="meetings-layout">
           <div class="meetings-copy">
-            <h2 id="formats-title">Можно начать<br><em>самостоятельно<br>или вдвоём.</em></h2>
+            <h2 id="formats-title">В своём темпе.<br><em>Самостоятельно или вдвоём.</em></h2>
             <p class="lede">Готовый запрос не нужен. Можно начать с того, что происходит сейчас.</p>
+            </div>
             <div class="meeting-offers">
               <article class="meeting-offer">
                 <p class="eyebrow">Один человек · онлайн</p>
@@ -224,10 +233,6 @@
                   встречу для пары <span aria-hidden="true">↗</span></button>
               </article>
             </div>
-          </div>
-          <figure class="embrace-scene"><img src="img/watercolor_hang.webp" width="1024" height="1536" alt="Акварель: двое взрослых мягко обнимают друг друга." loading="lazy">
-            <figcaption class="embrace-caption">У каждого — свой голос.<br>У разговора — пространство.</figcaption>
-          </figure>
         </div>
         <div class="meeting-terms">
           <p><strong>По видеосвязи</strong>Нужны спокойное место и возможность говорить без посторонних.</p>
@@ -239,8 +244,9 @@
 
     <section class="chapter getting-started" id="first-meeting" aria-labelledby="meeting-title">
       <div class="wrap first-layout">
+        <p class="section-kicker"><span>05</span> Первая встреча</p>
         <div class="first-intro">
-          <h2 id="meeting-title">Можно начать<br><em>с того, что есть.</em></h2>
+          <h2 id="meeting-title">Не нужно знать<br><em>все ответы.</em></h2>
           <p class="lede">Первая встреча — возможность рассказать о происходящем, задать вопросы и понять, подходит ли
             вам такой способ работы.</p>
           <blockquote class="welcome-quote">«Я пока не знаю,<br>как об этом говорить».<small>Это тоже начало.</small>
@@ -252,23 +258,23 @@
             <div class="first-stop"><span aria-hidden="true">01</span>
               <div>
                 <h3>Знакомимся</h3>
-                <p>Что привело вас сейчас?</p>
+                <p>Вы рассказываете, что привело вас сейчас. Можно начать с того, что легче назвать.</p>
               </div>
             </div>
             <div class="first-stop"><span aria-hidden="true">02</span>
               <div>
                 <h3>Разбираемся</h3>
-                <p>Что важно каждому?</p>
+                <p>Пробуем понять, что происходит и какие переживания требуют внимания.</p>
               </div>
             </div>
             <div class="first-stop"><span aria-hidden="true">03</span>
               <div>
                 <h3>Намечаем следующий шаг</h3>
-                <p>С чего хочется начать работу?</p>
+                <p>Обсуждаем, с чем хочется работать дальше и подходит ли вам наш формат.</p>
               </div>
             </div>
           </div>
-          <div class="gentle-faq">
+          <div class="gentle-faq"><p class="faq-label">Возможно, вы об этом думаете</p>
             <details>
               <summary>А если партнёр не хочет идти?</summary>
               <p>Вы можете прийти самостоятельно. Мы будем говорить о вашем опыте и решениях. Мы не можем изменить
@@ -296,14 +302,15 @@
 
     <section class="chapter contact-chapter" id="booking" aria-labelledby="booking-title">
       <div class="wrap contact-layout">
+        <p class="section-kicker"><span>06</span> Следующий шаг</p>
         <div class="contact-intro">
-          <h2 id="booking-title">Когда будете готовы —<br><em>можно написать.</em></h2>
+          <h2 id="booking-title">Давайте начнём<br><em>с разговора.</em></h2>
           <p class="lede">Коротко расскажите, какой формат вам подходит и когда удобно встретиться. Подробно описывать
             ситуацию заранее не обязательно.</p>
-          <figure class="hands-scene"><img src="img/watercolor_chair.webp" width="1536" height="1024"  loading="lazy"></figure>
+          <p class="contact-personal">«Не обязательно сразу рассказывать всё. Для начала достаточно познакомиться».<span>Вера Миронова</span></p>
         </div>
         <div class="contact-form-area">
-          <h3>С чего хочется начать?</h3>
+          <h3>Обсудить встречу</h3>
           <form id="contact-form">
             <fieldset class="format-options">
               <legend>Формат встречи</legend><label class="contact-radio"><input type="radio" name="meeting-format"
@@ -312,8 +319,9 @@
                   name="meeting-format" value="couple"><span><span class="radio-title">Вдвоём</span><small>80 минут · 7
                     000 ₽ · онлайн</small></span></label>
             </fieldset>
-            <div class="contact-field"><label for="visitor-name">Как к вам обращаться — необязательно</label><input
-                id="visitor-name" maxlength="80" placeholder="Ваше имя" autocomplete="off"></div>
+            <div class="contact-field"><label for="visitor-name">Как к вам обращаться</label><input
+                id="visitor-name" name="name" maxlength="80" placeholder="Ваше имя" autocomplete="given-name" required></div>
+            <div class="contact-field"><label for="visitor-contact">Email для ответа</label><input id="visitor-contact" name="email" type="email" maxlength="160" placeholder="you@example.ru" autocomplete="email" required></div>
             <details class="contact-optional">
               <summary>Указать удобное время</summary>
               <div class="contact-field"><label for="preferred-time">Дни и время — необязательно</label><input
@@ -322,18 +330,16 @@
               <div class="contact-field"><label for="visitor-city">Город или часовой пояс — необязательно</label><input
                   id="visitor-city" maxlength="80" placeholder="Например, Москва / UTC+3" autocomplete="off"></div>
             </details>
-            <div class="contact-submit"><button class="button" type="submit">Подготовить обращение <span
+            <div class="contact-submit"><button class="button" type="submit">Оставить заявку <span
                   aria-hidden="true">↗</span></button></div>
-            <p class="contact-description">Получится короткий текст, который можно изменить и скопировать для сообщения.
+            <p class="contact-description">Напишу вам, чтобы обсудить время и ответить на вопросы. Эта заявка ни к чему не обязывает.
             </p>
             <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+            <div class="contact-output" id="contact-output" hidden tabindex="-1">
+              <h4>Ваше обращение готово</h4><p>Спасибо, что решили начать разговор.</p>
+            </div>
           </form>
-          <div class="contact-output" id="contact-output" hidden>
-            <h4>Начало вашего сообщения</h4><label class="sr-only" for="contact-text">Текст обращения</label><textarea
-              id="contact-text" maxlength="2000"></textarea><button class="editorial-link" id="copy-contact"
-              type="button">Скопировать обращение <span aria-hidden="true">↗</span></button>
-            <p class="letter-status" id="contact-copy-status" role="status" aria-live="polite"></p>
-          </div>
+
         </div>
       </div>
     </section>

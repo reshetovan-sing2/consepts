@@ -11,49 +11,33 @@
 
     function keyboardTabs(buttons, event, index, onSelect) {let next = index; if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % buttons.length; else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + buttons.length - 1) % buttons.length; else if (event.key === 'Home') next = 0; else if (event.key === 'End') next = buttons.length - 1; else return; event.preventDefault(); onSelect(next, true);}
     const topicButtons = Array.from(document.querySelectorAll('[data-topic]'));
-    let alternativesShown = false;
-    const showRephrases = byId('show-rephrases');
-    const hideRephrases = byId('hide-rephrases');
-    function toggleRephrases(show, focus = false) {
-      alternativesShown = show;
-      byId('dialogue-comparison').classList.toggle('is-revealed', show);
-      document.querySelectorAll('.comparison-alternative').forEach(node => node.hidden = !show);
-      byId('rephrase-invite').hidden = show;
-      hideRephrases.hidden = !show;
-      showRephrases.setAttribute('aria-expanded', String(show));
-      hideRephrases.setAttribute('aria-expanded', String(show));
-      if (focus) {
-        const target = show ? hideRephrases : showRephrases;
-        target.focus({preventScroll: true});
-        if (window.innerWidth <= 760) moveTo(show ? byId('dialogue-comparison') : target, 'start');
-      }
-    }
-    showRephrases.addEventListener('click', () => toggleRephrases(true, true));
-    hideRephrases.addEventListener('click', () => toggleRephrases(false, true));
-    function renderVoices(topic) {
-      const fragment = document.createDocumentFragment();
-      topic.messages.forEach(message => {
-        const row = document.createElement('div'); row.className = 'comparison-row';
-        ['original', 'alternative'].forEach(kind => {
-          const cell = document.createElement('div'); cell.className = 'comparison-' + kind;
-          const person = document.createElement('span'); person.className = 'comparison-speaker';
-          person.textContent = message.speaker === 'woman' ? 'Она' : 'Он';
-          const quote = document.createElement('p');
-          quote.textContent = '«' + (kind === 'original' ? message.phrase : message.translation) + '»';
-          cell.append(person, quote); row.append(cell);
-        });
-        fragment.append(row);
+    let activeTopic = 0, activeReply = 0;
+    function renderVoices() {
+      const message = topics[activeTopic].messages[activeReply];
+      const row = document.createElement('div'); row.className = 'comparison-row';
+      ['original', 'alternative'].forEach(kind => {
+        const cell = document.createElement('div'); cell.className = 'comparison-' + kind;
+        const person = document.createElement('span'); person.className = 'comparison-speaker';
+        person.textContent = (message.speaker === 'woman' ? 'Она' : 'Он') + (kind === 'alternative' ? ' · иначе' : '');
+        const quote = document.createElement('p');
+        quote.textContent = '«' + (kind === 'original' ? message.phrase : message.translation) + '»';
+        cell.append(person, quote); row.append(cell);
       });
-      byId('voices').replaceChildren(fragment);
-      toggleRephrases(false);
+      byId('voices').replaceChildren(row);
+      byId('reply-count').textContent = 'Реплика ' + (activeReply + 1) + ' из ' + topics[activeTopic].messages.length;
+      byId('previous-reply').disabled = activeReply === 0;
+      byId('next-reply').disabled = activeReply === topics[activeTopic].messages.length - 1;
     }
     function selectTopic(index, focus = false) {
+      activeTopic = index; activeReply = 0;
       topicButtons.forEach((button, i) => {button.setAttribute('aria-selected', String(i === index)); button.tabIndex = i === index ? 0 : -1;});
       byId('scene').setAttribute('aria-labelledby', 'topic-' + index);
       byId('scene-title').textContent = topics[index].title;
-      renderVoices(topics[index]);
+      renderVoices();
       if (focus) topicButtons[index].focus();
     }
+    byId('previous-reply').addEventListener('click', () => {if (activeReply > 0) {activeReply--; renderVoices();}});
+    byId('next-reply').addEventListener('click', () => {if (activeReply < topics[activeTopic].messages.length - 1) {activeReply++; renderVoices();}});
     topicButtons.forEach((button, index) => {
       button.addEventListener('click', () => selectTopic(index));
       button.addEventListener('keydown', event => keyboardTabs(topicButtons, event, index, selectTopic));
@@ -66,7 +50,7 @@
     writingTabs.forEach((button, index) => {button.addEventListener('click', () => showWritingStep(index)); button.addEventListener('keydown', event => keyboardTabs(writingTabs, event, index, (next, focus) => {showWritingStep(next); if (focus) writingTabs[next].focus();}));});
     document.querySelectorAll('[data-go-step]').forEach(button => button.addEventListener('click', () => showWritingStep(Number(button.dataset.goStep), true)));
     function sourceText() {return fields.map(field => field.value.trim()).filter(Boolean).join('\n\n');}
-    fields.forEach((field, index) => field.addEventListener('input', () => {byId('step-check-' + index).textContent = field.value.trim() ? '✓' : ''; writingTabs[index].setAttribute('aria-label', ['Событие', 'Переживание', 'Просьба'][index] + (field.value.trim() ? ' — есть текст' : '')); if (built && sourceText() !== builtSource) byId('letter-status').textContent = 'Вы изменили ответы. Черновик можно собрать заново.';}));
+    fields.forEach((field, index) => field.addEventListener('input', () => {byId('step-check-' + index).textContent = field.value.trim() ? '✓' : ''; writingTabs[index].setAttribute('aria-label', ['Событие', 'Переживание', 'Просьба'][index] + (field.value.trim() ? ' — есть текст' : '')); if (!built) byId('live-draft').textContent = sourceText() || 'Здесь появится фраза, с которой можно начать.'; if (built && sourceText() !== builtSource) byId('letter-status').textContent = 'Вы изменили ответы. Черновик можно собрать заново.';}));
     document.querySelectorAll('[data-start-practice]').forEach(link => link.addEventListener('click', () => {showWritingStep(0); fields[0].focus({preventScroll: true});}));
     function buildLetter() {const value = sourceText(); if (!value) {byId('letter-status').textContent = 'Напишите хотя бы одну мысль в любом вопросе.'; showWritingStep(0, true); return;} byId('letter').value = value; built = true; draftEdited = false; builtSource = value; byId('letter-empty').hidden = true; byId('letter-content').hidden = false; byId('copy-letter').hidden = false; byId('compose').hidden = false; byId('letter-controls').hidden = false; byId('compose').textContent = 'Собрать заново'; byId('replace-confirm').hidden = true; byId('letter-status').textContent = 'Фраза собрана. Её можно изменить своими словами.'; byId('letter').focus({preventScroll: true}); if (window.innerWidth <= 800) moveTo(byId('letter-sheet'), 'center');}
     function requestBuild() {if (draftEdited) {byId('replace-confirm').hidden = false; byId('replace-letter').focus({preventScroll: true}); if (window.innerWidth <= 800) moveTo(byId('letter-sheet'), 'center');} else buildLetter();}
@@ -77,10 +61,18 @@
     byId('copy-letter').addEventListener('click', () => copyText(byId('letter'), byId('letter-status')));
     byId('ask-clear').addEventListener('click', () => {byId('clear-confirm').hidden = false; byId('clear-practice').focus({preventScroll: true}); moveTo(byId('clear-confirm'), 'nearest');});
     byId('cancel-clear').addEventListener('click', () => {byId('clear-confirm').hidden = true; byId('ask-clear').focus();});
-    byId('clear-practice').addEventListener('click', () => {fields.forEach((field, index) => {field.value = ''; byId('step-check-' + index).textContent = ''; writingTabs[index].removeAttribute('aria-label');}); byId('letter').value = ''; built = false; draftEdited = false; builtSource = ''; byId('letter-empty').hidden = false; byId('letter-content').hidden = true; byId('copy-letter').hidden = true; byId('compose').hidden = true; byId('letter-controls').hidden = true; byId('replace-confirm').hidden = true; byId('clear-confirm').hidden = true; byId('compose').textContent = 'Собрать заново'; byId('letter-status').textContent = 'Практика очищена.'; showWritingStep(0, true); moveTo(byId('practice'));});
+    byId('clear-practice').addEventListener('click', () => {fields.forEach((field, index) => {field.value = ''; byId('step-check-' + index).textContent = ''; writingTabs[index].removeAttribute('aria-label');}); byId('letter').value = ''; byId('live-draft').textContent = 'Здесь появится фраза, с которой можно начать.'; built = false; draftEdited = false; builtSource = ''; byId('letter-empty').hidden = false; byId('letter-content').hidden = true; byId('copy-letter').hidden = true; byId('compose').hidden = true; byId('letter-controls').hidden = true; byId('replace-confirm').hidden = true; byId('clear-confirm').hidden = true; byId('compose').textContent = 'Собрать заново'; byId('letter-status').textContent = 'Практика очищена.'; showWritingStep(0, true); moveTo(byId('practice'));});
 
     const meetingFormats = {individual: {name: 'индивидуальную встречу', duration: '50 минут', price: '4 500 ₽'}, couple: {name: 'встречу для пары', duration: '80 минут', price: '7 000 ₽'}};
     document.querySelectorAll('[data-book-format]').forEach(button => button.addEventListener('click', () => {document.querySelectorAll('input[name="meeting-format"]').forEach(radio => radio.checked = radio.value === button.dataset.bookFormat); byId('contact-output').hidden = true; byId('contact-status').textContent = ''; moveTo(byId('booking')); document.querySelector('input[name="meeting-format"]:checked').focus({preventScroll: true});}));
-    byId('contact-form').addEventListener('submit', event => {event.preventDefault(); const format = meetingFormats[document.querySelector('input[name="meeting-format"]:checked').value]; const name = byId('visitor-name').value.trim(), time = byId('preferred-time').value.trim(), city = byId('visitor-city').value.trim(); const lines = ['Здравствуйте, Вера! Хочу записаться на ' + format.name + ' (' + format.duration + ', ' + format.price + ', онлайн).']; if (name) lines.push('Меня зовут ' + name + '.'); if (time) lines.push('Мне удобно: ' + time + '.'); if (city) lines.push('Мой город или часовой пояс: ' + city + '.'); lines.push('Подскажите, пожалуйста, какое время сейчас доступно?'); byId('contact-text').value = lines.join('\n\n'); byId('contact-output').hidden = false; byId('contact-copy-status').textContent = ''; byId('contact-status').textContent = 'Обращение подготовлено. Его можно изменить и скопировать.'; byId('contact-text').focus({preventScroll: true}); moveTo(byId('contact-output'), 'center');});
-    byId('copy-contact').addEventListener('click', () => copyText(byId('contact-text'), byId('contact-copy-status')));
+    byId('contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!event.currentTarget.reportValidity()) return;
+      // Submission adapter: no network request until the delivery service is connected.
+      byId('contact-status').textContent = '';
+      byId('contact-output').hidden = false;
+      byId('contact-output').focus({preventScroll: true});
+      moveTo(byId('contact-output'), 'nearest');
+    });
     selectTopic(0);
+
