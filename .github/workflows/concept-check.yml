@@ -75,6 +75,7 @@ jobs:
 
   scrapbooking:
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.62.1-noble
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +85,6 @@ jobs:
       - name: Install browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/concept-tests" --no-package-lock --no-save playwright@1.62.1
-          "$RUNNER_TEMP/concept-tests/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
       - name: Check Scrapbooking in real browsers
         env:
           NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules

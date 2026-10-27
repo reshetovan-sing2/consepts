@@ -208,7 +208,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
   document.querySelectorAll('[data-needs-js]').forEach(element => { element.hidden = false; });
   function resetPersonal() { if (bookingDialog.open) bookingDialog.close(); if (privacyDialog.open) privacyDialog.close(); ownTopic.value = ''; updateCount(); clearConfirm.hidden = true; topicStatus.textContent = ''; resetBooking(); selectTopic(0); }
   window.addEventListener('pagehide', resetPersonal);
-  window.addEventListener('pageshow', event => { if (event.persisted) resetPersonal(); });
+  window.addEventListener('pageshow', resetPersonal);
   document.getElementById('year').textContent = String(new Date().getFullYear());
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
