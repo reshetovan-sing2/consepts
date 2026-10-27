@@ -75,7 +75,9 @@ async function run(engine,name){
  if(name==='chromium'){
  await page.locator('#event').fill('Вчера мы молчали за ужином.');await page.locator('#finish-practice').evaluate(e=>e.click());
  await page.locator('#practice').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'practice.png')});console.log('PREVIEW_PRACTICE '+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
- await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(700);
+ await page.setViewportSize({width:1440,height:1000});
+ for(const id of ['about','situations','practice','formats','booking']){await page.locator('#'+id).evaluate(e=>scrollTo({top:e.offsetTop-80,behavior:'instant'}));await page.waitForTimeout(250);console.log('PREVIEW_SECTION_'+id+' '+(await page.screenshot({type:'jpeg',quality:50})).toString('base64'));}
+ await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(700);
  console.log('PREVIEW_DESKTOP '+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(700);
  console.log('PREVIEW_MOBILE '+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
