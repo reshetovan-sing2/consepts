@@ -95,6 +95,7 @@ async function scenario(engine, engineName) {
     await page.reload();
     assert.equal(await page.locator('#own-topic').inputValue(), '');
     await page.locator('#own-topic').fill('Условная заметка для проверки');
+    await page.locator('#topic-panel').evaluate(element=>Promise.all(element.getAnimations().map(animation=>animation.finished)));
     await page.locator('#topics-title').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(out, engineName+'-desktop-topics.png')});
     await page.locator('#about-title').scrollIntoViewIfNeeded();
