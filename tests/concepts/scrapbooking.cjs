@@ -31,6 +31,11 @@ async function scenario(engine, engineName) {
     await page.goto('file://' + file);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('[id]').evaluateAll(nodes => new Set(nodes.map(node=>node.id)).size === nodes.length), true);
+    for (const image of await page.locator('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(element=>element.decode());
+    }
+    await page.locator('.site-header').scrollIntoViewIfNeeded();
     assert.equal(await page.locator('img').evaluateAll(images => images.every(image=>image.complete && image.naturalWidth > 0)), true);
     assert.equal(await page.locator('a').evaluateAll(links => links.every(link => link.hash && document.getElementById(link.hash.slice(1)))), true);
     await page.screenshot({path:path.join(out, engineName+'-desktop-hero.png')});
