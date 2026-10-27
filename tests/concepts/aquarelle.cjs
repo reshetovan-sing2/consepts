@@ -61,6 +61,7 @@ async function run(engine,name){
  assert.equal((await page.locator('#letter').inputValue()).length,1800);
  for(const width of [320,390]){
  await page.setViewportSize({width,height:844});await page.evaluate(()=>document.documentElement.style.fontSize='200%');
+ if(!await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)) console.log('OVERFLOW',name,width,await page.locator('body *').evaluateAll(es=>es.map(e=>({tag:e.tagName,id:e.id,cls:e.getAttribute('class'),x:e.getBoundingClientRect().x,right:e.getBoundingClientRect().right})).filter(e=>e.x < -1 || e.right > innerWidth+1)));
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' text 200% '+width);
  }
  await page.evaluate(()=>document.documentElement.style.fontSize='');
