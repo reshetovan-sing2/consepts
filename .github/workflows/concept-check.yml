@@ -38,11 +38,18 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
           CONCEPT_CHECK_OUTPUT_DIR: ${{ runner.temp }}/one-thread-checks
         run: node tests/concepts/one-thread.cjs
+      - name: Check aquarelle concept
+        env:
+          NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
+          CONCEPT_CHECK_OUTPUT_DIR: ${{ runner.temp }}/aquarelle-checks
+        run: node tests/concepts/aquarelle.cjs
       - name: Save desktop and mobile screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: one-thread-browser-checks
-          path: ${{ runner.temp }}/one-thread-checks/*.png
+          name: concept-browser-checks
+          path: |
+            ${{ runner.temp }}/one-thread-checks/*.png
+            ${{ runner.temp }}/aquarelle-checks/*.png
           if-no-files-found: warn
           retention-days: 14
