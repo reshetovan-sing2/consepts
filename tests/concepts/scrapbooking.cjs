@@ -32,7 +32,7 @@ async function scenario(engine, engineName) {
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('[id]').evaluateAll(nodes => new Set(nodes.map(node=>node.id)).size === nodes.length), true);
     for (const image of await page.locator('img').all()) {
-      await image.scrollIntoViewIfNeeded();
+      if (await image.getAttribute('loading') === 'lazy') await image.locator('..').scrollIntoViewIfNeeded();
       await image.evaluate(element=>element.decode());
     }
     await page.locator('.site-header').scrollIntoViewIfNeeded();
