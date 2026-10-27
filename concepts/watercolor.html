@@ -32,7 +32,7 @@
             href="#practice">Практика</a><a href="#formats">Встречи</a><a class="nav-booking"
             href="#booking">Связаться</a></nav>
         <button hidden class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Меню <span
-            aria-hidden="true">＋</span></button>
+            aria-hidden="true">+</span></button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="Навигация на мобильном" hidden><a href="#about">Познакомиться
           с Верой</a><a href="#situations">О разговорах</a><a href="#practice">Подготовить разговор</a><a
@@ -343,8 +343,8 @@
     const byId = id => document.getElementById(id);
     const moveTo = (node, block = 'start') => node.scrollIntoView({behavior: 'smooth', block});
     const menuButton = document.querySelector('.menu-toggle');
-    function closeMenu(returnFocus = false) {menuButton.setAttribute('aria-expanded', 'false'); byId('mobile-nav').hidden = true; menuButton.querySelector('span').textContent = '＋'; if (returnFocus) menuButton.focus();}
-    menuButton.addEventListener('click', () => {const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); byId('mobile-nav').hidden = !open; menuButton.querySelector('span').textContent = open ? '−' : '＋';});
+    function closeMenu(returnFocus = false) {menuButton.setAttribute('aria-expanded', 'false'); byId('mobile-nav').hidden = true; menuButton.querySelector('span').textContent = '+'; if (returnFocus) menuButton.focus();}
+    menuButton.addEventListener('click', () => {const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); byId('mobile-nav').hidden = !open; menuButton.querySelector('span').textContent = open ? '-' : '+';});
     byId('mobile-nav').querySelectorAll('a').forEach(a => a.addEventListener('click', () => closeMenu(true)));
     document.addEventListener('keydown', event => {if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);});
     window.addEventListener('resize', () => {if (window.innerWidth >= 1000) {const wasMobile = byId('mobile-nav').contains(document.activeElement) || document.activeElement === menuButton; closeMenu(); if (wasMobile) document.querySelector('.desktop-nav a').focus();} });
