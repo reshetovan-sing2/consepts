@@ -14,7 +14,12 @@ assert.doesNotMatch(html, /(?:src|href)=["'](?:https?:|\/\/|mailto:|tel:)/);
 assert.doesNotMatch(html, /<form\b/);
 new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 async function fits(page) {
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, 'Нет горизонтального переполнения');
+  const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  if (!fits) {
+    console.log('Overflow:', JSON.stringify(await page.evaluate(() => ({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(element=>{const rect=element.getBoundingClientRect();return rect.width && rect.right>innerWidth+1}).map(element=>({tag:element.tagName,id:element.id,class:typeof element.className === 'string' ? element.className : '',right:Math.round(element.getBoundingClientRect().right),text:element.textContent.slice(0,65)})).slice(0,25)}))));
+    await page.screenshot({path:path.join(out,'overflow-'+page.viewportSize().width+'.png'),fullPage:true});
+  }
+  assert.equal(fits, true, 'Нет горизонтального переполнения');
 }
 async function scenario(engine, engineName) {
   const browser = await engine.launch({headless:true,args:engine === chromium ? ['--no-sandbox'] : []});
