@@ -75,7 +75,9 @@ jobs:
 
   scrapbooking:
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.62.1-noble
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --user pwuser
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
