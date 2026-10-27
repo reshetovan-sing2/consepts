@@ -72,3 +72,31 @@ jobs:
           path: ${{ runner.temp }}/watercolor-checks/*.png
           if-no-files-found: warn
           retention-days: 14
+
+  scrapbooking:
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --user pwuser
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/concept-tests" --no-package-lock --no-save playwright@1.62.1
+      - name: Check Scrapbooking in real browsers
+        env:
+          NODE_PATH: ${{ runner.temp }}/concept-tests/node_modules
+          SCRAPBOOKING_CHECK_OUTPUT_DIR: ${{ runner.temp }}/scrapbooking-checks
+        run: node tests/concepts/scrapbooking.cjs
+      - name: Save Scrapbooking desktop and mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrapbooking-browser-checks
+          path: ${{ runner.temp }}/scrapbooking-checks/*.png
+          if-no-files-found: warn
+          retention-days: 14
