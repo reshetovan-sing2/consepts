@@ -40,6 +40,10 @@ async function scenario(engine, engineName) {
     assert.equal(await page.locator('a').evaluateAll(links => links.every(link => link.hash && document.getElementById(link.hash.slice(1)))), true);
     await page.screenshot({path:path.join(out, engineName+'-desktop-hero.png')});
     for(let index=0;index<3;index++) {
+      await page.locator('[data-hero-topic="'+index+'"]').click();
+      assert.equal(await page.locator('#topic-'+index).getAttribute('aria-selected'), 'true');
+    }
+    for(let index=0;index<3;index++) {
       await page.locator('#topic-'+index).click();
       assert.equal(await page.locator('[role=tab][aria-selected=true]').count(), 1);
       assert.equal(await page.locator('#topic-panel').getAttribute('aria-labelledby'), 'topic-'+index);
@@ -140,7 +144,7 @@ async function scenario(engine, engineName) {
     }
     await page.keyboard.press('Escape');
     await page.emulateMedia({reducedMotion:'reduce'});
-    assert.notEqual(await page.locator('.hero-botanical').evaluate(element=>getComputedStyle(element).animationName), 'none');
+    assert.notEqual(await page.locator('.words-sheet').evaluate(element=>getComputedStyle(element).animationName), 'none');
     assert.deepEqual(errors, []);
     assert.equal(requests.filter(url=>!url.startsWith('file:')&&!url.startsWith('data:')).length, 0);
     const nojs = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
