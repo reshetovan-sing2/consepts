@@ -104,6 +104,7 @@ async function scenario(engine, engineName) {
     for(const width of [320,360,390,768,1024,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await fits(page);
+      assert.equal(await page.locator('.process-step p').evaluateAll(nodes=>nodes.every(element=>element.getBoundingClientRect().width>=200)), true, 'Этапы работы читаются в широкой колонке');
       await page.locator('.hero-actions [data-book]').click();
       await fits(page);
       await page.keyboard.press('Escape');
