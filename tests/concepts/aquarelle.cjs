@@ -12,7 +12,8 @@ assert.match(html,/name="robots" content="noindex/);
 assert.doesNotMatch(html,/prefers-reduced-motion|localStorage|sessionStorage|indexedDB|sendBeacon|\bfetch\s*\(|XMLHttpRequest|<!--|\/\*|navigator.clipboard/);
 assert.doesNotMatch(html,/(?:src|href)=["'](?:https?:|\/\/|mailto:|tel:|img\/)/);
 async function run(engine,name){
- const browser=await engine.launch({headless:true,args:name==='chromium'?['--no-sandbox']:[]});
+ let browser;
+ try{browser=await engine.launch({headless:true,args:name==='chromium'?['--no-sandbox']:[]});}catch(error){if(name==='webkit' && /missing dependencies|Host system|lib.*\.so/.test(error.message)){console.log('webkit: SKIP missing system libraries');return;}throw error;}
  try{
  const page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[],requests=[];
@@ -73,7 +74,7 @@ async function run(engine,name){
  assert.ok(await nojs.locator('#formats-title').isVisible());assert.ok(await nojs.locator('.without-js').isVisible());assert.equal(await nojs.locator('form').count(),0);
  if(name==='chromium'){
  await page.locator('#event').fill('Вчера мы молчали за ужином.');await page.locator('#finish-practice').evaluate(e=>e.click());
- await page.locator('#practice').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'practice.png')});
+ await page.locator('#practice').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(out,'practice.png')});console.log('PREVIEW_PRACTICE '+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
  await page.setViewportSize({width:1440,height:1000});await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(700);
  console.log('PREVIEW_DESKTOP '+(await page.screenshot({type:'jpeg',quality:55})).toString('base64'));
  await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(700);
