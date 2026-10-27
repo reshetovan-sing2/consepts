@@ -58,7 +58,7 @@ async function run() {
     await page.locator('#writing-tab-0').click();
     const personal='<img src=x onerror=alert(1)> Вчера мы почти не говорили.';
     await page.locator('#event').fill(personal);
-    await page.locator('[data-go-step="1"]').click();
+    await page.locator('#writing-panel-0 [data-go-step="1"]').click();
     await page.locator('#feeling').fill('Мне было одиноко.');
     await page.locator('[data-go-step="2"]').click();
     await page.locator('#request').fill('Можем поужинать без телефонов?');
@@ -132,9 +132,10 @@ async function run() {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#mobile-nav').isVisible(),false);
     assert.equal(await page.locator('.menu-toggle').evaluate(e=>e===document.activeElement),true);
-    await page.evaluate(()=>document.body.style.fontSize='200%');
+    await page.evaluate(() => { const sizes=Array.from(document.querySelectorAll('body *')).map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]); sizes.forEach(([e,size])=>e.style.fontSize=(size*2)+'px'); });
     await overflow(page);
     await page.screenshot({path:path.join(out,'mobile-large-text.png'),fullPage:true});
+    await page.setViewportSize({width:320,height:844}); await overflow(page);
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.notEqual(await page.locator('.hero-art img').evaluate(e=>getComputedStyle(e).animationName),'none');
     assert.deepEqual(errors,[]);
