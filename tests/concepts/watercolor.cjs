@@ -14,7 +14,9 @@ assert.doesNotMatch(html, /(?:src|href)=["'](?:https?:|\/\/|mailto:|tel:)/);
 assert.doesNotMatch(html, /<form\b/);
 const url = 'file://' + file;
 async function overflow(page) {
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Нет горизонтального переполнения');
+  const fits=await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
+  if(!fits) { console.log('Overflow:',await page.evaluate(()=>({width:innerWidth,elements:Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width && (r.right>innerWidth+1 || r.left < -1)}).map(e=>({tag:e.tagName,cls:e.className,width:e.getBoundingClientRect().width,text:e.textContent.slice(0,60)}))}))); await page.screenshot({path:path.join(out,'overflow-failure.png'),fullPage:true}); }
+  assert.ok(fits, 'Нет горизонтального переполнения');
 }
 async function launch(engine) {
   return engine.launch({headless:true,args:engine === chromium ? ['--no-sandbox'] : []});
@@ -136,6 +138,7 @@ async function run() {
     await overflow(page);
     await page.screenshot({path:path.join(out,'mobile-large-text.png'),fullPage:true});
     await page.setViewportSize({width:320,height:844}); await overflow(page);
+    await page.screenshot({path:path.join(out,'mobile-large-text-320.png'),fullPage:true});
     await page.emulateMedia({reducedMotion:'reduce'});
     assert.notEqual(await page.locator('.hero-art img').evaluate(e=>getComputedStyle(e).animationName),'none');
     assert.deepEqual(errors,[]);
