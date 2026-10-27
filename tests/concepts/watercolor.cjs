@@ -126,6 +126,7 @@ async function run() {
       await overflow(page);
       await page.locator('#topic-6').click(); await page.locator('#show-rephrases').click();
       await overflow(page);
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
       await page.screenshot({path:path.join(out,'width-'+width+'.png'),fullPage:true});
     }
     await page.setViewportSize({width:390,height:844});
