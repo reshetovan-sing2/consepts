@@ -191,13 +191,21 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
   function closeDialog(dialog) { if (dialog === bookingDialog) resetBooking(); dialog.close(); }
   [bookingDialog, privacyDialog].forEach(dialog => {
     dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(dialog); });
+    dialog.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [href], [tabindex="0"]')].filter(element => element.getClientRects().length);
+      if (!controls.length) return;
+      const first = controls[0], last = controls[controls.length - 1], active = document.activeElement;
+      if (event.shiftKey && (active === first || !controls.includes(active))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (active === last || !controls.includes(active))) { event.preventDefault(); first.focus(); }
+    });
     dialog.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeDialog(dialog)));
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog(dialog);
     });
-    dialog.addEventListener('close', () => { if (dialog === bookingDialog) resetBooking(); if (trigger && trigger.getClientRects().length) trigger.focus(); });
+    dialog.addEventListener('close', () => { if (dialog === bookingDialog) resetBooking(); if (trigger && trigger.getClientRects().length) trigger.focus(); else if (menuButton.getClientRects().length) menuButton.focus(); });
   });
   document.getElementById('prepare-message').addEventListener('click', () => {
     const formatText = format.value === 'session' ? 'Консультация: 50 минут, 3 500 ₽.' : 'Знакомство: 20 минут, без оплаты.';

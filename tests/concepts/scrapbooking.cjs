@@ -100,6 +100,7 @@ async function scenario(engine, engineName) {
     await page.screenshot({path:path.join(out, engineName+'-desktop-topics.png')});
     await page.locator('#about-title').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(out, engineName+'-desktop-about.png')});
+    await page.screenshot({path:path.join(out, engineName+'-desktop-full.png'),fullPage:true});
     for(const width of [320,360,390,768,1024,1440,1920]) {
       await page.setViewportSize({width,height:900});
       await fits(page);
